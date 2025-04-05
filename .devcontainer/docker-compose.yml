@@ -1,0 +1,22 @@
+name: threat-academy-dev
+services:
+  node:
+    image: node:22.14-alpine3.21
+    container_name: threat-academy-node
+    command: /bin/sh -c "apk add --no-cache bash bash-completion git openssh nano curl && npm install -g pnpm@latest-10 && tail -f /dev/null"
+    networks:
+      - threat-academy-dev-network
+    depends_on:
+      - db
+  db:
+    image: postgres:17-alpine3.21
+    container_name: threat-academy-db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=threat_academy
+    networks:
+      - threat-academy-dev-network
+networks:
+  threat-academy-dev-network:
+    driver: bridge

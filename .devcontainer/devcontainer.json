@@ -1,0 +1,38 @@
+{
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "node",
+  "remoteUser": "node",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+    "source=~/.gitconfig,target=/home/node/.gitconfig,type=bind,consistency=cached"
+  ],
+  "workspaceFolder": "/workspace",
+  "remoteEnv": {
+    "EDITOR": "/usr/bin/nano",
+    "NODE_ENV": "development",
+    "DATABASE_URL": "postgres://postgres:postgres@db:5432/postgres"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["esbenp.prettier-vscode", "YoavBls.pretty-ts-errors"],
+      "settings": {
+        "files.eol": "\n",
+        "git.path": "/usr/bin/git",
+        "terminal.integrated.shell.linux": "/bin/bash",
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "[javascript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[javascriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        }
+      }
+    }
+  }
+}
