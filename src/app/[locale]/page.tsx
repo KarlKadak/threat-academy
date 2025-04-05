@@ -1,4 +1,5 @@
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 
@@ -30,7 +31,10 @@ export default async function Home({
           <br />
           {t("check-later")}
         </span>
-        <LanguageSwitcher />
+        <div className="flex gap-4">
+          <LanguageSwitcher />
+          <ThemeSwitcher />
+        </div>
       </main>
     </div>
   );
