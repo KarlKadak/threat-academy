@@ -14,7 +14,11 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": ["esbenp.prettier-vscode", "YoavBls.pretty-ts-errors"],
+      "extensions": [
+        "bradlc.vscode-tailwindcss",
+        "esbenp.prettier-vscode",
+        "YoavBls.pretty-ts-errors"
+      ],
       "settings": {
         "files.eol": "\n",
         "git.path": "/usr/bin/git",
