@@ -1,3 +1,4 @@
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 
@@ -29,6 +30,7 @@ export default async function Home({
           <br />
           {t("check-later")}
         </span>
+        <LanguageSwitcher />
       </main>
     </div>
   );
