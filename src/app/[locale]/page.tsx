@@ -1,6 +1,14 @@
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 
-export default function Home() {
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
+  const t = await getTranslations("homepage");
   return (
     <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-center">
@@ -18,10 +26,11 @@ export default function Home() {
           by Karl Kadak
         </span>
         <span className="text-sm sm:text-base font-normal tracking-[-.01em] text-center">
-          Site under construction
+          {t("under-construction")}
           <br />
-          Check back later
+          {t("check-later")}
         </span>
+        <LanguageSwitcher />
       </main>
     </div>
   );
