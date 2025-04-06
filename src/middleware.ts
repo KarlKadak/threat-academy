@@ -1,9 +1,7 @@
-import { type NextRequest } from "next/server";
-import { updateSession } from "@/util/supabase/middleware";
+import createMiddleware from "next-intl/middleware";
+import { routing } from "./i18n/routing";
 
-export default async (request: NextRequest) => {
-  return await updateSession(request);
-};
+export default createMiddleware(routing);
 
 export const config = {
   // Match all pathnames except for
