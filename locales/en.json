@@ -2,5 +2,13 @@
   "homepage": {
     "under-construction": "Site under construction",
     "check-later": "Check back later"
+  },
+  "login": {
+    "log-in": "Log in",
+    "sign-up": "Sign up",
+    "benefits-title": "By logging in you will be able to:",
+    "benefits-1": "save your progress",
+    "benefits-2": "access your personal stats",
+    "benefits-3": "participate in leaderboards"
   }
 }

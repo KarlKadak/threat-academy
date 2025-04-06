@@ -2,5 +2,13 @@
   "homepage": {
     "under-construction": "Leht on ehitamisel",
     "check-later": "Vaata siia tagasi hiljem"
+  },
+  "login": {
+    "log-in": "Logi sisse",
+    "sign-up": "Registreeru",
+    "benefits-title": "Sisse logides saad sa:",
+    "benefits-1": "salvestada oma edusamme",
+    "benefits-2": "näha oma isiklikku statistikat",
+    "benefits-3": "osaleda edetabelites"
   }
 }
