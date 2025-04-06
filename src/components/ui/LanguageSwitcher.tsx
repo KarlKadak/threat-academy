@@ -38,7 +38,7 @@ export const LanguageSwitcher: FC = () => {
         onValueChange={onChange}
         disabled={isPending}
       >
-        <SelectTrigger className="w-[140px]">
+        <SelectTrigger className="w-[140px] cursor-pointer">
           <SelectIcon>
             <Globe />
           </SelectIcon>
@@ -46,7 +46,11 @@ export const LanguageSwitcher: FC = () => {
         </SelectTrigger>
         <SelectContent>
           {localeOptions.map((loc) => (
-            <SelectItem key={loc.value} value={loc.value}>
+            <SelectItem
+              key={loc.value}
+              value={loc.value}
+              className="cursor-pointer"
+            >
               {loc.label}
             </SelectItem>
           ))}
