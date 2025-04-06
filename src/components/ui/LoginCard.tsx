@@ -22,15 +22,13 @@ export const LoginCard: FC<Props> = ({ className }) => {
             <span className="text-sm flex flex-col gap-2">
               <span>{t("benefits-title")}</span>
               <ul className="list-disc list-inside">
-                {Array(3)
-                  .keys()
-                  .map((i) => {
-                    return (
-                      <li key={i} className="text-sm">
-                        {t(`benefits-${i + 1}`)}
-                      </li>
-                    );
-                  })}
+                {[1, 2, 3].map((i) => {
+                  return (
+                    <li key={i} className="text-sm">
+                      {t(`benefits-${i}`)}
+                    </li>
+                  );
+                })}
               </ul>
             </span>
             <div className="flex gap-4">
