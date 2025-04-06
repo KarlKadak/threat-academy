@@ -10,5 +10,10 @@
     "benefits-1": "salvestada oma edusamme",
     "benefits-2": "näha oma isiklikku statistikat",
     "benefits-3": "osaleda edetabelites"
+  },
+  "theme": {
+    "light": "Hele",
+    "dark": "Tume",
+    "system": "Süsteemi järgi"
   }
 }

@@ -10,5 +10,10 @@
     "benefits-1": "save your progress",
     "benefits-2": "access your personal stats",
     "benefits-3": "participate in leaderboards"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
   }
 }
