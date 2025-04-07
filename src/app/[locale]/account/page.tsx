@@ -6,8 +6,8 @@ const AccountPage: FC = async () => {
   const user = await currentUser();
 
   return (
-    <div className="flex justify-center items-center min-h-screen">
-      <AccountInfoCard user={user} />
+    <div className="justify-items-center">
+      <AccountInfoCard user={user} className="row-start-2" />
     </div>
   );
 };

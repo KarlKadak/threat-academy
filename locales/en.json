@@ -1,13 +1,9 @@
 {
   "homepage": {
     "under-construction": "Site under construction",
-    "check-later": "Check back later",
-    "log-in": "Log in",
-    "your-account": "Your account"
+    "check-later": "Check back later"
   },
   "login": {
-    "log-in": "Log in",
-    "sign-up": "Sign up",
     "benefits-title": "By logging in you will be able to:",
     "benefits-1": "save your progress",
     "benefits-2": "access your personal stats",
@@ -19,14 +15,24 @@
     "system": "System"
   },
   "account": {
-    "title": "Account",
     "id": "ID",
     "first-name": "First name",
     "last-name": "Last name",
     "email": "Email",
     "phone-number": "Phone number",
     "linked-accounts": "Linked accounts",
-    "no-data": "No user data available",
-    "logout": "Log out"
+    "no-data": "No user data available"
+  },
+  "auth": {
+    "log-in": "Log in",
+    "log-out": "Log out",
+    "logging-out": "Logging out...",
+    "sign-up": "Sign up",
+    "your-account": "Your account"
+  },
+  "nav-bar": {
+    "home": "Home",
+    "scenarios": "Scenarios",
+    "leaderboards": "Leaderboards"
   }
 }
