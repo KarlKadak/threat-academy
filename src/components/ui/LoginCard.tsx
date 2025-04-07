@@ -11,13 +11,14 @@ type Props = {
 
 export const LoginCard: FC<Props> = ({ className }) => {
   const t = useTranslations("login");
+  const tAuth = useTranslations("auth");
   return (
     <Card className={className}>
       <CardContent>
         <div className="grid md:grid-cols-[1fr_auto_1fr] gap-4 md:min-h-80">
           <div className="flex flex-col gap-8 items-center justify-between mx-4">
             <h1 className="text-2xl font-bold">
-              {t("log-in")} / {t("sign-up")}
+              {tAuth("log-in")} / {tAuth("sign-up")}
             </h1>
             <span className="text-sm flex flex-col gap-2">
               <span>{t("benefits-title")}</span>
