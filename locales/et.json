@@ -1,7 +1,9 @@
 {
   "homepage": {
     "under-construction": "Leht on ehitamisel",
-    "check-later": "Vaata siia tagasi hiljem"
+    "check-later": "Vaata siia tagasi hiljem",
+    "log-in": "Logi sisse",
+    "your-account": "Sinu konto"
   },
   "login": {
     "log-in": "Logi sisse",
@@ -15,5 +17,16 @@
     "light": "Hele",
     "dark": "Tume",
     "system": "Süsteemi järgi"
+  },
+  "account": {
+    "title": "Konto",
+    "id": "ID",
+    "first-name": "Eesnimi",
+    "last-name": "Perekonnanimi",
+    "email": "E-post",
+    "phone-number": "Telefoninumber",
+    "linked-accounts": "Seotud kontod",
+    "no-data": "Kasutaja andmed pole saadaval",
+    "logout": "Logi välja"
   }
 }

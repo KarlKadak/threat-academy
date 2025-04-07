@@ -43,9 +43,6 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --color-google: var(--google);
-  --color-facebook: var(--facebook);
-  --color-apple: var(--apple);
-  --color-twitter: var(--twitter);
 }
 
 :root {
@@ -83,9 +80,6 @@
   --sidebar-ring: oklch(0.645 0.246 16.439);
 
   --google: #db4437;
-  --facebook: #0165e1;
-  --apple: #a3aaae;
-  --twitter: #000000;
 }
 
 .dark {
@@ -120,8 +114,6 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.645 0.246 16.439);
-
-  --twitter: #ffffff;
 }
 
 @layer base {

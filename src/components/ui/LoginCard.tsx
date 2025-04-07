@@ -1,10 +1,9 @@
 import { FC } from "react";
 import { Card, CardContent } from "./card";
 import { Separator } from "./separator";
-import { LanguageSwitcher } from "./LanguageSwitcher";
-import { ThemeSwitcher } from "./ThemeSwitcher";
 import { useTranslations } from "next-intl";
-import { OAuthLoginButton } from "./OAuthLoginButton";
+import { OAuthButtonsBlock } from "./OAuthButtonsBlock";
+import { SwitchersBlock } from "./SwitchersBlock";
 
 type Props = {
   className?: string;
@@ -32,23 +31,13 @@ export const LoginCard: FC<Props> = ({ className }) => {
                 })}
               </ul>
             </span>
-            <div className="flex gap-4">
-              <LanguageSwitcher />
-              <ThemeSwitcher />
-            </div>
+            <SwitchersBlock />
           </div>
           <Separator
             orientation="vertical"
             className="display-none md:display-block"
           />
-          <div className="flex items-center justify-center">
-            <div className="grid grid-cols-[1fr_1fr] h-fit w-full gap-4 justify-center">
-              <OAuthLoginButton provider="google" />
-              <OAuthLoginButton provider="facebook" />
-              <OAuthLoginButton provider="apple" />
-              <OAuthLoginButton provider="twitter" />
-            </div>
-          </div>
+          <OAuthButtonsBlock />
         </div>
       </CardContent>
     </Card>

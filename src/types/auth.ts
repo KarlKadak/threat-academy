@@ -1,1 +1,1 @@
-export type OAuthProvider = "google" | "facebook" | "apple" | "twitter";
+export type OAuthProvider = "google";
