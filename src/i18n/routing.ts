@@ -6,4 +6,7 @@ export const routing = defineRouting({
 
   // Used when no locale matches
   defaultLocale: "en",
+
+  // Don't show the default locale in the URL
+  localePrefix: "as-needed",
 });

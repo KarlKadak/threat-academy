@@ -1,7 +1,16 @@
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
-export default createMiddleware(routing);
+const isPrivateRoute = createRouteMatcher(["(\\/)?(en|et)?/account(.*)"]);
+
+const intlMiddleware = createMiddleware(routing);
+export default clerkMiddleware(async (auth, req) => {
+  if (isPrivateRoute(req)) {
+    await auth.protect();
+  }
+  return intlMiddleware(req);
+});
 
 export const config = {
   // Match all pathnames except for

@@ -1,5 +1,7 @@
-import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
-import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
+import { Button } from "@/components/ui/button";
+import { SwitchersBlock } from "@/components/ui/SwitchersBlock";
+import { Link } from "@/i18n/navigation";
+import { currentUser } from "@clerk/nextjs/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 
@@ -10,6 +12,7 @@ export default async function Home({
 }) {
   setRequestLocale((await params).locale);
   const t = await getTranslations("homepage");
+  const user = await currentUser();
   return (
     <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-center">
@@ -31,10 +34,12 @@ export default async function Home({
           <br />
           {t("check-later")}
         </span>
-        <div className="flex gap-4">
-          <LanguageSwitcher />
-          <ThemeSwitcher />
-        </div>
+        <Link href={user ? "account" : "/login"}>
+          <Button className="cursor-pointer">
+            {t(user ? "your-account" : "log-in")}
+          </Button>
+        </Link>
+        <SwitchersBlock />
       </main>
     </div>
   );

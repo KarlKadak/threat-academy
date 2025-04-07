@@ -1,6 +1,32 @@
 {
   "homepage": {
     "under-construction": "Site under construction",
-    "check-later": "Check back later"
+    "check-later": "Check back later",
+    "log-in": "Log in",
+    "your-account": "Your account"
+  },
+  "login": {
+    "log-in": "Log in",
+    "sign-up": "Sign up",
+    "benefits-title": "By logging in you will be able to:",
+    "benefits-1": "save your progress",
+    "benefits-2": "access your personal stats",
+    "benefits-3": "participate in leaderboards"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "account": {
+    "title": "Account",
+    "id": "ID",
+    "first-name": "First name",
+    "last-name": "Last name",
+    "email": "Email",
+    "phone-number": "Phone number",
+    "linked-accounts": "Linked accounts",
+    "no-data": "No user data available",
+    "logout": "Log out"
   }
 }
