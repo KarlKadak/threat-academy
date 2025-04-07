@@ -11,11 +11,11 @@ export const NavBar: FC = () => {
       <div className="container mx-auto p-4 flex justify-between items-center">
         <Link
           href="/"
-          className="flex gap-4 text-2xl font-bold items-center w-[32px] h-[32px]"
+          className="flex gap-2 text-2xl font-bold items-center w-[32px] h-[32px]"
         >
           <Image
             className="text-white"
-            src="/logo-outlined.svg"
+            src="/logo-outlined-white.svg"
             alt="Threat Academy logo"
             width={40}
             height={40}
