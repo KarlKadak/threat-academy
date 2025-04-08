@@ -1,0 +1,17 @@
+.oAuthLoginButton {
+  color: #ffffff;
+}
+
+.google {
+  background-color: #db4437;
+}
+
+.twitter {
+  color: #ffffff;
+  background-color: #000000;
+}
+
+.twitter-dark {
+  color: #000000;
+  background-color: #ffffff;
+}

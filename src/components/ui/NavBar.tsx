@@ -3,6 +3,7 @@ import Image from "next/image";
 import { FC } from "react";
 import { LoginButton } from "./LoginButton";
 import { useTranslations } from "next-intl";
+import { SwitchersBlock } from "./SwitchersBlock";
 
 export const NavBar: FC = () => {
   const t = useTranslations("nav-bar");
@@ -25,18 +26,26 @@ export const NavBar: FC = () => {
         </Link>
         <nav className="hidden md:block">
           <ul className="flex space-x-4 justify-center items-center font-bold">
-            <li>
+            <li className="hidden lg:block">
+              <Link href="/" className="hover:underline">
+                {t("home")}
+              </Link>
+            </li>
+            <li className="hidden lg:block">
               <Link href="/scenarios" className="hover:underline">
                 {t("scenarios")}
               </Link>
             </li>
-            <li>
+            <li className="hidden lg:block">
               <Link href="/leaderboards" className="hover:underline">
                 {t("leaderboards")}
               </Link>
             </li>
-            <li>
+            <li className="hidden lg:block">
               <LoginButton className="bg-white hover:bg-primary hover:text-white border-1 border-white text-primary font-bold" />
+            </li>
+            <li className="text-primary [&>*]::bg-white">
+              <SwitchersBlock variant="navbar" />
             </li>
           </ul>
         </nav>
