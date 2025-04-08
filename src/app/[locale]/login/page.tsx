@@ -3,7 +3,7 @@ import { FC } from "react";
 
 const LoginPage: FC = () => {
   return (
-    <div className="justify-items-center">
+    <div className="justify-items-center p-8">
       <LoginCard />
     </div>
   );

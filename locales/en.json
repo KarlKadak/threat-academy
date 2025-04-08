@@ -1,7 +1,20 @@
 {
   "homepage": {
-    "under-construction": "Site under construction",
-    "check-later": "Check back later"
+    "title": "Master Cyber Security Through Play",
+    "description": "Experience real-world scenarios and learn to protect yourself from cyber threats.",
+    "start-scenario": "Start Your First Scenario",
+    "why-title": "Why Threat Academy?",
+    "feature-1-title": "Real-life Scenarios",
+    "feature-1-description": "Face authentic phishing emails, malware infections, and other cyber threats in a safe environment.",
+    "feature-2-title": "Gamified Learning",
+    "feature-2-description": "Earn points, badges, and climb the leaderboard as you improve your cyber security skills.",
+    "feature-3-title": "Internationalized Platform",
+    "feature-3-description": "Our platform is available in multiple languages, including Estonian, to ensure accessibility for a large audience.",
+    "ready-title": "Ready to Boost Your Cyber Security Skills?",
+    "ready-description": "Join other users who have strengthened their defenses against cyber threats.",
+    "create-account": "Join for free",
+    "language-button": "EESTI KEELES / IN ESTONIAN",
+    "view-scenarios": "View Scenarios"
   },
   "login": {
     "benefits-title": "By logging in you will be able to:",

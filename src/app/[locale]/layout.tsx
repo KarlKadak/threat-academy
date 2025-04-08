@@ -51,17 +51,18 @@ export default async function LocaleLayout({
     >
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        style={{ width: "100vw", overflowX: "hidden" }}
       >
         <ClerkProvider>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
+            defaultTheme="dark"
             enableSystem
             disableTransitionOnChange
           >
             <NextIntlClientProvider>
               <NavBar />
-              <div className="p-2 md:p-4">{children}</div>
+              {children}
             </NextIntlClientProvider>
           </ThemeProvider>
         </ClerkProvider>

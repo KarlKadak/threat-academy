@@ -1,7 +1,20 @@
 {
   "homepage": {
-    "under-construction": "Leht on ehitamisel",
-    "check-later": "Vaata siia tagasi hiljem"
+    "title": "Õpi küberturvalisust mänguliselt",
+    "description": "Koge reaalseid olukordi ja õpi kaitsma ennast küberohtude eest.",
+    "start-scenario": "Alusta oma esimest situatsiooni",
+    "why-title": "Miks Threat Academy?",
+    "feature-1-title": "Reaalsed stsenaariumid",
+    "feature-1-description": "Kohtu autentsete õngitsuskirjade, pahavara nakkuste ja muude küberohtudega turvalises keskkonnas.",
+    "feature-2-title": "Mänguline õppimine",
+    "feature-2-description": "Teeni punkte ja saavutusmärke ning tõuse edetabelis, parandades oma küberturvalisuse oskuseid.",
+    "feature-3-title": "Rahvusvaheline platvorm",
+    "feature-3-description": "Platvorm on saadaval mitmes keeles, sealhulgas inglise keeles, et tagada juurdepääs laiale publikule.",
+    "ready-title": "Kas oled valmis avastama meie platvormi?",
+    "ready-description": "Liitu teiste kasutajatega, kes on parandanud oma kaitset küberohtude vastu.",
+    "create-account": "Liitu tasuta",
+    "language-button": "IN ENGLISH / INGLISE KEELES",
+    "view-scenarios": "Vaata situatsioone"
   },
   "login": {
     "benefits-title": "Sisse logides saad:",
