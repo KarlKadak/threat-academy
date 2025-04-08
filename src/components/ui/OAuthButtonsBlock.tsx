@@ -16,6 +16,12 @@ export const OAuthButtonsBlock: FC = () => {
           <Clerk.Connection name="x">
             <OAuthLoginButton provider="twitter" />
           </Clerk.Connection>
+          <Clerk.Connection name="discord">
+            <OAuthLoginButton provider="discord" />
+          </Clerk.Connection>
+          <Clerk.Connection name="github">
+            <OAuthLoginButton provider="github" />
+          </Clerk.Connection>
         </div>
         <Clerk.GlobalError className="block text-sm text-red-400" />
       </SignIn.Root>

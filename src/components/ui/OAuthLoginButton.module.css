@@ -6,12 +6,18 @@
   background-color: #db4437;
 }
 
-.twitter {
+.twitter,
+.github {
   color: #ffffff;
   background-color: #000000;
 }
 
-.twitter-dark {
+.twitter-dark,
+.github-dark {
   color: #000000;
   background-color: #ffffff;
+}
+
+.discord {
+  background-color: #5865f2;
 }
