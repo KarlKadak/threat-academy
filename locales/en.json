@@ -16,6 +16,38 @@
     "language-button": "EESTI KEELES / IN ESTONIAN",
     "view-scenarios": "View Scenarios"
   },
+  "scenarios-page": {
+    "title": "Scenarios",
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "progress": "Progress",
+    "scenario-actions": {
+      "start": "Start Scenario",
+      "continue": "Continue Scenario",
+      "review": "Review Scenario"
+    },
+    "scenarios": {
+      "phishing-frenzy": {
+        "title": "Phishing Frenzy",
+        "description": "Identify and handle various types of phishing emails."
+      },
+      "malware-mayhem": {
+        "title": "Malware Mayhem",
+        "description": "Detect and mitigate different types of malware infections."
+      },
+      "wifi-woes": {
+        "title": "Wi-Fi Woes",
+        "description": "Secure your connections on various types of Wi-Fi networks."
+      },
+      "password-perils": {
+        "title": "Password Perils",
+        "description": "Create and manage strong, unique passwords for all your accounts."
+      }
+    }
+  },
   "login": {
     "benefits-title": "By logging in you will be able to:",
     "benefits-1": "save your progress",
