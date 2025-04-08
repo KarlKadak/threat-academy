@@ -16,6 +16,38 @@
     "language-button": "IN ENGLISH / INGLISE KEELES",
     "view-scenarios": "Vaata situatsioone"
   },
+  "scenarios-page": {
+    "title": "Situatsioonid",
+    "difficulty": {
+      "easy": "Lihtne",
+      "medium": "Keskmine",
+      "hard": "Raske"
+    },
+    "progress": "Läbitud:",
+    "scenario-actions": {
+      "start": "Alusta",
+      "continue": "Jätka",
+      "review": "Mängi uuesti"
+    },
+    "scenarios": {
+      "phishing-frenzy": {
+        "title": "Õngitsuskirjad",
+        "description": "Tunne ära erinevat tüüpi õngitsuskirju."
+      },
+      "malware-mayhem": {
+        "title": "Pahavara",
+        "description": "Tuvasta ja leevenda erinevat tüüpi pahavaraga nakatumisi."
+      },
+      "wifi-woes": {
+        "title": "WiFi ohud",
+        "description": "Kaitse oma ühendusi erinevat tüüpi WiFi võrkudes."
+      },
+      "password-perils": {
+        "title": "Turvalised paroolid",
+        "description": "Õpi looma ja haldama tugevaid, unikaalseid paroole kõigile oma kontodele."
+      }
+    }
+  },
   "login": {
     "benefits-title": "Sisse logides saad:",
     "benefits-1": "salvestada oma edusamme",
