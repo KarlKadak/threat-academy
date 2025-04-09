@@ -139,6 +139,77 @@
         "point-3": "Use a unique password for each account, or:",
         "point-4": "Use a password manager to create and manage secure passwords."
       }
+    },
+    "game": {
+      "accounts": {
+        "banking": {
+          "type": "Banking Account",
+          "description": "Create a highly secure password for your online banking account. This password protects your financial information and should be very strong."
+        },
+        "email": {
+          "type": "Email Account",
+          "description": "Create a password for your email account. This is a critical account as it's often used for password recovery of other accounts."
+        },
+        "social": {
+          "type": "Social Media Account",
+          "description": "Create a password for your social media accounts. While these might seem less important, compromised social media can lead to identity theft or embarrassment."
+        },
+        "work": {
+          "type": "Work Email Account",
+          "description": "Create a password for your work account. This password protects sensitive company information and should be very secure."
+        }
+      },
+      "password-feedback": {
+        "length-short": "Password is too short. Needs at least {minLength} characters.",
+        "length-met": "✓ Length requirement met ({minLength}+ characters)",
+        "length-requirement": "Length: {length} characters (min: {minLength})",
+        "needs-numbers": "Password should contain at least one number.",
+        "has-numbers": "✓ Contains numbers",
+        "contains-numbers": "Contains numbers",
+        "needs-special": "Password should contain at least one special character.",
+        "has-special": "✓ Contains special characters",
+        "contains-special": "Contains special characters",
+        "needs-uppercase": "Password should contain at least one uppercase letter.",
+        "has-uppercase": "✓ Contains uppercase letters",
+        "contains-uppercase": "Contains uppercase letters",
+        "needs-lowercase": "Password should contain at least one lowercase letter.",
+        "has-lowercase": "✓ Contains lowercase letters",
+        "contains-lowercase": "Contains lowercase letters",
+        "extra-length": "Extra length bonus: +{extra} characters",
+        "common-pattern": "Password contains common patterns that are easy to guess.",
+        "reuse-warning": "SECURITY RISK: Password reused with {accounts} ({points} points)",
+        "unknown-account": "Unknown Account"
+      },
+      "password-strength": {
+        "very-weak": "Very Weak",
+        "weak": "Weak",
+        "moderate": "Moderate",
+        "strong": "Strong",
+        "very-strong": "Very Strong"
+      },
+      "challenge": {
+        "title": "Challenge {current} of {total}",
+        "create-password": "Create a password:",
+        "password-placeholder": "Enter password here",
+        "show": "Show",
+        "hide": "Hide",
+        "back": "Back",
+        "submit": "Submit Password",
+        "complete": "Complete"
+      },
+      "results": {
+        "title": "Password Security Results",
+        "final-score": "Final Score:",
+        "points": "points",
+        "feedback-low": "Try harder next time!",
+        "feedback-medium": "Good effort!",
+        "feedback-high": "Excellent work!",
+        "password": "Password:",
+        "strength": "Strength:",
+        "improvements": "Improvements:",
+        "play-again": "Play Again",
+        "none": "None"
+      }
     }
   }
 }

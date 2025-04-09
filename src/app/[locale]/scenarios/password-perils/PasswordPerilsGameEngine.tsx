@@ -46,33 +46,29 @@ const standardPasswordRequirements = {
   requiresLowercase: true,
 };
 
-const accountChallenges: AccountChallenge[] = [
+const createAccountChallenges = (t: any): AccountChallenge[] => [
   {
     id: "banking",
-    accountType: "Banking Account",
-    description:
-      "Create a highly secure password for your online banking account. This password protects your financial information and should be very strong.",
+    accountType: t("game.accounts.banking.type"),
+    description: t("game.accounts.banking.description"),
     requirements: standardPasswordRequirements,
   },
   {
     id: "email",
-    accountType: "Email Account",
-    description:
-      "Create a password for your email account. This is a critical account as it's often used for password recovery of other accounts.",
+    accountType: t("game.accounts.email.type"),
+    description: t("game.accounts.email.description"),
     requirements: standardPasswordRequirements,
   },
   {
     id: "social",
-    accountType: "Social Media Account",
-    description:
-      "Create a password for your social media accounts. While these might seem less important, compromised social media can lead to identity theft or embarrassment.",
+    accountType: t("game.accounts.social.type"),
+    description: t("game.accounts.social.description"),
     requirements: standardPasswordRequirements,
   },
   {
     id: "work",
-    accountType: "Work Account",
-    description:
-      "Create a password for your work account. This password protects sensitive company information and should be very secure.",
+    accountType: t("game.accounts.work.type"),
+    description: t("game.accounts.work.description"),
     requirements: standardPasswordRequirements,
   },
 ];
@@ -86,7 +82,11 @@ const defaultGameState: PasswordPerilsGameState = {
 };
 
 // Check password requirements and calculate points
-const evaluatePassword = (password: string, challenge: AccountChallenge) => {
+const evaluatePassword = (
+  password: string,
+  challenge: AccountChallenge,
+  t: any
+) => {
   const { requirements } = challenge;
   const details: string[] = [];
   const requirementsMet: string[] = [];
@@ -95,59 +95,66 @@ const evaluatePassword = (password: string, challenge: AccountChallenge) => {
   // Length check
   if (password.length < requirements.minLength) {
     details.push(
-      `Password is too short. Needs at least ${requirements.minLength} characters.`
+      t("game.password-feedback.length-short", {
+        minLength: requirements.minLength,
+      })
     );
   } else {
     passwordScore += 10;
     requirementsMet.push(
-      `Length: ${password.length} characters (min: ${requirements.minLength})`
+      t("game.password-feedback.length-requirement", {
+        length: password.length,
+        minLength: requirements.minLength,
+      })
     );
     details.push(
-      `✓ Length requirement met (${requirements.minLength}+ characters)`
+      t("game.password-feedback.length-met", {
+        minLength: requirements.minLength,
+      })
     );
   }
 
   // Number check
   if (requirements.requiresNumbers) {
     if (!/\d/.test(password)) {
-      details.push("Password should contain at least one number.");
+      details.push(t("game.password-feedback.needs-numbers"));
     } else {
       passwordScore += 10;
-      requirementsMet.push("Contains numbers");
-      details.push("✓ Contains numbers");
+      requirementsMet.push(t("game.password-feedback.contains-numbers"));
+      details.push(t("game.password-feedback.has-numbers"));
     }
   }
 
   // Special character check
   if (requirements.requiresSpecialChars) {
     if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+/.test(password)) {
-      details.push("Password should contain at least one special character.");
+      details.push(t("game.password-feedback.needs-special"));
     } else {
       passwordScore += 15;
-      requirementsMet.push("Contains special characters");
-      details.push("✓ Contains special characters");
+      requirementsMet.push(t("game.password-feedback.contains-special"));
+      details.push(t("game.password-feedback.has-special"));
     }
   }
 
   // Uppercase check
   if (requirements.requiresUppercase) {
     if (!/[A-Z]/.test(password)) {
-      details.push("Password should contain at least one uppercase letter.");
+      details.push(t("game.password-feedback.needs-uppercase"));
     } else {
       passwordScore += 10;
-      requirementsMet.push("Contains uppercase letters");
-      details.push("✓ Contains uppercase letters");
+      requirementsMet.push(t("game.password-feedback.contains-uppercase"));
+      details.push(t("game.password-feedback.has-uppercase"));
     }
   }
 
   // Lowercase check
   if (requirements.requiresLowercase) {
     if (!/[a-z]/.test(password)) {
-      details.push("Password should contain at least one lowercase letter.");
+      details.push(t("game.password-feedback.needs-lowercase"));
     } else {
       passwordScore += 5;
-      requirementsMet.push("Contains lowercase letters");
-      details.push("✓ Contains lowercase letters");
+      requirementsMet.push(t("game.password-feedback.contains-lowercase"));
+      details.push(t("game.password-feedback.has-lowercase"));
     }
   }
 
@@ -155,9 +162,9 @@ const evaluatePassword = (password: string, challenge: AccountChallenge) => {
   if (password.length > requirements.minLength + 4) {
     passwordScore += 10;
     requirementsMet.push(
-      `Extra length bonus: +${
-        password.length - requirements.minLength
-      } characters`
+      t("game.password-feedback.extra-length", {
+        extra: password.length - requirements.minLength,
+      })
     );
   }
 
@@ -189,7 +196,7 @@ const evaluatePassword = (password: string, challenge: AccountChallenge) => {
     ) ||
     /[12][0-9]{3}$/i.test(password) // Years like 1990, 2023, etc.
   ) {
-    details.push("Password contains common patterns that are easy to guess.");
+    details.push(t("game.password-feedback.common-pattern"));
     passwordScore -= 15;
   }
 
@@ -202,7 +209,8 @@ const evaluatePassword = (password: string, challenge: AccountChallenge) => {
 
 // Function to calculate strength percentage and message
 const calculateStrength = (
-  score: number
+  score: number,
+  t: any
 ): { strength: number; message: string } => {
   const maxPossiblePoints = 60;
   const strengthPercent = Math.max(
@@ -211,11 +219,12 @@ const calculateStrength = (
   );
 
   let message;
-  if (strengthPercent <= 25) message = "Very Weak";
-  else if (strengthPercent <= 50) message = "Weak";
-  else if (strengthPercent <= 75) message = "Moderate";
-  else if (strengthPercent <= 90) message = "Strong";
-  else message = "Very Strong";
+  if (strengthPercent <= 25) message = t("game.password-strength.very-weak");
+  else if (strengthPercent <= 50) message = t("game.password-strength.weak");
+  else if (strengthPercent <= 75)
+    message = t("game.password-strength.moderate");
+  else if (strengthPercent <= 90) message = t("game.password-strength.strong");
+  else message = t("game.password-strength.very-strong");
 
   return { strength: strengthPercent, message };
 };
@@ -238,6 +247,7 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
   const [currentPassword, setCurrentPassword] = useState<string>("");
   const [showPassword, setShowPassword] = useState<boolean>(false);
 
+  const accountChallenges = createAccountChallenges(t);
   const currentChallenge = accountChallenges[gameState.currentStage];
 
   // Run callback when game state changes
@@ -278,10 +288,10 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
       accountChallenges.forEach((challenge) => {
         const password = gameState.userPasswords[challenge.id];
         if (password) {
-          const evaluation = evaluatePassword(password, challenge);
+          const evaluation = evaluatePassword(password, challenge, t);
           updatedFeedbacks[challenge.id] = {
             ...evaluation,
-            ...calculateStrength(evaluation.score), // Calculate initial strength
+            ...calculateStrength(evaluation.score, t), // Calculate initial strength
           };
           totalScore += evaluation.score;
         }
@@ -314,7 +324,9 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
               .filter((id) => id !== accountId)
               .map((id) => {
                 const account = accountChallenges.find((c) => c.id === id);
-                return account ? account.accountType : "Unknown Account";
+                return account
+                  ? account.accountType
+                  : t("game.password-feedback.unknown-account");
               })
               .join(", ");
 
@@ -322,11 +334,14 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
 
             // Add explanation to details
             feedback.details.push(
-              `SECURITY RISK: Password reused with ${otherAccounts} (${penaltyPoints} points)`
+              t("game.password-feedback.reuse-warning", {
+                accounts: otherAccounts,
+                points: penaltyPoints,
+              })
             );
 
             // Recalculate strength based on the new score
-            const { strength, message } = calculateStrength(feedback.score);
+            const { strength, message } = calculateStrength(feedback.score, t);
             feedback.strength = strength;
             feedback.message = message;
 
@@ -380,23 +395,23 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
         <Card>
           <CardContent className="p-6">
             <h2 className="text-2xl font-bold mb-4">
-              Password Security Results
+              {t("game.results.title")}
             </h2>
 
             <div className="mb-6">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-xl">Final Score:</span>
+                <span className="text-xl">{t("game.results.final-score")}</span>
                 <span className="text-xl font-bold">
-                  {gameState.score} points
+                  {gameState.score} {t("game.results.points")}
                 </span>
               </div>
               <Progress value={scorePercentage} className="h-2" />
               <p className="text-sm mt-1 text-right">
                 {scorePercentage < 40
-                  ? "Try harder next time!"
+                  ? t("game.results.feedback-low")
                   : scorePercentage < 70
-                  ? "Good effort!"
-                  : "Excellent work!"}
+                  ? t("game.results.feedback-medium")
+                  : t("game.results.feedback-high")}
               </p>
             </div>
 
@@ -430,22 +445,25 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
 
                       <div className="mb-3">
                         <div className="flex justify-between mb-1">
-                          <span>Password:</span>
+                          <span>{t("game.results.password")}</span>
                           <button
                             onClick={() => setShowPassword(!showPassword)}
                             className="text-xs underline cursor-pointer"
                           >
-                            {showPassword ? "Hide" : "Show"}
+                            {showPassword
+                              ? t("game.challenge.hide")
+                              : t("game.challenge.show")}
                           </button>
                         </div>
                         <div className="font-mono bg-gray-100 dark:bg-gray-800 p-2 rounded text-center overflow-x-auto whitespace-nowrap">
                           <div className="inline-block min-w-0">
                             {showPassword
-                              ? gameState.userPasswords[challenge.id] || "None"
+                              ? gameState.userPasswords[challenge.id] ||
+                                t("game.results.none")
                               : gameState.userPasswords[challenge.id]?.replace(
                                   /./g,
                                   "•"
-                                ) || "None"}
+                                ) || t("game.results.none")}
                           </div>
                         </div>
                       </div>
@@ -454,7 +472,9 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
                         <>
                           <div className="mb-3">
                             <div className="flex justify-between mb-1">
-                              <span className="text-sm">Strength:</span>
+                              <span className="text-sm">
+                                {t("game.results.strength")}
+                              </span>
                               <span className="text-sm font-medium">
                                 {feedback.message}
                               </span>
@@ -490,7 +510,7 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
                             ) && (
                               <div className="mt-4">
                                 <h4 className="text-sm font-medium mb-2">
-                                  Improvements:
+                                  {t("game.results.improvements")}
                                 </h4>
                                 <ul className="text-xs space-y-1 list-disc list-inside">
                                   {feedback.details
@@ -513,7 +533,7 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
 
             <div className="mt-6 flex justify-center">
               <Button onClick={restartGame} className="px-8">
-                Play Again
+                {t("game.results.play-again")}
               </Button>
             </div>
           </CardContent>
@@ -531,8 +551,10 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
             <div className="mb-4">
               <div className="mb-2">
                 <span>
-                  Challenge {gameState.currentStage + 1} of{" "}
-                  {accountChallenges.length}
+                  {t("game.challenge.title", {
+                    current: gameState.currentStage + 1,
+                    total: accountChallenges.length,
+                  })}
                 </span>
               </div>
               <Progress
@@ -550,7 +572,7 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
 
             <div className="mb-6">
               <label className="block text-sm font-medium mb-1">
-                Create a password:
+                {t("game.challenge.create-password")}
               </label>
               <div className="flex gap-2 items-center">
                 <input
@@ -558,14 +580,16 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   className="w-full p-2 border rounded"
-                  placeholder="Enter password here"
+                  placeholder={t("game.challenge.password-placeholder")}
                 />
                 <Button
                   variant="outline"
                   onClick={() => setShowPassword(!showPassword)}
                   className="whitespace-nowrap"
                 >
-                  {showPassword ? "Hide" : "Show"}
+                  {showPassword
+                    ? t("game.challenge.hide")
+                    : t("game.challenge.show")}
                 </Button>
               </div>
             </div>
@@ -576,10 +600,12 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
                 onClick={goToPrevious}
                 disabled={gameState.currentStage === 0}
               >
-                Back
+                {t("game.challenge.back")}
               </Button>
               <Button onClick={submitPassword} disabled={gameState.complete}>
-                {gameState.complete ? "Complete" : "Submit Password"}
+                {gameState.complete
+                  ? t("game.challenge.complete")
+                  : t("game.challenge.submit")}
               </Button>
             </div>
           </CardContent>

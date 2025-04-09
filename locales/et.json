@@ -139,6 +139,77 @@
         "point-3": "kasuta iga konto jaoks unikaalset parooli, või",
         "point-4": "kasuta paroolihaldurit, et luua ja hallata tugevaid paroole"
       }
+    },
+    "game": {
+      "accounts": {
+        "banking": {
+          "type": "Pangakonto",
+          "description": "Loo tugev parool oma internetipanga konto jaoks. See parool kaitseb sinu rahalisi andmeid ja peaks seetõttu olema väga tugev."
+        },
+        "email": {
+          "type": "E-posti konto",
+          "description": "Loo parool oma e-posti kontole. See on oluline konto, kuna seda kasutatakse sageli teiste kontode paroolide taastamiseks."
+        },
+        "social": {
+          "type": "Sotsiaalmeedia konto",
+          "description": "Loo parool oma sotsiaalmeedia kontole. Kuigi see võib tunduda vähem oluline, võib kompromiteeritud sotsiaalmeedia viia identiteedivarguseni."
+        },
+        "work": {
+          "type": "Tööalane e-posti konto",
+          "description": "Loo parool oma töö meilikontole. See parool kaitseb tundlikku teavet sinu ettevõtte kohta ja peaks olema väga turvaline."
+        }
+      },
+      "password-feedback": {
+        "length-short": "Parool on liiga lühike. Vajab vähemalt {minLength} tähemärki.",
+        "length-met": "✓ Pikkuse nõue täidetud ({minLength}+ tähemärki)",
+        "length-requirement": "Pikkus: {length} tähemärki (min: {minLength})",
+        "needs-numbers": "Parool peaks sisaldama vähemalt ühte numbrit.",
+        "has-numbers": "✓ Sisaldab numbreid",
+        "contains-numbers": "Sisaldab numbreid",
+        "needs-special": "Parool peaks sisaldama vähemalt ühte erimärki.",
+        "has-special": "✓ Sisaldab erimärke",
+        "contains-special": "Sisaldab erimärke",
+        "needs-uppercase": "Parool peaks sisaldama vähemalt ühte suurt tähte.",
+        "has-uppercase": "✓ Sisaldab suuri tähti",
+        "contains-uppercase": "Sisaldab suurtähti",
+        "needs-lowercase": "Parool peaks sisaldama vähemalt ühte väikest tähte.",
+        "has-lowercase": "✓ Sisaldab väikeseid tähti",
+        "contains-lowercase": "Sisaldab väiketähti",
+        "extra-length": "Lisapikkuse boonus: +{extra} tähemärki",
+        "common-pattern": "Parool sisaldab levinud mustreid, mis on kergesti ära arvatavad.",
+        "reuse-warning": "TURVAOHT: Parool on sama mis kontol {accounts} ({points} punkti)",
+        "unknown-account": "Tundmatu konto"
+      },
+      "password-strength": {
+        "very-weak": "Väga nõrk",
+        "weak": "Nõrk",
+        "moderate": "Keskmine",
+        "strong": "Tugev",
+        "very-strong": "Väga tugev"
+      },
+      "challenge": {
+        "title": "Ülesanne {current} / {total}",
+        "create-password": "Loo parool:",
+        "password-placeholder": "Sisesta parool siia",
+        "show": "Näita",
+        "hide": "Peida",
+        "back": "Tagasi",
+        "submit": "Esita parool",
+        "complete": "Valmis"
+      },
+      "results": {
+        "title": "Paroolide tulemused",
+        "final-score": "Lõpptulemus:",
+        "points": "punkti",
+        "feedback-low": "Järgmine kord püüa luua turvalisemad paroolid!",
+        "feedback-medium": "Hea pingutus!",
+        "feedback-high": "Suurepärane tulemus!",
+        "password": "Parool:",
+        "strength": "Tugevus:",
+        "improvements": "Parandused:",
+        "play-again": "Mängi uuesti",
+        "none": "Puudub"
+      }
     }
   }
 }
