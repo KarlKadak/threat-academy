@@ -12,7 +12,7 @@ export const LoginButton: FC<Props> = async ({ className }) => {
   const user = await currentUser();
   const t = await getTranslations("auth");
   return (
-    <Link href={user ? "account" : "/login"}>
+    <Link href={user ? "/account" : "/login"}>
       <Button className={className}>
         {t(user ? "your-account" : "log-in")}
       </Button>
