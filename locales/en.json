@@ -79,5 +79,61 @@
     "home": "Home",
     "scenarios": "Scenarios",
     "leaderboards": "Leaderboards"
+  },
+  "password-perils": {
+    "slide-1": {
+      "title": "Welcome to the Password Perils challenge!",
+      "description": "Here you will learn how to protect your digital life.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "What is Password Security?",
+      "description": "Password security is the practice of protecting your online accounts by using strong, unique passwords. Passwords are often the first line of defense against unauthorized access.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Why is Password Security Important?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Identity Theft: Weak passwords can lead to personal information being stolen.",
+        "point-2": "Data Breaches: Accounts with common passwords are easy targets for hackers.",
+        "point-3": "Peace of Mind: Protect your privacy and enjoy a safer online experience."
+      }
+    },
+    "slide-4": {
+      "title": "Characteristics of Strong Passwords",
+      "description": "A strong password should include:",
+      "bulletPoints": {
+        "point-1": "At least 12 characters",
+        "point-2": "A mix of uppercase and lowercase letters",
+        "point-3": "Numbers and special symbols",
+        "point-4": "Avoid commonly used words and phrases"
+      }
+    },
+    "slide-5": {
+      "title": "Introducing Password Managers",
+      "description": "What are Password Managers? Password managers store and encrypt your passwords securely, helping you manage them easily.",
+      "bulletPoints": {}
+    },
+    "slide-6": {
+      "title": "Popular Password Managers",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "LastPass: Offers strong security features and a user-friendly interface.",
+        "point-2": "1Password: Great for families and teams with robust sharing options.",
+        "point-3": "Dashlane: Includes a password health report and dark web monitoring.",
+        "point-4": "Bitwarden: An open-source option with strong encryption."
+      }
+    },
+    "slide-7": {
+      "title": "Best Practices for Password Management",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Enable two-factor authentication.",
+        "point-2": "Regularly update passwords, especially after a security breach.",
+        "point-3": "Use a unique password for each account.",
+        "point-4": "Back up your password manager data securely."
+      }
+    }
   }
 }

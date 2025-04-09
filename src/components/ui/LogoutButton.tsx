@@ -19,7 +19,7 @@ export const LogoutButton: FC = () => {
   return (
     <Button
       onClick={handleLogout}
-      className={`cursor-pointer ${isSigningOut ? "opacity-50" : ""}`}
+      className={isSigningOut ? "opacity-50" : undefined}
       disabled={isSigningOut}
     >
       {isSigningOut ? t("logging-out") : t("log-out")}

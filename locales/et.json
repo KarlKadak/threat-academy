@@ -79,5 +79,61 @@
     "home": "Avaleht",
     "scenarios": "Situatsioonid",
     "leaderboards": "Edetabelid"
+  },
+  "password-perils": {
+    "slide-1": {
+      "title": "Tere tulemast paroolide turvalisuse väljakutsesse!",
+      "description": "Õpi, kuidas kaitsta oma digitaalset elu.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "Mis on paroolide turvalisus?",
+      "description": "Paroolide turvalisus on praktika, millega kaitstakse oma veebikontosid tugevate, ainulaadsete paroolidega. Paroolid on sageli esimeseks kaitseliiniks volitamata juurdepääsu vastu.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Miks on paroolide turvalisus oluline?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Isikuandmete vargus: nõrgad paroolid võivad viia isikliku teabe varastamiseni.",
+        "point-2": "Andmelekked: tavaliste paroolidega kontod on häkkerite jaoks lihtsad sihtmärgid.",
+        "point-3": "Rahulolu: kaitske oma privaatsust ja nautige turvalisemat veebikogemust."
+      }
+    },
+    "slide-4": {
+      "title": "Tugeva parooli omadused",
+      "description": "Tugev parool peaks sisaldama:",
+      "bulletPoints": {
+        "point-1": "Vähemalt 12 tähemärki",
+        "point-2": "Suure- ja väiketähed koos",
+        "point-3": "Numbrid ja erimärgid",
+        "point-4": "Vältida tavalisi sõnu ja fraase"
+      }
+    },
+    "slide-5": {
+      "title": "Tutvustame paroolihaldureid",
+      "description": "Mis on paroolihaldurid? Paroolihaldurid salvestavad ja krüpteerivad teie paroole turvaliselt, aidates teil neid hõlpsasti hallata.",
+      "bulletPoints": {}
+    },
+    "slide-6": {
+      "title": "Populaarsed paroolihaldurid",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "LastPass: pakub tugevaid turvafunktsioone ja kasutajasõbralikku liidest.",
+        "point-2": "1Password: suurepärane peredele ja meeskondadele, millel on tugevad jagamisvõimalused.",
+        "point-3": "Dashlane: sisaldab paroolide tervisearuannet ja tumedate veebiprobleemide jälgimist.",
+        "point-4": "Bitwarden: avatud lähtekoodiga valik tugeva krüptimisega."
+      }
+    },
+    "slide-7": {
+      "title": "Paroolihalduse parimad tavad",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Lülitage sisse kahefaktoriline autentimine.",
+        "point-2": "Uuendage paroole regulaarselt, eriti pärast turvarikkumist.",
+        "point-3": "Kasutage iga konto jaoks unikaalset parooli.",
+        "point-4": "Varundage oma paroolihalduri andmed turvaliselt."
+      }
+    }
   }
 }
