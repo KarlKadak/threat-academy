@@ -53,13 +53,7 @@ export const Game: FC<GameProps> = ({ introSlides, handleSlideChange }) => {
   };
 
   return (
-    <div className="p-8">
-      {introSlides && (
-        <ToggleIntroSlidesButton
-          displayedText={showIntroSlides ? t("close-intro") : t("open-intro")}
-          onClick={toggleIntroSlides}
-        />
-      )}
+    <>
       {introSlides && (
         <div
           className={`flex flex-col items-center gap-4 ${
@@ -110,7 +104,13 @@ export const Game: FC<GameProps> = ({ introSlides, handleSlideChange }) => {
           </div>
         </div>
       )}
-    </div>
+      {introSlides && (
+        <ToggleIntroSlidesButton
+          displayedText={showIntroSlides ? t("close-intro") : t("open-intro")}
+          onClick={toggleIntroSlides}
+        />
+      )}
+    </>
   );
 };
 
@@ -124,7 +124,7 @@ const ToggleIntroSlidesButton: FC<ToggleIntroSlidesButtonProps> = ({
   onClick,
 }) => {
   return (
-    <div className="flex justify-center mb-4">
+    <div className="flex justify-center mt-4">
       <Button onClick={onClick} className="margin-auto">
         {displayedText}
       </Button>

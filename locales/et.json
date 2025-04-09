@@ -93,7 +93,7 @@
     },
     "slide-2": {
       "title": "Mis on paroolide turvalisus?",
-      "description": "Paroolide turvalisus on praktika, millega kaitstakse oma veebikontosid tugevate, ainulaadsete paroolidega. Paroolid on sageli esimeseks kaitseliiniks autoriseerimata ligipääsu vastu.",
+      "description": "Paroolide turvalisus on meetod, millega kaitstakse oma veebikontosid tugevate, ainulaadsete paroolidega. Paroolid on sageli esimeseks kaitseliiniks autoriseerimata ligipääsu vastu.",
       "bulletPoints": {}
     },
     "slide-3": {
@@ -136,7 +136,7 @@
       "bulletPoints": {
         "point-1": "lülita sisse kaheastmeline autentimine (2FA)",
         "point-2": "uuenda paroole regulaarselt",
-        "point-3": "kasuta iga konto jaoks unikaalset parooli või:",
+        "point-3": "kasuta iga konto jaoks unikaalset parooli, või",
         "point-4": "kasuta paroolihaldurit, et luua ja hallata tugevaid paroole"
       }
     }
