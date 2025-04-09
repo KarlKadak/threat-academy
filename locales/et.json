@@ -100,7 +100,7 @@
       "title": "Miks on turvaliste paroolide kasutamine oluline?",
       "description": "",
       "bulletPoints": {
-        "point-1": "tavaliste paroolidega kontod on häkkerite jaoks lihtsad sihtmärgid",
+        "point-1": "lihtsamate paroolidega kontod on häkkerite jaoks lihtsad sihtmärgid",
         "point-2": "nõrgad paroolid võivad viia isikuandmete ja identiteedi varastamiseni",
         "point-3": "kaitsed oma privaatsust ja naudid turvalisemat veebikogemust"
       }
@@ -117,7 +117,7 @@
     },
     "slide-5": {
       "title": "Paroolihaldurid",
-      "description": "Mis on paroolihaldurid? Paroolihaldurid salvestavad ja krüpteerivad teie paroole turvaliselt, aidates teil neid hõlpsasti hallata.",
+      "description": "Mis on paroolihaldurid? Paroolihaldurid salvestavad ja krüpteerivad su paroole turvaliselt, aidates sul neid hõlpsasti hallata.",
       "bulletPoints": {}
     },
     "slide-6": {
