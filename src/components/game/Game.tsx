@@ -13,6 +13,7 @@ import { Card, CardContent } from "../ui/card";
 import { buildIntroSlideDiv } from "@/lib/game";
 import { IntroSlide } from "@/types/game";
 import { Button } from "../ui/button";
+import { useTranslations } from "next-intl";
 
 type GameProps = {
   introSlides?: IntroSlide[];
@@ -20,6 +21,8 @@ type GameProps = {
 };
 
 export const Game: FC<GameProps> = ({ introSlides, handleSlideChange }) => {
+  const t = useTranslations("game-common");
+
   const [showIntroSlides, setShowIntroSlides] = useState(!!introSlides);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
@@ -53,7 +56,7 @@ export const Game: FC<GameProps> = ({ introSlides, handleSlideChange }) => {
     <div className="p-8">
       {introSlides && (
         <ToggleIntroSlidesButton
-          isIntroOpen={showIntroSlides}
+          displayedText={showIntroSlides ? t("close-intro") : t("open-intro")}
           onClick={toggleIntroSlides}
         />
       )}
@@ -76,9 +79,11 @@ export const Game: FC<GameProps> = ({ introSlides, handleSlideChange }) => {
                       <CardContent className="flex aspect-square items-center justify-center p-6">
                         {buildIntroSlideDiv(
                           introSlides[index],
-                          index === introSlides.length - 1,
                           index === introSlides.length - 1
-                            ? toggleIntroSlides
+                            ? {
+                                continueButtonText: t("continue"),
+                                toggleIntroSlides,
+                              }
                             : undefined
                         )}
                       </CardContent>
@@ -110,18 +115,18 @@ export const Game: FC<GameProps> = ({ introSlides, handleSlideChange }) => {
 };
 
 type ToggleIntroSlidesButtonProps = {
-  isIntroOpen: boolean;
+  displayedText: string;
   onClick: () => void;
 };
 
 const ToggleIntroSlidesButton: FC<ToggleIntroSlidesButtonProps> = ({
-  isIntroOpen,
+  displayedText,
   onClick,
 }) => {
   return (
     <div className="flex justify-center mb-4">
       <Button onClick={onClick} className="margin-auto">
-        {isIntroOpen ? "Close Intro" : "Open Intro"}
+        {displayedText}
       </Button>
     </div>
   );

@@ -7,8 +7,10 @@ import { Button } from "@/components/ui/button";
 
 export const buildIntroSlideDiv = (
   slide: IntroSlide,
-  includeContinueButton?: boolean,
-  closeIntro?: () => void
+  constinueButton?: {
+    continueButtonText: string;
+    toggleIntroSlides: () => void;
+  }
 ) => {
   if (isIntroSlideContent(slide)) {
     return slide;
@@ -29,9 +31,11 @@ export const buildIntroSlideDiv = (
               ))}
             </ul>
           )}
-          {includeContinueButton && (
+          {constinueButton && (
             <div className="w-full flex justify-center mt-8">
-              <Button onClick={closeIntro}>Continue</Button>
+              <Button onClick={constinueButton.toggleIntroSlides}>
+                {constinueButton.continueButtonText}
+              </Button>
             </div>
           )}
         </div>

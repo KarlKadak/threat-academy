@@ -80,9 +80,14 @@
     "scenarios": "Scenarios",
     "leaderboards": "Leaderboards"
   },
+  "game-common": {
+    "continue": "Continue",
+    "close-intro": "Close intro",
+    "open-intro": "Open intro"
+  },
   "password-perils": {
     "slide-1": {
-      "title": "Welcome to the Password Perils challenge!",
+      "title": "Welcome to the Password Perils scenario!",
       "description": "Here you will learn how to protect your digital life.",
       "bulletPoints": {}
     },
@@ -95,18 +100,18 @@
       "title": "Why is Password Security Important?",
       "description": "",
       "bulletPoints": {
-        "point-1": "Identity Theft: Weak passwords can lead to personal information being stolen.",
-        "point-2": "Data Breaches: Accounts with common passwords are easy targets for hackers.",
+        "point-1": "Data Breaches: Accounts with common passwords are easy targets for hackers.",
+        "point-2": "Identity Theft: Weak passwords can lead to personal information and your identity being stolen.",
         "point-3": "Peace of Mind: Protect your privacy and enjoy a safer online experience."
       }
     },
     "slide-4": {
       "title": "Characteristics of Strong Passwords",
-      "description": "A strong password should include:",
+      "description": "A strong password should:",
       "bulletPoints": {
-        "point-1": "At least 12 characters",
-        "point-2": "A mix of uppercase and lowercase letters",
-        "point-3": "Numbers and special symbols",
+        "point-1": "Compose of least 12 characters",
+        "point-2": "Contain a mix of uppercase and lowercase letters",
+        "point-3": "Contain numbers and special symbols",
         "point-4": "Avoid commonly used words and phrases"
       }
     },
@@ -121,8 +126,8 @@
       "bulletPoints": {
         "point-1": "LastPass: Offers strong security features and a user-friendly interface.",
         "point-2": "1Password: Great for families and teams with robust sharing options.",
-        "point-3": "Dashlane: Includes a password health report and dark web monitoring.",
-        "point-4": "Bitwarden: An open-source option with strong encryption."
+        "point-3": "Dashlane: Includes a password health report.",
+        "point-4": "Bitwarden: An open-source option."
       }
     },
     "slide-7": {
@@ -130,9 +135,9 @@
       "description": "",
       "bulletPoints": {
         "point-1": "Enable two-factor authentication.",
-        "point-2": "Regularly update passwords, especially after a security breach.",
-        "point-3": "Use a unique password for each account.",
-        "point-4": "Back up your password manager data securely."
+        "point-2": "Regularly update passwords.",
+        "point-3": "Use a unique password for each account, or:",
+        "point-4": "Use a password manager to create and manage secure passwords."
       }
     }
   }
