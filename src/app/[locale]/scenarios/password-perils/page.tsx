@@ -1,11 +1,15 @@
 import { Game } from "@/components/game/Game";
 import { FC } from "react";
-import { introSlides } from "./gameContent";
+import { passwordPerilsIntroSlides } from "./passwordPerilsIntroSlides";
+import { PasswordPerilsGameEngine } from "./PasswordPerilsGameEngine";
 
 const PasswordGamePage: FC = () => {
   return (
     <div className="p-8 flex flex-col items-center">
-      <Game introSlides={introSlides} />
+      <Game
+        introSlides={passwordPerilsIntroSlides}
+        gameEngine={<PasswordPerilsGameEngine />}
+      />
     </div>
   );
 };

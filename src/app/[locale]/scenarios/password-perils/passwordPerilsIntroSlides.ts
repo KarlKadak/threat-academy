@@ -1,6 +1,6 @@
 import { IntroSlide } from "@/types/game";
 
-export const introSlides: IntroSlide[] = [
+export const passwordPerilsIntroSlides: IntroSlide[] = [
   {
     translationNamespace: "password-perils",
     titleKey: "slide-1.title",

@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, useState } from "react";
+import React, { FC, JSX, useState } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -16,11 +16,16 @@ import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
 
 type GameProps = {
+  gameEngine: JSX.Element;
   introSlides?: IntroSlide[];
   handleSlideChange?: (index: number) => void;
 };
 
-export const Game: FC<GameProps> = ({ introSlides, handleSlideChange }) => {
+export const Game: FC<GameProps> = ({
+  gameEngine,
+  introSlides,
+  handleSlideChange,
+}) => {
   const t = useTranslations("game-common");
 
   const [showIntroSlides, setShowIntroSlides] = useState(!!introSlides);
@@ -57,7 +62,7 @@ export const Game: FC<GameProps> = ({ introSlides, handleSlideChange }) => {
       {introSlides && (
         <div
           className={`flex flex-col items-center gap-4 ${
-            showIntroSlides ? "" : "hidden"
+            showIntroSlides ? undefined : "hidden"
           }`}
         >
           <Carousel
@@ -110,6 +115,13 @@ export const Game: FC<GameProps> = ({ introSlides, handleSlideChange }) => {
           onClick={toggleIntroSlides}
         />
       )}
+      <div
+        className={`flex flex-col items-center gap-4 ${
+          introSlides && showIntroSlides ? "hidden" : undefined
+        }`}
+      >
+        {gameEngine}
+      </div>
     </>
   );
 };
@@ -124,7 +136,7 @@ const ToggleIntroSlidesButton: FC<ToggleIntroSlidesButtonProps> = ({
   onClick,
 }) => {
   return (
-    <div className="flex justify-center mt-4">
+    <div className="flex justify-center my-4">
       <Button onClick={onClick} className="margin-auto">
         {displayedText}
       </Button>

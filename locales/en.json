@@ -109,7 +109,7 @@
       "title": "Characteristics of Strong Passwords",
       "description": "A strong password should:",
       "bulletPoints": {
-        "point-1": "Compose of least 12 characters",
+        "point-1": "Compose of least 12 characters, but the longer, the safer",
         "point-2": "Contain a mix of uppercase and lowercase letters",
         "point-3": "Contain numbers and special symbols",
         "point-4": "Avoid commonly used words and phrases"

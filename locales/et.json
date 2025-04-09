@@ -109,7 +109,7 @@
       "title": "Tugeva parooli omadused",
       "description": "Tugev parool peaks:",
       "bulletPoints": {
-        "point-1": "koosnema vähemalt 12 tähemärgist",
+        "point-1": "koosnema vähemalt 12 tähemärgist, kuid mida pikem, seda turvalisem see on",
         "point-2": "sisaldama suuri ja väikeseid tähti",
         "point-3": "sisaldama numbreid ja erimärke",
         "point-4": "vältima tavalisi sõnu ja fraase"
