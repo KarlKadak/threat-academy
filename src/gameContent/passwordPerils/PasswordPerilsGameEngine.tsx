@@ -1,10 +1,12 @@
 "use client";
 
-import { FC, useState, useEffect } from "react";
+import { FC, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
+import { updateGameStateAction } from "@/actions/dataActions";
+import { passwordPerilsIntroSlides } from "./passwordPerilsConstants";
 
 type PasswordRequirements = {
   minLength: number;
@@ -46,7 +48,9 @@ const standardPasswordRequirements = {
   requiresLowercase: true,
 };
 
-const createAccountChallenges = (t: any): AccountChallenge[] => [
+const createAccountChallenges = (
+  t: ReturnType<typeof useTranslations>
+): AccountChallenge[] => [
   {
     id: "banking",
     accountType: t("game.accounts.banking.type"),
@@ -85,7 +89,7 @@ const defaultGameState: PasswordPerilsGameState = {
 const evaluatePassword = (
   password: string,
   challenge: AccountChallenge,
-  t: any
+  t: ReturnType<typeof useTranslations>
 ) => {
   const { requirements } = challenge;
   const details: string[] = [];
@@ -210,7 +214,7 @@ const evaluatePassword = (
 // Function to calculate strength percentage and message
 const calculateStrength = (
   score: number,
-  t: any
+  t: ReturnType<typeof useTranslations>
 ): { strength: number; message: string } => {
   const maxPossiblePoints = 60;
   const strengthPercent = Math.max(
@@ -231,14 +235,12 @@ const calculateStrength = (
 
 type PasswordPerilsGameEngineProps = {
   initialGameState?: PasswordPerilsGameState;
-  onGameStateChange?: (gameState: PasswordPerilsGameState) => void;
 };
 
 export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
   initialGameState,
-  onGameStateChange,
 }) => {
-  const t = useTranslations("password-perils");
+  const t = useTranslations("PASSWORD_PERILS");
 
   const [gameState, setGameState] = useState<PasswordPerilsGameState>(
     initialGameState ?? defaultGameState
@@ -250,43 +252,36 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
   const accountChallenges = createAccountChallenges(t);
   const currentChallenge = accountChallenges[gameState.currentStage];
 
-  // Run callback when game state changes
-  useEffect(() => {
-    onGameStateChange?.(gameState);
-  }, [gameState, onGameStateChange]);
-
   // Submit the password for the current challenge
-  const submitPassword = () => {
+  const submitPassword = async () => {
     if (!currentPassword) return;
 
-    setGameState((prev) => {
-      const updatedPasswords = {
-        ...prev.userPasswords,
-        [currentChallenge.id]: currentPassword,
-      };
+    const updatedPasswords = {
+      ...gameState.userPasswords,
+      [currentChallenge.id]: currentPassword,
+    };
 
-      setCurrentPassword("");
+    setCurrentPassword("");
 
-      const isLastStage = prev.currentStage === accountChallenges.length - 1;
+    const isLastStage = gameState.currentStage === accountChallenges.length - 1;
 
-      return {
-        ...prev,
-        userPasswords: updatedPasswords,
-        currentStage: isLastStage ? prev.currentStage : prev.currentStage + 1,
-        complete: isLastStage,
-      };
-    });
-  };
+    const newState = {
+      ...gameState,
+      userPasswords: updatedPasswords,
+      currentStage: isLastStage
+        ? gameState.currentStage
+        : gameState.currentStage + 1,
+      complete: isLastStage,
+    };
 
-  useEffect(() => {
-    if (gameState.complete) {
+    if (newState.complete) {
       // Evaluate all passwords and calculate the final score.
       const updatedFeedbacks: PasswordPerilsGameState["feedbacks"] = {};
       let totalScore = 0;
 
       // Initial password evaluation
       accountChallenges.forEach((challenge) => {
-        const password = gameState.userPasswords[challenge.id];
+        const password = newState.userPasswords[challenge.id];
         if (password) {
           const evaluation = evaluatePassword(password, challenge, t);
           updatedFeedbacks[challenge.id] = {
@@ -300,7 +295,7 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
       // Check for password reuse and apply penalties.
       const passwordGroups: Record<string, string[]> = {};
 
-      Object.entries(gameState.userPasswords).forEach(
+      Object.entries(newState.userPasswords).forEach(
         ([accountId, password]) => {
           if (!passwordGroups[password]) {
             passwordGroups[password] = [];
@@ -310,11 +305,12 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
       );
 
       const reusedPasswordGroups = Object.entries(passwordGroups)
-        .filter(([_, accounts]) => accounts.length > 1)
+        .filter(([, accounts]) => accounts.length > 1)
         .map(([password, accounts]) => ({ password, accounts }));
 
       const penaltyPoints = -30;
 
+      // Only apply penalties to passwords that are actually reused
       reusedPasswordGroups.forEach((group) => {
         group.accounts.forEach((accountId) => {
           const feedback = updatedFeedbacks[accountId];
@@ -356,13 +352,19 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
         0
       );
 
-      setGameState((prev) => ({
-        ...prev,
-        feedbacks: updatedFeedbacks,
-        score: Math.max(0, totalScore), // Ensure final score is not negative
-      }));
+      newState.feedbacks = updatedFeedbacks;
+      newState.score = Math.max(0, totalScore);
     }
-  }, [gameState.complete]);
+
+    setGameState(newState);
+
+    await updateGameStateAction(
+      "PASSWORD_PERILS",
+      newState,
+      passwordPerilsIntroSlides.length + newState.currentStage,
+      newState.complete ? newState.score : undefined
+    );
+  };
 
   // Go back to previous challenge
   const goToPrevious = () => {
@@ -413,6 +415,12 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
                   ? t("game.results.feedback-medium")
                   : t("game.results.feedback-high")}
               </p>
+            </div>
+
+            <div className="mt-6 flex justify-center">
+              <Button onClick={restartGame} className="px-8">
+                {t("game.results.play-again")}
+              </Button>
             </div>
 
             <div className="mt-8">
@@ -529,12 +537,6 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
                   );
                 })}
               </div>
-            </div>
-
-            <div className="mt-6 flex justify-center">
-              <Button onClick={restartGame} className="px-8">
-                {t("game.results.play-again")}
-              </Button>
             </div>
           </CardContent>
         </Card>

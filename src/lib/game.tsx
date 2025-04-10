@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 
 export const buildIntroSlideDiv = (
   slide: IntroSlide,
-  constinueButton?: {
+  t: ReturnType<typeof useTranslations>,
+  continueButton?: {
     continueButtonText: string;
     toggleIntroSlides: () => void;
   }
@@ -15,7 +16,6 @@ export const buildIntroSlideDiv = (
   if (isIntroSlideContent(slide)) {
     return slide;
   } else if (isIntroSlideData(slide)) {
-    const t = useTranslations(slide.translationNamespace);
     return (
       <div className="flex flex-col p-4 w-full text-lg">
         <div>
@@ -31,10 +31,10 @@ export const buildIntroSlideDiv = (
               ))}
             </ul>
           )}
-          {constinueButton && (
+          {continueButton && (
             <div className="w-full flex justify-center mt-8">
-              <Button onClick={constinueButton.toggleIntroSlides}>
-                {constinueButton.continueButtonText}
+              <Button onClick={continueButton.toggleIntroSlides}>
+                {continueButton.continueButtonText}
               </Button>
             </div>
           )}

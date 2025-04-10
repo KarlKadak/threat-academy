@@ -42,7 +42,7 @@
         "title": "Wi-Fi Woes",
         "description": "Secure your connections on various types of Wi-Fi networks."
       },
-      "password-perils": {
+      "PASSWORD_PERILS": {
         "title": "Password Perils",
         "description": "Create and manage strong, unique passwords for all your accounts."
       }
@@ -80,7 +80,7 @@
     "close-intro": "Close intro",
     "open-intro": "Open intro"
   },
-  "password-perils": {
+  "PASSWORD_PERILS": {
     "slide-1": {
       "title": "Welcome to the Password Perils scenario!",
       "description": "Here you will learn how to protect your digital life.",
@@ -197,8 +197,8 @@
         "final-score": "Final Score:",
         "points": "points",
         "feedback-low": "Try harder next time!",
-        "feedback-medium": "Good effort!",
-        "feedback-high": "Excellent work!",
+        "feedback-medium": "Average result.",
+        "feedback-high": "Good work!",
         "password": "Password:",
         "strength": "Strength:",
         "improvements": "Improvements:",

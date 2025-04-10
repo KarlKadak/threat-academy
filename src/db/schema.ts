@@ -28,6 +28,8 @@ export const gameEnum = pgEnum("game_enum", [
   "PASSWORD_PERILS",
 ]);
 
+export type Game = (typeof gameEnum)["enumValues"][number];
+
 export const gameStatesTable = pgTable(
   "game_states",
   {
@@ -35,8 +37,8 @@ export const gameStatesTable = pgTable(
       .notNull()
       .references(() => usersTable.id),
     game: gameEnum("game").notNull(),
-    score: integer("score"),
-    progress: integer("progress").notNull(),
+    highScore: integer("high_score"),
+    currentProgress: integer("current_progress").notNull(),
     gameState: json("game_state"),
   },
   (table) => [
@@ -44,8 +46,11 @@ export const gameStatesTable = pgTable(
       name: "game_state_pk",
       columns: [table.userId, table.game],
     }),
-    check("score_not_negative_check", sql`${table.score} >= 0`),
-    check("progress_not_negative_check", sql`${table.progress} >= 0`),
+    check("high_score_not_negative_check", sql`${table.highScore} >= 0`),
+    check(
+      "current_progress_not_negative_check",
+      sql`${table.currentProgress} >= 0`
+    ),
   ]
 );
 

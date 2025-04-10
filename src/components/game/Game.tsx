@@ -14,22 +14,29 @@ import { buildIntroSlideDiv } from "@/lib/game";
 import { IntroSlide } from "@/types/game";
 import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
+import { Game as GameEnum } from "@/db/schema";
+import { handleProgressChangeAction } from "@/actions/dataActions";
 
 type GameProps = {
+  game: GameEnum;
   gameEngine: JSX.Element;
-  introSlides?: IntroSlide[];
-  handleSlideChange?: (index: number) => void;
+  intro?: {
+    slides: IntroSlide[];
+    showSlidesInitially: boolean;
+    initialSlideIndex: number;
+  };
 };
 
-export const Game: FC<GameProps> = ({
-  gameEngine,
-  introSlides,
-  handleSlideChange,
-}) => {
+export const Game: FC<GameProps> = ({ game, gameEngine, intro }) => {
   const t = useTranslations("game-common");
+  const tGame = useTranslations(game);
 
-  const [showIntroSlides, setShowIntroSlides] = useState(!!introSlides);
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [showIntroSlides, setShowIntroSlides] = useState(
+    intro?.showSlidesInitially ?? false
+  );
+  const [currentSlide, setCurrentSlide] = useState(
+    intro?.initialSlideIndex ?? 0
+  );
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
 
   const toggleIntroSlides = () => {
@@ -52,14 +59,15 @@ export const Game: FC<GameProps> = ({
     });
   };
 
-  const goToSlide = (index: number) => {
+  const goToSlide = async (index: number) => {
+    if (!intro) return;
     carouselApi?.scrollTo(index);
-    handleSlideChange?.(index);
+    await handleProgressChangeAction(game, index, intro.slides.length);
   };
 
   return (
     <>
-      {introSlides && (
+      {intro && (
         <div
           className={`flex flex-col items-center gap-4 ${
             showIntroSlides ? undefined : "hidden"
@@ -71,14 +79,15 @@ export const Game: FC<GameProps> = ({
             currentIndex={currentSlide}
           >
             <CarouselContent>
-              {introSlides.map((_, index) => (
+              {intro.slides.map((_, index) => (
                 <CarouselItem key={index}>
                   <div className="p-1">
                     <Card>
                       <CardContent className="flex aspect-square items-center justify-center p-6">
                         {buildIntroSlideDiv(
-                          introSlides[index],
-                          index === introSlides.length - 1
+                          intro.slides[index],
+                          tGame,
+                          index === intro.slides.length - 1
                             ? {
                                 continueButtonText: t("continue"),
                                 toggleIntroSlides,
@@ -95,7 +104,7 @@ export const Game: FC<GameProps> = ({
             <CarouselNext />
           </Carousel>
           <div className="flex gap-2">
-            {introSlides.map((_, index) => (
+            {intro.slides.map((_, index) => (
               <Button
                 key={index}
                 variant={currentSlide === index ? "default" : "outline"}
@@ -109,7 +118,7 @@ export const Game: FC<GameProps> = ({
           </div>
         </div>
       )}
-      {introSlides && (
+      {intro && (
         <ToggleIntroSlidesButton
           displayedText={showIntroSlides ? t("close-intro") : t("open-intro")}
           onClick={toggleIntroSlides}
@@ -117,7 +126,7 @@ export const Game: FC<GameProps> = ({
       )}
       <div
         className={`flex flex-col items-center gap-4 ${
-          introSlides && showIntroSlides ? "hidden" : undefined
+          intro && showIntroSlides ? "hidden" : undefined
         }`}
       >
         {gameEngine}

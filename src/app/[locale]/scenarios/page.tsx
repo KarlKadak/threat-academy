@@ -53,8 +53,8 @@ const getScenarios = async (): Promise<Scenario[]> => {
     },
     {
       id: "password-perils",
-      title: t("scenarios.password-perils.title"),
-      description: t("scenarios.password-perils.description"),
+      title: t("scenarios.PASSWORD_PERILS.title"),
+      description: t("scenarios.PASSWORD_PERILS.description"),
       icon: <Lock className="w-8 h-8" />,
       difficulty: "easy",
       progress: 100,

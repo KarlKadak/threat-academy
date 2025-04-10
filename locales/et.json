@@ -42,7 +42,7 @@
         "title": "WiFi ohud",
         "description": "Kaitse oma ühendusi erinevat tüüpi WiFi võrkudes."
       },
-      "password-perils": {
+      "PASSWORD_PERILS": {
         "title": "Turvalised paroolid",
         "description": "Õpi looma ja haldama tugevaid, unikaalseid paroole kõigile oma kontodele."
       }
@@ -80,7 +80,7 @@
     "close-intro": "Sulge sissejuhatus",
     "open-intro": "Ava sissejuhatus"
   },
-  "password-perils": {
+  "PASSWORD_PERILS": {
     "slide-1": {
       "title": "Tere tulemast turvaliste paroolide situatsiooni!",
       "description": "Siin õpid, kuidas kaitsta oma digitaalset elu.",
@@ -196,9 +196,9 @@
         "title": "Paroolide tulemused",
         "final-score": "Lõpptulemus:",
         "points": "punkti",
-        "feedback-low": "Järgmine kord püüa luua turvalisemad paroolid!",
-        "feedback-medium": "Hea pingutus!",
-        "feedback-high": "Suurepärane tulemus!",
+        "feedback-low": "Pinguta rohkem!",
+        "feedback-medium": "Kesine tulemus.",
+        "feedback-high": "Hea tulemus!",
         "password": "Parool:",
         "strength": "Tugevus:",
         "improvements": "Parandused:",

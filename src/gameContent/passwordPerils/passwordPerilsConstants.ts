@@ -1,18 +1,20 @@
 import { IntroSlide } from "@/types/game";
 
+export const passwordPerilsGameProgressMax = 5;
+
 export const passwordPerilsIntroSlides: IntroSlide[] = [
   {
-    translationNamespace: "password-perils",
+    translationNamespace: "PASSWORD_PERILS",
     titleKey: "slide-1.title",
     descriptionKey: "slide-1.description",
   },
   {
-    translationNamespace: "password-perils",
+    translationNamespace: "PASSWORD_PERILS",
     titleKey: "slide-2.title",
     descriptionKey: "slide-2.description",
   },
   {
-    translationNamespace: "password-perils",
+    translationNamespace: "PASSWORD_PERILS",
     titleKey: "slide-3.title",
     descriptionKey: "slide-3.description",
     bulletPointKeys: [
@@ -22,7 +24,7 @@ export const passwordPerilsIntroSlides: IntroSlide[] = [
     ],
   },
   {
-    translationNamespace: "password-perils",
+    translationNamespace: "PASSWORD_PERILS",
     titleKey: "slide-4.title",
     descriptionKey: "slide-4.description",
     bulletPointKeys: [
@@ -33,12 +35,12 @@ export const passwordPerilsIntroSlides: IntroSlide[] = [
     ],
   },
   {
-    translationNamespace: "password-perils",
+    translationNamespace: "PASSWORD_PERILS",
     titleKey: "slide-5.title",
     descriptionKey: "slide-5.description",
   },
   {
-    translationNamespace: "password-perils",
+    translationNamespace: "PASSWORD_PERILS",
     titleKey: "slide-6.title",
     descriptionKey: "slide-6.description",
     bulletPointKeys: [
@@ -49,7 +51,7 @@ export const passwordPerilsIntroSlides: IntroSlide[] = [
     ],
   },
   {
-    translationNamespace: "password-perils",
+    translationNamespace: "PASSWORD_PERILS",
     titleKey: "slide-7.title",
     descriptionKey: "slide-7.description",
     bulletPointKeys: [

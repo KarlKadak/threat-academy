@@ -33,7 +33,7 @@ export const AccountInfoCard: FC<Props> = async ({ user, className }) => {
                 <div key={game}>
                   game: {game}
                   <br />
-                  score: {gameState ? gameState.score : "N/A"}
+                  score: {gameState?.highScore ? gameState.highScore : "N/A"}
                   <br />
                 </div>
               );
