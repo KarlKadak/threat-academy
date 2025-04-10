@@ -45,10 +45,11 @@ export const LanguageSwitcher: FC<Props> = ({ variant }) => {
   const currentLocale = useLocale();
 
   const onChange = (newLocale: string) => {
-    currentLocale !== newLocale &&
+    if (currentLocale !== newLocale) {
       startTransition(() => {
         router.replace(pathname, { locale: newLocale });
       });
+    }
   };
 
   return (

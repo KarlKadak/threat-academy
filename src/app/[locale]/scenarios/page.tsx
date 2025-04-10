@@ -13,6 +13,7 @@ import { Progress } from "@/components/ui/progress";
 import { Mail, WormIcon, Wifi, Lock } from "lucide-react";
 import { currentUser } from "@clerk/nextjs/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FC } from "react";
 
 type Scenario = {
   id: string;
@@ -23,51 +24,54 @@ type Scenario = {
   progress: number;
 };
 
-const getScenarios = (t: any): Scenario[] => [
-  {
-    id: "phishing-frenzy",
-    title: t("scenarios.phishing-frenzy.title"),
-    description: t("scenarios.phishing-frenzy.description"),
-    icon: <Mail className="w-8 h-8" />,
-    difficulty: "easy",
-    progress: 0,
-  },
-  {
-    id: "malware-mayhem",
-    title: t("scenarios.malware-mayhem.title"),
-    description: t("scenarios.malware-mayhem.description"),
-    icon: <WormIcon className="w-8 h-8" />,
-    difficulty: "medium",
-    progress: 30,
-  },
-  {
-    id: "wifi-woes",
-    title: t("scenarios.wifi-woes.title"),
-    description: t("scenarios.wifi-woes.description"),
-    icon: <Wifi className="w-8 h-8" />,
-    difficulty: "hard",
-    progress: 70,
-  },
-  {
-    id: "password-perils",
-    title: t("scenarios.password-perils.title"),
-    description: t("scenarios.password-perils.description"),
-    icon: <Lock className="w-8 h-8" />,
-    difficulty: "easy",
-    progress: 100,
-  },
-];
+const getScenarios = async (): Promise<Scenario[]> => {
+  const t = await getTranslations("scenarios-page");
+  return [
+    {
+      id: "phishing-frenzy",
+      title: t("scenarios.phishing-frenzy.title"),
+      description: t("scenarios.phishing-frenzy.description"),
+      icon: <Mail className="w-8 h-8" />,
+      difficulty: "easy",
+      progress: 0,
+    },
+    {
+      id: "malware-mayhem",
+      title: t("scenarios.malware-mayhem.title"),
+      description: t("scenarios.malware-mayhem.description"),
+      icon: <WormIcon className="w-8 h-8" />,
+      difficulty: "medium",
+      progress: 30,
+    },
+    {
+      id: "wifi-woes",
+      title: t("scenarios.wifi-woes.title"),
+      description: t("scenarios.wifi-woes.description"),
+      icon: <Wifi className="w-8 h-8" />,
+      difficulty: "hard",
+      progress: 70,
+    },
+    {
+      id: "password-perils",
+      title: t("scenarios.password-perils.title"),
+      description: t("scenarios.password-perils.description"),
+      icon: <Lock className="w-8 h-8" />,
+      difficulty: "easy",
+      progress: 100,
+    },
+  ];
+};
 
-export default async function Scenarios({
+const ScenariosPage = async ({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}) {
+}) => {
   // Enable static rendering
   setRequestLocale((await params).locale);
   const t = await getTranslations("scenarios-page");
   const user = await currentUser();
-  const scenarios = getScenarios(t);
+  const scenarios = await getScenarios();
 
   return (
     <div className="flex flex-col p-8">
@@ -79,24 +83,26 @@ export default async function Scenarios({
               key={scenario.id}
               scenario={scenario}
               isUserLoggedIn={!!user}
-              t={t}
             />
           ))}
         </div>
       </main>
     </div>
   );
-}
+};
 
-function ScenarioCard({
-  scenario,
-  isUserLoggedIn,
-  t,
-}: {
+export default ScenariosPage;
+
+type ScenarioCardProps = {
   scenario: Scenario;
   isUserLoggedIn: boolean;
-  t: any;
-}) {
+};
+
+const ScenarioCard: FC<ScenarioCardProps> = async ({
+  scenario,
+  isUserLoggedIn,
+}) => {
+  const t = await getTranslations("scenarios-page");
   return (
     <Card className="flex flex-col justify-between">
       <div className="flex flex-col gap-4">
@@ -143,4 +149,4 @@ function ScenarioCard({
       </CardFooter>
     </Card>
   );
-}
+};
