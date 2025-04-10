@@ -8,9 +8,7 @@
   ],
   "workspaceFolder": "/workspace",
   "remoteEnv": {
-    "EDITOR": "/usr/bin/nano",
-    "NODE_ENV": "development",
-    "DATABASE_URL": "postgres://postgres:postgres@db:5432/postgres"
+    "EDITOR": "/usr/bin/nano"
   },
   "customizations": {
     "vscode": {
