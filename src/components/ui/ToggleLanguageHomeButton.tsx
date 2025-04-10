@@ -19,7 +19,7 @@ export const ToggleLanguageHomeButton: FC = () => {
       variant="secondary"
       size="lg"
       onClick={toggleLocale}
-      className="cursor-pointer font-bold"
+      className="font-bold"
     >
       {t("language-button")}
     </Button>

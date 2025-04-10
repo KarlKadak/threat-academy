@@ -42,7 +42,7 @@
         "title": "WiFi ohud",
         "description": "Kaitse oma ühendusi erinevat tüüpi WiFi võrkudes."
       },
-      "password-perils": {
+      "PASSWORD_PERILS": {
         "title": "Turvalised paroolid",
         "description": "Õpi looma ja haldama tugevaid, unikaalseid paroole kõigile oma kontodele."
       }
@@ -74,5 +74,137 @@
     "home": "Avaleht",
     "scenarios": "Situatsioonid",
     "leaderboards": "Edetabelid"
+  },
+  "game-common": {
+    "continue": "Jätka",
+    "close-intro": "Sulge sissejuhatus",
+    "open-intro": "Ava sissejuhatus"
+  },
+  "PASSWORD_PERILS": {
+    "slide-1": {
+      "title": "Tere tulemast turvaliste paroolide situatsiooni!",
+      "description": "Siin õpid, kuidas kaitsta oma digitaalset elu.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "Mis on paroolide turvalisus?",
+      "description": "Paroolide turvalisus on meetod, millega kaitstakse oma veebikontosid tugevate, ainulaadsete paroolidega. Paroolid on sageli esimeseks kaitseliiniks autoriseerimata ligipääsu vastu.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Miks on turvaliste paroolide kasutamine oluline?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "lihtsamate paroolidega kontod on häkkerite jaoks lihtsad sihtmärgid",
+        "point-2": "nõrgad paroolid võivad viia isikuandmete ja identiteedi varastamiseni",
+        "point-3": "kaitsed oma privaatsust ja naudid turvalisemat veebikogemust"
+      }
+    },
+    "slide-4": {
+      "title": "Tugeva parooli omadused",
+      "description": "Tugev parool peaks:",
+      "bulletPoints": {
+        "point-1": "koosnema vähemalt 12 tähemärgist, kuid mida pikem, seda turvalisem see on",
+        "point-2": "sisaldama suuri ja väikeseid tähti",
+        "point-3": "sisaldama numbreid ja erimärke",
+        "point-4": "vältima tavalisi sõnu ja fraase"
+      }
+    },
+    "slide-5": {
+      "title": "Paroolihaldurid",
+      "description": "Mis on paroolihaldurid? Paroolihaldurid salvestavad ja krüpteerivad su paroole turvaliselt, aidates sul neid hõlpsasti hallata.",
+      "bulletPoints": {}
+    },
+    "slide-6": {
+      "title": "Populaarsed paroolihaldurid",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "LastPass: kasutajasõbralik",
+        "point-2": "1Password: hea valik peredele ja meeskondadele, paroolide jagamise võimalused",
+        "point-3": "Dashlane: koostab automaatselt paroolide turvaaruandeid",
+        "point-4": "Bitwarden: avatud lähtekoodiga valik"
+      }
+    },
+    "slide-7": {
+      "title": "Paroolihalduse parimad tavad",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "lülita sisse kaheastmeline autentimine (2FA)",
+        "point-2": "uuenda paroole regulaarselt",
+        "point-3": "kasuta iga konto jaoks unikaalset parooli, või",
+        "point-4": "kasuta paroolihaldurit, et luua ja hallata tugevaid paroole"
+      }
+    },
+    "game": {
+      "accounts": {
+        "banking": {
+          "type": "Pangakonto",
+          "description": "Loo tugev parool oma internetipanga konto jaoks. See parool kaitseb sinu rahalisi andmeid ja peaks seetõttu olema väga tugev."
+        },
+        "email": {
+          "type": "E-posti konto",
+          "description": "Loo parool oma e-posti kontole. See on oluline konto, kuna seda kasutatakse sageli teiste kontode paroolide taastamiseks."
+        },
+        "social": {
+          "type": "Sotsiaalmeedia konto",
+          "description": "Loo parool oma sotsiaalmeedia kontole. Kuigi see võib tunduda vähem oluline, võib kompromiteeritud sotsiaalmeedia viia identiteedivarguseni."
+        },
+        "work": {
+          "type": "Tööalane e-posti konto",
+          "description": "Loo parool oma töö meilikontole. See parool kaitseb tundlikku teavet sinu ettevõtte kohta ja peaks olema väga turvaline."
+        }
+      },
+      "password-feedback": {
+        "length-short": "Parool on liiga lühike. Vajab vähemalt {minLength} tähemärki.",
+        "length-met": "✓ Pikkuse nõue täidetud ({minLength}+ tähemärki)",
+        "length-requirement": "Pikkus: {length} tähemärki (min: {minLength})",
+        "needs-numbers": "Parool peaks sisaldama vähemalt ühte numbrit.",
+        "has-numbers": "✓ Sisaldab numbreid",
+        "contains-numbers": "Sisaldab numbreid",
+        "needs-special": "Parool peaks sisaldama vähemalt ühte erimärki.",
+        "has-special": "✓ Sisaldab erimärke",
+        "contains-special": "Sisaldab erimärke",
+        "needs-uppercase": "Parool peaks sisaldama vähemalt ühte suurt tähte.",
+        "has-uppercase": "✓ Sisaldab suuri tähti",
+        "contains-uppercase": "Sisaldab suurtähti",
+        "needs-lowercase": "Parool peaks sisaldama vähemalt ühte väikest tähte.",
+        "has-lowercase": "✓ Sisaldab väikeseid tähti",
+        "contains-lowercase": "Sisaldab väiketähti",
+        "extra-length": "Lisapikkuse boonus: +{extra} tähemärki",
+        "common-pattern": "Parool sisaldab levinud mustreid, mis on kergesti ära arvatavad.",
+        "reuse-warning": "TURVAOHT: Parool on sama mis kontol {accounts} ({points} punkti)",
+        "unknown-account": "Tundmatu konto"
+      },
+      "password-strength": {
+        "very-weak": "Väga nõrk",
+        "weak": "Nõrk",
+        "moderate": "Keskmine",
+        "strong": "Tugev",
+        "very-strong": "Väga tugev"
+      },
+      "challenge": {
+        "title": "Ülesanne {current} / {total}",
+        "create-password": "Loo parool:",
+        "password-placeholder": "Sisesta parool siia",
+        "show": "Näita",
+        "hide": "Peida",
+        "back": "Tagasi",
+        "submit": "Esita parool",
+        "complete": "Valmis"
+      },
+      "results": {
+        "title": "Paroolide tulemused",
+        "final-score": "Lõpptulemus:",
+        "points": "punkti",
+        "feedback-low": "Pinguta rohkem!",
+        "feedback-medium": "Kesine tulemus.",
+        "feedback-high": "Hea tulemus!",
+        "password": "Parool:",
+        "strength": "Tugevus:",
+        "improvements": "Parandused:",
+        "play-again": "Mängi uuesti",
+        "none": "Puudub"
+      }
+    }
   }
 }

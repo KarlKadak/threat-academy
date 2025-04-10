@@ -17,16 +17,15 @@ import { SwitchersBlockVariant } from "@/types/variants";
 
 const themeOptions = ["light", "dark", "system"];
 
-const baseClassName = "cursor-pointer";
 const navbarClassName =
   "bg-white dark:bg-white text-primary dark:text-primary border-1 dark:border-white focus-visible:border-white transition-colors hover:bg-primary hover:text-white dark:hover:bg-primary dark:hover:text-white";
 
 const getClassName = (variant?: SwitchersBlockVariant) => {
   switch (variant) {
     case "navbar":
-      return `${baseClassName} ${navbarClassName}`;
+      return navbarClassName;
     default:
-      return `${baseClassName}`;
+      return undefined;
   }
 };
 

@@ -16,7 +16,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FC } from "react";
 
 type Scenario = {
-  id: number;
+  id: string;
   title: string;
   description: string;
   icon: React.ReactNode;
@@ -28,7 +28,7 @@ const getScenarios = async (): Promise<Scenario[]> => {
   const t = await getTranslations("scenarios-page");
   return [
     {
-      id: 1,
+      id: "phishing-frenzy",
       title: t("scenarios.phishing-frenzy.title"),
       description: t("scenarios.phishing-frenzy.description"),
       icon: <Mail className="w-8 h-8" />,
@@ -36,7 +36,7 @@ const getScenarios = async (): Promise<Scenario[]> => {
       progress: 0,
     },
     {
-      id: 2,
+      id: "malware-mayhem",
       title: t("scenarios.malware-mayhem.title"),
       description: t("scenarios.malware-mayhem.description"),
       icon: <WormIcon className="w-8 h-8" />,
@@ -44,7 +44,7 @@ const getScenarios = async (): Promise<Scenario[]> => {
       progress: 30,
     },
     {
-      id: 3,
+      id: "wifi-woes",
       title: t("scenarios.wifi-woes.title"),
       description: t("scenarios.wifi-woes.description"),
       icon: <Wifi className="w-8 h-8" />,
@@ -52,9 +52,9 @@ const getScenarios = async (): Promise<Scenario[]> => {
       progress: 70,
     },
     {
-      id: 4,
-      title: t("scenarios.password-perils.title"),
-      description: t("scenarios.password-perils.description"),
+      id: "password-perils",
+      title: t("scenarios.PASSWORD_PERILS.title"),
+      description: t("scenarios.PASSWORD_PERILS.description"),
       icon: <Lock className="w-8 h-8" />,
       difficulty: "easy",
       progress: 100,
