@@ -60,13 +60,8 @@
     "system": "Süsteemi järgi"
   },
   "account": {
-    "id": "ID",
-    "first-name": "Eesnimi",
-    "last-name": "Perekonnanimi",
-    "email": "E-post",
-    "phone-number": "Telefoninumber",
-    "linked-accounts": "Seotud kontod",
-    "no-data": "Kasutaja andmed pole saadaval"
+    "username": "Kasutajanimi",
+    "high-scores": "Parimad tulemused"
   },
   "auth": {
     "log-in": "Logi sisse",

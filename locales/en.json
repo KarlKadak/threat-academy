@@ -60,13 +60,8 @@
     "system": "System"
   },
   "account": {
-    "id": "ID",
-    "first-name": "First name",
-    "last-name": "Last name",
-    "email": "Email",
-    "phone-number": "Phone number",
-    "linked-accounts": "Linked accounts",
-    "no-data": "No user data available"
+    "username": "Username",
+    "high-scores": "High scores"
   },
   "auth": {
     "log-in": "Log in",
