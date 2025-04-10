@@ -8,6 +8,7 @@ import { setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ClerkProvider } from "@clerk/nextjs";
 import { NavBar } from "@/components/ui/NavBar";
+import { Toaster } from "@/components/ui/sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -62,6 +63,7 @@ export default async function LocaleLayout({
           >
             <NextIntlClientProvider>
               <NavBar />
+              <Toaster />
               {children}
             </NextIntlClientProvider>
           </ThemeProvider>

@@ -1,12 +1,12 @@
 import { relations, sql } from "drizzle-orm";
 import {
   check,
-  date,
   integer,
   json,
   pgEnum,
   pgTable,
   primaryKey,
+  timestamp,
   varchar,
 } from "drizzle-orm/pg-core";
 
@@ -66,11 +66,14 @@ export const gameStateRelations = relations(gameStatesTable, ({ one }) => ({
   }),
 }));
 
-export const badgeEnum = pgEnum("badge_enum", [
+export const badgeTypeEnum = pgEnum("badge_type_enum", [
+  "PROGRESS",
   "SCORE",
   "COLLECTOR",
   "LEADERBOARD",
 ]);
+
+export type BadgeType = (typeof badgeTypeEnum)["enumValues"][number];
 
 export const badgesTable = pgTable(
   "badges",
@@ -79,15 +82,15 @@ export const badgesTable = pgTable(
       .notNull()
       .references(() => usersTable.id),
     game: gameEnum("game"),
-    badge: badgeEnum("badge").notNull(),
-    dateAwarded: date("date_awarded").notNull(),
+    badgeType: badgeTypeEnum("badge_type").notNull(),
+    awardedAt: timestamp("awarded_at", { mode: "date" }).notNull(),
   },
   (table) => [
     primaryKey({
       name: "badge_pk",
-      columns: [table.userId, table.game, table.badge],
+      columns: [table.userId, table.game, table.badgeType],
     }),
-    check("date_awarded_check", sql`${table.dateAwarded} <= now()`),
+    check("awarded_at_check", sql`${table.awardedAt} <= now()`),
   ]
 );
 

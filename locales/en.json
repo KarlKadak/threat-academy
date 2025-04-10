@@ -80,6 +80,18 @@
     "close-intro": "Close intro",
     "open-intro": "Open intro"
   },
+  "notifications": {
+    "badge": {
+      "title": "New badge!",
+      "description_PASSWORD_PERILS": "You have been awarded a new badge in the \"Password Perils\" scenario!",
+      "button": "View Badges"
+    },
+    "highscore": {
+      "title": "New high score!",
+      "description": "You have achieved a new high score!",
+      "button": "View All Scores"
+    }
+  },
   "PASSWORD_PERILS": {
     "slide-1": {
       "title": "Welcome to the Password Perils scenario!",
@@ -172,7 +184,7 @@
         "contains-lowercase": "Contains lowercase letters",
         "extra-length": "Extra length bonus: +{extra} characters",
         "common-pattern": "Password contains common patterns that are easy to guess.",
-        "reuse-warning": "SECURITY RISK: Password reused with {accounts} ({points} points)",
+        "reuse-warning": "SECURITY RISK: Password reused: {accounts} ({points} points)",
         "unknown-account": "Unknown Account"
       },
       "password-strength": {

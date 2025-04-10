@@ -7,6 +7,8 @@ import { Progress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { updateGameStateAction } from "@/actions/dataActions";
 import { passwordPerilsIntroSlides } from "./passwordPerilsConstants";
+import { notifyBadge, notifyHighScore } from "@/components/notify";
+import { useRouter } from "@/i18n/navigation";
 
 type PasswordRequirements = {
   minLength: number;
@@ -240,7 +242,9 @@ type PasswordPerilsGameEngineProps = {
 export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
   initialGameState,
 }) => {
+  const router = useRouter();
   const t = useTranslations("PASSWORD_PERILS");
+  const tNotifications = useTranslations("notifications");
 
   const [gameState, setGameState] = useState<PasswordPerilsGameState>(
     initialGameState ?? defaultGameState
@@ -358,12 +362,19 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
 
     setGameState(newState);
 
-    await updateGameStateAction(
+    const updateResult = await updateGameStateAction(
       "PASSWORD_PERILS",
       newState,
       passwordPerilsIntroSlides.length + newState.currentStage,
       newState.complete ? newState.score : undefined
     );
+
+    if (updateResult.achievedHighScore) {
+      notifyHighScore(tNotifications, router);
+    }
+    if (updateResult.achievedBadge) {
+      notifyBadge("PASSWORD_PERILS", tNotifications, router);
+    }
   };
 
   // Go back to previous challenge
