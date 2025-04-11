@@ -83,7 +83,7 @@
   "notifications": {
     "badge": {
       "title": "New badge!",
-      "description_PASSWORD_PERILS": "You have been awarded a new badge in the \"Password Perils\" scenario!",
+      "description": "You have been awarded a new badge in this scenario!",
       "button": "View Badges"
     },
     "highscore": {
@@ -202,7 +202,8 @@
         "hide": "Hide",
         "back": "Back",
         "submit": "Submit Password",
-        "complete": "Complete"
+        "complete": "Complete",
+        "continue-iterate": "Continue to iterate?"
       },
       "results": {
         "title": "Password Security Results",
@@ -280,7 +281,8 @@
         "question": "Is this email legitimate or phishing?",
         "legitimate": "Legitimate",
         "phishing": "Phishing",
-        "action-question": "What action would you take?"
+        "action-question": "What action would you take?",
+        "next": "Next"
       },
       "email": {
         "from": "From",
@@ -348,12 +350,18 @@
         "quiz-q2-option-c": "Misspelled company name",
         "quiz-q2-option-d": "Request for password or personal information",
         "quiz-q2-explanation": "Personalized greetings (using your correct name) are typically a sign of legitimate emails, although sophisticated phishing can include this too. Always check multiple indicators.",
-        "quiz-question-3": "What is 'spear phishing'?",
-        "quiz-q3-option-a": "Targeted phishing attacks customized for specific individuals or organizations",
-        "quiz-q3-option-b": "Phishing using only mobile devices",
-        "quiz-q3-option-c": "Attacks that only steal banking information",
-        "quiz-q3-option-d": "Phishing emails that come from compromised friends' accounts",
-        "quiz-q3-explanation": "Spear phishing involves researching targets to create highly customized, convincing attacks for specific individuals or organizations."
+        "quiz-question-3": "What should you check when receiving an unexpected email with a link?",
+        "quiz-q3-option-a": "Hover over the link to see the actual destination URL before clicking",
+        "quiz-q3-option-b": "Click the link in incognito mode",
+        "quiz-q3-option-c": "Reply to the email asking if it's legitimate",
+        "quiz-q3-option-d": "Open the link on your phone instead of your computer",
+        "quiz-q3-explanation": "Always hover over links to see their actual destination before clicking. This helps you identify if the link leads to a suspicious or unexpected website.",
+        "quiz-question-4": "Which of these is considered a sign of a legitimate email?",
+        "quiz-q4-option-a": "Email requesting immediate action to prevent account closure",
+        "quiz-q4-option-b": "Sender's email address from a free provider like gmail.com",
+        "quiz-q4-option-c": "Consistent branding and accurate contact information",
+        "quiz-q4-option-d": "Multiple recipients in the CC field you don't recognize",
+        "quiz-q4-explanation": "Legitimate emails typically maintain consistent branding with the company they claim to be from and include accurate contact information."
       },
       "emails": {
         "bank-update": {

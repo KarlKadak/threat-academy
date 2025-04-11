@@ -1,4 +1,7 @@
 import { IntroSlide } from "@/types/game";
+import { shuffle } from "@/lib/utils";
+
+export const phishingFrenzyGameProgressMax = 8;
 
 export const phishingFrenzyIntroSlides: IntroSlide[] = [
   {
@@ -72,8 +75,9 @@ export type EmailTemplate = {
   phishingType?: string;
 };
 
-// The email challenges for the game
-export const emailChallenges: EmailTemplate[] = [
+// The complete collection of email challenges for the game
+export const allEmailChallenges: EmailTemplate[] = [
+  // Original emails
   {
     id: "bank-update",
     subject: "subject-bank-update",
@@ -127,7 +131,7 @@ export const emailChallenges: EmailTemplate[] = [
       "generic-greeting",
       "urgent-action",
     ],
-    phishingType: "spear-phishing",
+    phishingType: "credential-theft",
   },
   {
     id: "shipping-update",
@@ -183,7 +187,142 @@ export const emailChallenges: EmailTemplate[] = [
     ],
     phishingType: "malware",
   },
+  // Additional emails
+  {
+    id: "invoice-payment",
+    subject: "subject-invoice-payment",
+    sender: "sender-invoice-payment",
+    content: "content-invoice-payment",
+    isPhishing: true,
+    phishingIndicators: [
+      "suspicious-attachment",
+      "urgent-action",
+      "threatening-language",
+      "suspicious-sender",
+    ],
+    phishingType: "financial",
+  },
+  {
+    id: "job-offer",
+    subject: "subject-job-offer",
+    sender: "sender-job-offer",
+    content: "content-job-offer",
+    isPhishing: true,
+    phishingIndicators: [
+      "too-good-true",
+      "asking-personal-info",
+      "suspicious-sender",
+      "typos-grammar-errors",
+    ],
+    phishingType: "scam",
+  },
+  {
+    id: "tech-newsletter",
+    subject: "subject-tech-newsletter",
+    sender: "sender-tech-newsletter",
+    content: "content-tech-newsletter",
+    isPhishing: false,
+    legitimateIndicators: [
+      "expected-context",
+      "no-urgent-request",
+      "no-personal-info-request",
+      "unsubscribe-option",
+    ],
+  },
+  {
+    id: "password-reset",
+    subject: "subject-password-reset",
+    sender: "sender-password-reset",
+    content: "content-password-reset",
+    isPhishing: true,
+    phishingIndicators: [
+      "suspicious-sender",
+      "generic-greeting",
+      "urgent-action",
+      "suspicious-link",
+    ],
+    phishingType: "credential-theft",
+  },
+  {
+    id: "calendar-invite",
+    subject: "subject-calendar-invite",
+    sender: "sender-calendar-invite",
+    content: "content-calendar-invite",
+    isPhishing: false,
+    legitimateIndicators: [
+      "expected-context",
+      "personal-greeting",
+      "valid-sender",
+      "clear-next-steps",
+    ],
+  },
+  {
+    id: "tax-refund",
+    subject: "subject-tax-refund",
+    sender: "sender-tax-refund",
+    content: "content-tax-refund",
+    isPhishing: true,
+    phishingIndicators: [
+      "suspicious-sender",
+      "urgent-action",
+      "asking-personal-info",
+      "suspicious-link",
+    ],
+    phishingType: "financial",
+  },
+  {
+    id: "social-connection",
+    subject: "subject-social-connection",
+    sender: "sender-social-connection",
+    content: "content-social-connection",
+    isPhishing: false,
+    legitimateIndicators: [
+      "expected-context",
+      "valid-sender",
+      "no-urgent-request",
+      "no-personal-info-request",
+    ],
+  },
+  {
+    id: "security-alert",
+    subject: "subject-security-alert",
+    sender: "sender-security-alert",
+    content: "content-security-alert",
+    isPhishing: false,
+    legitimateIndicators: [
+      "expected-context",
+      "valid-sender",
+      "clear-next-steps",
+      "contactable-sender",
+    ],
+  },
 ];
+
+// Function to get a random selection of emails with balanced phishing/legitimate distribution
+export const getRandomEmailChallenges = (
+  count: number = 8
+): EmailTemplate[] => {
+  // Separate emails by type
+  const phishingEmails = allEmailChallenges.filter((email) => email.isPhishing);
+  const legitimateEmails = allEmailChallenges.filter(
+    (email) => !email.isPhishing
+  );
+
+  // Shuffle both arrays
+  const shuffledPhishing = shuffle([...phishingEmails]);
+  const shuffledLegitimate = shuffle([...legitimateEmails]);
+
+  // Determine how many of each to include
+  const phishingCount = Math.floor(count / 2); // Half phishing
+  const legitimateCount = count - phishingCount; // Half legitimate
+
+  // Take the required number from each category
+  const selectedPhishing = shuffledPhishing.slice(0, phishingCount);
+  const selectedLegitimate = shuffledLegitimate.slice(0, legitimateCount);
+
+  // Combine and shuffle again for random order
+  return shuffle([...selectedPhishing, ...selectedLegitimate]);
+};
 
 // Quiz questions for strategy sessions
 export type QuizQuestion = {
@@ -195,7 +334,7 @@ export type QuizQuestion = {
 };
 
 // The quiz questions for strategy sessions
-export const quizQuestions: QuizQuestion[] = [
+export const allQuizQuestions: QuizQuestion[] = [
   {
     id: "question-1",
     question: "quiz-question-1",
@@ -232,4 +371,21 @@ export const quizQuestions: QuizQuestion[] = [
     correctAnswer: "q3-a",
     explanation: "quiz-q3-explanation",
   },
+  {
+    id: "question-4",
+    question: "quiz-question-4",
+    options: [
+      { id: "q4-a", text: "quiz-q4-option-a" },
+      { id: "q4-b", text: "quiz-q4-option-b" },
+      { id: "q4-c", text: "quiz-q4-option-c" },
+      { id: "q4-d", text: "quiz-q4-option-d" },
+    ],
+    correctAnswer: "q4-c",
+    explanation: "quiz-q4-explanation",
+  },
 ];
+
+// Get a random selection of quiz questions
+export const getRandomQuizQuestions = (count: number = 3): QuizQuestion[] => {
+  return shuffle([...allQuizQuestions]).slice(0, count);
+};

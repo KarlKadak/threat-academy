@@ -7,9 +7,9 @@ import { Progress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { updateGameStateAction } from "@/actions/dataActions";
 import {
-  emailChallenges,
+  getRandomEmailChallenges,
+  getRandomQuizQuestions,
   phishingFrenzyIntroSlides,
-  quizQuestions,
   type EmailTemplate,
   type QuizQuestion,
 } from "./phishingFrenzyConstants";
@@ -81,6 +81,14 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
   );
   const [showQuizFeedback, setShowQuizFeedback] = useState<boolean>(false);
 
+  // Initialize with random emails and quiz questions
+  const [emailChallenges] = useState<EmailTemplate[]>(() =>
+    getRandomEmailChallenges(8)
+  );
+  const [quizQuestions] = useState<QuizQuestion[]>(() =>
+    getRandomQuizQuestions(3)
+  );
+
   const currentEmail = emailChallenges[gameState.currentEmailIndex];
   const currentQuiz = quizQuestions[gameState.currentQuizIndex];
 
@@ -98,9 +106,6 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
         : t("game.feedback.incorrect-identification")
     );
 
-    // Show the feedback UI
-    setShowFeedback(true);
-
     // Update game state
     const updatedState = { ...gameState };
 
@@ -117,49 +122,50 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
     };
 
     setGameState(updatedState);
+    setShowFeedback(true);
+  };
 
-    // Advance to the next stage after a delay
-    setTimeout(async () => {
-      const newState = { ...updatedState };
+  // Function to advance to the next email or quiz
+  const moveToNext = async () => {
+    const updatedState = { ...gameState };
 
-      // If this is a strategy session (quiz) turn
-      const shouldShowQuiz =
-        (updatedState.currentEmailIndex + 1) % 3 === 0 &&
-        updatedState.currentEmailIndex < emailChallenges.length - 1 &&
-        updatedState.currentQuizIndex < quizQuestions.length;
+    // If this is a strategy session (quiz) turn
+    const shouldShowQuiz =
+      (updatedState.currentEmailIndex + 1) % 3 === 0 &&
+      updatedState.currentEmailIndex < emailChallenges.length - 1 &&
+      updatedState.currentQuizIndex < quizQuestions.length;
 
-      if (shouldShowQuiz) {
-        newState.currentStage = "quiz";
-      } else if (updatedState.currentEmailIndex >= emailChallenges.length - 1) {
-        // Complete the game if we're at the last email
-        newState.complete = true;
-        newState.currentStage = "results";
-      } else {
-        // Move to next email
-        newState.currentEmailIndex++;
-      }
+    if (shouldShowQuiz) {
+      updatedState.currentStage = "quiz";
+    } else if (updatedState.currentEmailIndex >= emailChallenges.length - 1) {
+      // Complete the game if we're at the last email
+      updatedState.complete = true;
+      updatedState.currentStage = "results";
+    } else {
+      // Move to next email
+      updatedState.currentEmailIndex++;
+    }
 
-      setGameState(newState);
-      setShowFeedback(false);
-      setSelectedPhishingStatus(null);
+    setGameState(updatedState);
+    setShowFeedback(false);
+    setSelectedPhishingStatus(null);
 
-      // Save game state
-      const updateResult = await updateGameStateAction(
-        "PHISHING_FRENZY",
-        newState,
-        phishingFrenzyIntroSlides.length +
-          newState.currentEmailIndex +
-          newState.currentQuizIndex,
-        newState.complete ? newState.score : undefined
-      );
+    // Save game state
+    const updateResult = await updateGameStateAction(
+      "PHISHING_FRENZY",
+      updatedState,
+      phishingFrenzyIntroSlides.length +
+        updatedState.currentEmailIndex +
+        updatedState.currentQuizIndex,
+      updatedState.complete ? updatedState.score : undefined
+    );
 
-      if (updateResult.achievedHighScore) {
-        notifyHighScore(tNotifications, router);
-      }
-      if (updateResult.achievedBadge) {
-        notifyBadge("PHISHING_FRENZY", tNotifications, router);
-      }
-    }, 3000);
+    if (updateResult.achievedHighScore) {
+      notifyHighScore(tNotifications, router);
+    }
+    if (updateResult.achievedBadge) {
+      notifyBadge(tNotifications, router);
+    }
   };
 
   // Handle quiz answer selection
@@ -222,7 +228,7 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
         notifyHighScore(tNotifications, router);
       }
       if (updateResult.achievedBadge) {
-        notifyBadge("PHISHING_FRENZY", tNotifications, router);
+        notifyBadge(tNotifications, router);
       }
     }, 3000);
   };
@@ -334,7 +340,7 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
                         </p>
                         <ul className="list-disc list-inside">
                           {currentEmail.phishingIndicators.map(
-                            (indicator, idx) => (
+                            (indicator: string, idx: number) => (
                               <li key={idx}>
                                 {t(`game.feedback.${indicator}`)}
                               </li>
@@ -351,7 +357,7 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
                         </p>
                         <ul className="list-disc list-inside">
                           {currentEmail.legitimateIndicators.map(
-                            (indicator, idx) => (
+                            (indicator: string, idx: number) => (
                               <li key={idx}>
                                 {t(`game.feedback.${indicator}`)}
                               </li>
@@ -360,6 +366,12 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
                         </ul>
                       </div>
                     )}
+                </div>
+
+                <div className="flex justify-center">
+                  <Button onClick={moveToNext} className="px-8">
+                    {t("game.challenge.next")}
+                  </Button>
                 </div>
               </>
             )}
@@ -461,7 +473,7 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
     // Calculate quiz performance
     const totalQuizzes = Object.keys(gameState.quizAnswers).length;
     const correctQuizAnswers = Object.values(gameState.quizAnswers).filter(
-      (a) => a.correct
+      (a: any) => a.correct
     ).length;
     const quizAccuracy =
       totalQuizzes > 0

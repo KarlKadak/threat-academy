@@ -83,7 +83,7 @@
   "notifications": {
     "badge": {
       "title": "Uus saavutusmärk!",
-      "description_PASSWORD_PERILS": "Sa oled saanud uue saavutusmärgi paroolide situatsioonis!",
+      "description": "Sa oled saanud uue saavutusmärgi selles situatsioonis!",
       "button": "Vaata profiili"
     },
     "highscore": {
@@ -202,7 +202,8 @@
         "hide": "Peida",
         "back": "Tagasi",
         "submit": "Esita parool",
-        "complete": "Valmis"
+        "complete": "Valmis",
+        "continue-iterate": "Jätka itereerimist?"
       },
       "results": {
         "title": "Paroolide tulemused",
@@ -280,7 +281,8 @@
         "question": "Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?",
         "legitimate": "Päris info",
         "phishing": "Õngitsuskiri",
-        "action-question": "Millist tegevust soovitad?"
+        "action-question": "Millist tegevust soovitad?",
+        "next": "Edasi"
       },
       "email": {
         "from": "Saatja",
@@ -348,23 +350,29 @@
         "quiz-q2-option-c": "Valesti kirjutatud ettevõtte nimi",
         "quiz-q2-option-d": "Parooli või isikliku teabe küsimine",
         "quiz-q2-explanation": "Isikustatud tervitused (kasutades sinu õiget nime) on tavaliselt õigete e-kirjade tunnus, kuigi ka keerukamad õngitsuskirjad võivad seda kasutada. Kontrolli alati mitut tunnust.",
-        "quiz-question-3": "Mis on 'suunatud õngitsemine' (spear phishing)?",
-        "quiz-q3-option-a": "Sihitud õngitsusrünnakud, mis on kohandatud konkreetsete isikute või organisatsioonide jaoks",
-        "quiz-q3-option-b": "Õngitsemine ainult mobiilseadmete kaudu",
-        "quiz-q3-option-c": "Rünnakud, mis varastavad ainult panganduse teavet",
-        "quiz-q3-option-d": "Õngitsuskirjad, mis tulevad ohverdatud sõprade kontodelt",
-        "quiz-q3-explanation": "Suunatud õngitsemine hõlmab sihtmärkide uurimist, et luua väga kohandatud, veenvaid rünnakuid konkreetsete isikute või organisatsioonide jaoks."
+        "quiz-question-3": "Mida peaksid kontrollima, kui saad ootamatu e-kirja koos lingiga?",
+        "quiz-q3-option-a": "Hoia kursorit lingi kohal, et näha tegelikku sihtkoha URL-i enne klikkimist",
+        "quiz-q3-option-b": "Kliki lingil inkognito režiimis",
+        "quiz-q3-option-c": "Vasta e-kirjale ja küsi, kas see on õige",
+        "quiz-q3-option-d": "Ava link telefonis, mitte arvutis",
+        "quiz-q3-explanation": "Hoia alati kursorit linkide kohal, et näha nende tegelikku sihtkohta enne klikkimist. See aitab sul tuvastada, kas link viib kahtlasele või ootamatule veebilehele.",
+        "quiz-question-4": "Milline neist on õige e-kirja tunnus?",
+        "quiz-q4-option-a": "E-kiri, mis nõuab kohest tegutsemist, et vältida konto sulgemist",
+        "quiz-q4-option-b": "Saatja e-posti aadress tasuta teenusepakkujalt nagu gmail.com",
+        "quiz-q4-option-c": "Järjepidev kaubamärgi kasutus ja täpsed kontaktandmed",
+        "quiz-q4-option-d": "Mitu vastuvõtjat CC-väljal, keda sa ei tunne",
+        "quiz-q4-explanation": "Õiged e-kirjad säilitavad tavaliselt järjepideva kaubamärgi kasutuse ettevõttega, kelle nimel nad väidavad end olevat, ja sisaldavad täpseid kontaktandmeid."
       },
       "emails": {
         "bank-update": {
-          "sender-bank-update": "security-alerts@bankupdates.com",
+          "sender-bank-update": "turvahoiatused@pangauuendused.ee",
           "subject-bank-update": "KIIRE: Sinu pangakonto on peatatud",
           "content-bank-update": "Lugupeetud klient,\n\nMeie turvaküsimuste tiim on tuvastanud ebatavalise tegevuse teie pangakontol. Teie konto on PEATATUD, et vältida volitamata tehinguid.\n\nKonto uuesti aktiveerimiseks klõpsake alloleval lingil ja kinnitage oma andmed 24 TUNNI jooksul või teie konto suletakse püsivalt:\n\n[KINNITA KONTO KOHE]\n\nKinnitamata jätmisel konto lõpetatakse püsivalt.\n\nLugupidamisega,\nKonto turvatiim"
         },
         "colleague-share": {
-          "sender-colleague-share": "mark.johnson@yourcompany.com",
+          "sender-colleague-share": "marko.tamm@sinufirma.ee",
           "subject-colleague-share": "Eilse koosoleku protokoll",
-          "content-colleague-share": "Tere Alex,\n\nSiin on eilse meeskonna arutelu koosoleku protokoll, nagu lubasin. Palun vaata need üle ja anna teada, kui soovid midagi lisada, enne kui saadan need kogu meeskonnale.\n\nEsitlus läks väga hästi - tubli töö nende müüginumbrite osas!\n\nRäägime hiljem,\nMark"
+          "content-colleague-share": "Tere Aleksander,\n\nSiin on eilse meeskonna arutelu koosoleku protokoll, nagu lubasin. Palun vaata need üle ja anna teada, kui soovid midagi lisada, enne kui saadan need kogu meeskonnale.\n\nEsitlus läks väga hästi - tubli töö nende müüginumbrite osas!\n\nRäägime hiljem,\nMarko"
         },
         "prize-winner": {
           "sender-prize-winner": "claims@winnerlottery.net",
@@ -395,6 +403,46 @@
           "sender-cloud-storage": "file-share@googledrive.service-alert.com",
           "subject-cloud-storage": "Uus jagatud dokument vajab kiiret läbivaatamist",
           "content-cloud-storage": "Tere,\n\nDokument pealkirjaga \"Ettevõtte_Finantsaruanne_2023.docx\" on sinuga jagatud Google Drive'is.\n\nDokument vajab teie kiiret läbivaatamist ja heakskiitu 2 tunni jooksul.\n\nJuurdepääsuks laadige alla manus või klõpsake siin:\n\n[VAATA DOKUMENTI]\n\nSelle turvalise dokumendi vaatamiseks logige sisse oma ettevõtte Google'i kontoga.\n\nGoogle Drive'i meeskond"
+        },
+        "invoice-payment": {
+          "sender-invoice-payment": "maksmised@finants-arved.ee",
+          "subject-invoice-payment": "KIIRE: Teie arve vajab kohest tasumist!",
+          "content-invoice-payment": "Tere ettevõtte raamatupidaja,\n\nTeile saadetakse see teade, et informeerida teid maksmata arvest #INV-29875. Teie maksetähtaeg on MÖÖDUNUD ja teie konto on määratud VIIVITUSES olevaks.\n\nTasu kohe, et vältida täiendavaid hilistasusid ja juriidilisi probleeme:\n\nArve summa: 1,289.99 €\nMaksetähtaeg: 3 päeva tagasi\n\nMaksmiseks avage manustatud arve või klõpsake siin:\n\n[MAKSA ARVE]\n\nTähelepanu: Teie teenused peatatakse 24 tunni jooksul, kui makse ei laeku.\n\nFinantsosakond"
+        },
+        "job-offer": {
+          "sender-job-offer": "recruitment@career-oportunity.net",
+          "subject-job-offer": "KIIRE: Eksklusiivne tööpakkumine kõrge palgaga!",
+          "content-job-offer": "Tere tulevane kolleeg,\n\nMeil ON HEA MEEL teatada, et oleme teie LinkedIn profiili vaadanud ja soovime pakkuda teile KOHEST tööd meie rahvusvahelises ettevõttes!\n\nPakkumine:\n- Positsioon: Kõrgem juhtimiskoht\n- Palk: 15,000 € kuus + boonused\n- Töö asukoht: Kaugtöö / Teie valikul\n- Nõudmised: PUUDUB eelnev kogemus, koolitus toimub töö käigus\n\nAlustamiseks vajame järgmist:\n- Täielik CV\n- Isikukoodi või passi koopia\n- Pangakonto andmed töötasu maksmiseks\n\nKLÕPSAKE SIIA, ET KINNITADA OMA HUVI JA ALUSTADA KOHE!\n\nÄRA JÄTA VASTAMATA, need positsioonid täituvad kiiresti!\n\nParimad soovid,\nHr osakond"
+        },
+        "tech-newsletter": {
+          "sender-tech-newsletter": "uudiskiri@tehnikamaailm.ee",
+          "subject-tech-newsletter": "Tehnikamaailma nädalane uudiskiri: Uusimad innovatsioonid",
+          "content-tech-newsletter": "Tere Aleksander,\n\nTäname, et olete Tehnikamaailma uudiskirja tellija. Siin on nädala kõige huvitavamad tehnoloogiauudised:\n\n1. Apple uuendas MacBookide seeriat - lugege ülevaadet\n2. Uued tehisintellekti tööriistad muudavad pilditöötluse lihtsamaks\n3. Top 5 küberturvalisuse trendi 2023. aastal\n\nSoovitame ka meie uusimat artiklit pealkirjaga \"Kuidas kaitsta oma digitaalset identiteeti\" - lugege siin.\n\nTellimusega seotud küsimustes võtke meiega ühendust aadressil klienditugi@tehnikamaailm.ee\n\nHead lugemist!\nTehnikamaailma toimetus\n\n[Uudiskirjast loobumiseks kliki siia]"
+        },
+        "password-reset": {
+          "sender-password-reset": "turvalisus@microsft-support.com",
+          "subject-password-reset": "TEIE KONTO LIGIPÄÄS AEGUB - Parooli uuendamine on vajalik",
+          "content-password-reset": "Lugupeetud kasutaja,\n\nMeie automaatne süsteemi jälgimine tuvastas, et teie Microsoft konto parool aegub 24 tunni jooksul.\n\nVÕIME LÕPETADA TEIE JUURDEPÄÄSU kõigile Microsoft platvormidele, kui parooli ei uuendata kiiresti.\n\nVajutage allpool olevat nuppu, et kinnitada oma isik ja määrata uus turvaline parool:\n\n[UUENDA OMA PAROOL KOHE]\n\nMõned meiega seotud teenused, nagu OneDrive, Outlook ja Teams võivad juba kättesaamatuks muutuda.\n\nMicrosoft turvalisuse meeskond\nSupport-ID: MS29781"
+        },
+        "calendar-invite": {
+          "sender-calendar-invite": "kristiina.saar@sinufirma.ee",
+          "subject-calendar-invite": "Koosoleku kutse: Kvartali müügiülevaade - E, 12. juuni",
+          "content-calendar-invite": "Tere Aleksander,\n\nLoodan, et sul läheb hästi. Soovin kutsuda sind meie kvartaalsele müügiülevaate koosolekule, mis toimub esmaspäeval, 12. juunil kell 14:00-15:30.\n\nAsukoht: Konverentsiruum A või Teams kaudu\n\nPäevakord:\n1. Q2 tulemuste ülevaade\n2. Kolme parima kliendijuhtumi analüüs\n3. Q3 eesmärkide seadmine\n\nPalun anna mulle teada, kas saad osaleda, et saaksin osalejate nimekirja uuendada.\n\nParimad soovid,\nKristiina Saar\nMüügijuht\nTel: 5123 4567"
+        },
+        "tax-refund": {
+          "sender-tax-refund": "tagasimaksed@maksu-amnet.ee",
+          "subject-tax-refund": "TEATIS: Teie maksutulu tagasimakse on kinnitatud",
+          "content-tax-refund": "Maksu- ja Tolliameti teatis\n\nLugupeetud maksumaksja,\n\nTeavitame Teid, et olete õigustatud saama 847,23 € suurust maksutagastust eelmise aasta deklaratsiooni alusel.\n\nTagasimakse väljamaksmiseks peate kinnitama oma pangakonto andmed 48 tunni jooksul, et vältida viivitusi.\n\n[KINNITAGE OMA TAGASIMAKSE SIIT]\n\nKlõpsake ülaltoodud lingil ja sisestage oma:\n- Isikukood\n- Pangakonto number\n- Online pangakonto parool (ainult verifitseerimiseks)\n\nTäname koostöö eest.\n\nMaksu- ja Tolliamet\nKlienditeenindus"
+        },
+        "social-connection": {
+          "sender-social-connection": "notifications@linkedin.com",
+          "subject-social-connection": "Märten Kask soovib ühenduda LinkedInis",
+          "content-social-connection": "Tere Aleksander,\n\nMärten Kask (Müügijuht ettevõttes TechSolutions OÜ) soovib lisada teid oma professionaalsesse võrgustikku LinkedInis.\n\nSõnum Märtenilt:\n\"Tere Aleksander! Märkasin, et töötame sarnases valdkonnas ja arvan, et meil võiks olla huvitavaid koostöövõimalusi. Oleks tore ühendust võtta.\"\n\n[KINNITA ÜHENDUS]   [VAATA PROFIILI]\n\nLinkedIni kasutamine on lihtsam, kui teie võrgustik on suurem. Sarnased huvid ja kontaktid võivad avada uusi võimalusi.\n\nTervitustega,\nTeie LinkedIn meeskond"
+        },
+        "security-alert": {
+          "sender-security-alert": "security@google.com",
+          "subject-security-alert": "Google turvateade: Uus sisselogimine teie kontole",
+          "content-security-alert": "Google turvateade\n\nTere Aleksander,\n\nTuvastasime äsja uue sisselogimise teie Google' kontole.\n\nUus sisselogimine:\nKuupäev: 5. juuni 2023, 15:47\nSeade: Windows PC\nAsukoht: Tallinn, Eesti (teie tavaline asukoht)\nBrauser: Chrome\n\nKui see olite teie, pole vaja midagi teha.\n\nKui see POLNUD teie, siis keegi teine võib teie kontole ligi pääseda. Kaitsmiseks:\n\n[KONTROLLI TEGEVUST JA TURVASTA KONTO]\n\nTäname, et hoiate oma konto turvalisust.\n\nGoogle turvalisuse meeskond"
         }
       },
       "results": {
