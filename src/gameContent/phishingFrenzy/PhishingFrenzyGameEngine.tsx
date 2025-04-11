@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, useState } from "react";
+import { FC, useState, ReactNode, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -15,6 +15,13 @@ import {
 } from "./phishingFrenzyConstants";
 import { notifyBadge, notifyHighScore } from "@/components/notify";
 import { useRouter } from "@/i18n/navigation";
+import { shuffle } from "@/lib/utils";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 // Game state types
 export type GameStage = "email" | "quiz" | "results";
@@ -82,10 +89,10 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
   const [showQuizFeedback, setShowQuizFeedback] = useState<boolean>(false);
 
   // Initialize with random emails and quiz questions
-  const [emailChallenges] = useState<EmailTemplate[]>(() =>
+  const [emailChallenges, setEmailChallenges] = useState<EmailTemplate[]>(() =>
     getRandomEmailChallenges(8)
   );
-  const [quizQuestions] = useState<QuizQuestion[]>(() =>
+  const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>(() =>
     getRandomQuizQuestions(3)
   );
 
@@ -93,7 +100,7 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
   const currentQuiz = quizQuestions[gameState.currentQuizIndex];
 
   // Function to identify an email as phishing or legitimate
-  const identifyEmail = (isPhishing: boolean) => {
+  const identifyEmail = async (isPhishing: boolean) => {
     setSelectedPhishingStatus(isPhishing);
 
     // Determine if the identification was correct
@@ -129,10 +136,9 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
   const moveToNext = async () => {
     const updatedState = { ...gameState };
 
-    // If this is a strategy session (quiz) turn
+    // If this is a strategy session (quiz) turn - only show once after the 4th email
     const shouldShowQuiz =
-      (updatedState.currentEmailIndex + 1) % 3 === 0 &&
-      updatedState.currentEmailIndex < emailChallenges.length - 1 &&
+      updatedState.currentEmailIndex === 3 &&
       updatedState.currentQuizIndex < quizQuestions.length;
 
     if (shouldShowQuiz) {
@@ -156,7 +162,8 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
       updatedState,
       phishingFrenzyIntroSlides.length +
         updatedState.currentEmailIndex +
-        updatedState.currentQuizIndex,
+        updatedState.currentQuizIndex +
+        (updatedState.complete ? 1 : 0),
       updatedState.complete ? updatedState.score : undefined
     );
 
@@ -189,58 +196,113 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
 
     setGameState(updatedState);
     setShowQuizFeedback(true);
+  };
 
-    // Move to next stage after delay
-    setTimeout(async () => {
-      const newState = { ...updatedState };
+  // Move to next quiz question
+  const moveToNextQuiz = async () => {
+    const updatedState = { ...gameState };
 
-      if (
-        newState.currentQuizIndex >= quizQuestions.length - 1 &&
-        newState.currentEmailIndex >= emailChallenges.length - 1
-      ) {
-        // End game if we've completed all emails and quizzes
-        newState.complete = true;
-        newState.currentStage = "results";
-      } else if (newState.currentQuizIndex >= quizQuestions.length - 1) {
-        // Move back to emails if we've completed all quizzes but not all emails
-        newState.currentStage = "email";
-        newState.currentEmailIndex++;
-      } else {
-        // Move to next quiz
-        newState.currentQuizIndex++;
-      }
+    if (
+      updatedState.currentQuizIndex >= quizQuestions.length - 1 &&
+      updatedState.currentEmailIndex >= emailChallenges.length - 1
+    ) {
+      // End game if we've completed all emails and quizzes
+      updatedState.complete = true;
+      updatedState.currentStage = "results";
+    } else if (updatedState.currentQuizIndex >= quizQuestions.length - 1) {
+      // Move back to emails if we've completed all quizzes but not all emails
+      updatedState.currentStage = "email";
+      updatedState.currentEmailIndex++;
+    } else {
+      // Move to next quiz
+      updatedState.currentQuizIndex++;
+    }
 
-      setGameState(newState);
-      setShowQuizFeedback(false);
-      setSelectedQuizAnswer(null);
+    setGameState(updatedState);
+    setShowQuizFeedback(false);
+    setSelectedQuizAnswer(null);
 
-      // Save game state
-      const updateResult = await updateGameStateAction(
-        "PHISHING_FRENZY",
-        newState,
-        phishingFrenzyIntroSlides.length +
-          newState.currentEmailIndex +
-          newState.currentQuizIndex,
-        newState.complete ? newState.score : undefined
-      );
+    // Save game state
+    const updateResult = await updateGameStateAction(
+      "PHISHING_FRENZY",
+      updatedState,
+      phishingFrenzyIntroSlides.length +
+        updatedState.currentEmailIndex +
+        updatedState.currentQuizIndex,
+      updatedState.complete ? updatedState.score : undefined
+    );
 
-      if (updateResult.achievedHighScore) {
-        notifyHighScore(tNotifications, router);
-      }
-      if (updateResult.achievedBadge) {
-        notifyBadge(tNotifications, router);
-      }
-    }, 3000);
+    if (updateResult.achievedHighScore) {
+      notifyHighScore(tNotifications, router);
+    }
+    if (updateResult.achievedBadge) {
+      notifyBadge(tNotifications, router);
+    }
   };
 
   // Restart the game
   const restartGame = () => {
+    // Reset game state
     setGameState(defaultGameState);
     setShowFeedback(false);
     setFeedbackMessage("");
     setSelectedPhishingStatus(null);
     setSelectedQuizAnswer(null);
     setShowQuizFeedback(false);
+
+    // Generate new randomized content for replay
+    setEmailChallenges(getRandomEmailChallenges(8));
+    setQuizQuestions(getRandomQuizQuestions(3));
+  };
+
+  // Parse and render email content, transforming text in square brackets into buttons with tooltips
+  const renderEmailContent = (
+    content: string,
+    links?: string[]
+  ): ReactNode[] => {
+    if (!content) return [];
+
+    // Split the content by square bracket patterns
+    const regex = /\[(.*?)\]/g;
+    const parts = content.split(regex);
+    const result: ReactNode[] = [];
+    let linkIndex = 0;
+
+    // Process each part
+    for (let i = 0; i < parts.length; i++) {
+      // If it's an even index, it's regular text
+      if (i % 2 === 0) {
+        result.push(<span key={`text-${i}`}>{parts[i]}</span>);
+      }
+      // If it's an odd index, it's text within brackets that should be a button
+      else {
+        const buttonText = parts[i];
+
+        const link =
+          links && links.length > linkIndex
+            ? links[linkIndex]
+            : "No link available";
+
+        result.push(
+          <span key={`button-${i}`} className="inline-block relative group">
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button onClick={(e) => e.preventDefault()}>
+                    {buttonText}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="text-sm">{link}</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          </span>
+        );
+
+        linkIndex++;
+      }
+    }
+
+    return result;
   };
 
   // Render the email challenge UI
@@ -289,7 +351,10 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
                 </div>
               </div>
               <div className="mb-4 whitespace-pre-line">
-                {t(`game.emails.${currentEmail.id}.${currentEmail.content}`)}
+                {renderEmailContent(
+                  t(`game.emails.${currentEmail.id}.${currentEmail.content}`),
+                  currentEmail.relatedLinks
+                )}
               </div>
             </div>
 
@@ -303,14 +368,14 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
                   <Button
                     variant="outline"
                     onClick={() => identifyEmail(false)}
-                    className="flex-1"
+                    className="flex-1 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100"
                   >
                     {t("game.challenge.legitimate")}
                   </Button>
                   <Button
                     variant="outline"
                     onClick={() => identifyEmail(true)}
-                    className="flex-1"
+                    className="flex-1 bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100"
                   >
                     {t("game.challenge.phishing")}
                   </Button>
@@ -406,7 +471,7 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
                       !showQuizFeedback && selectQuizAnswer(option.id)
                     }
                     disabled={showQuizFeedback}
-                    className={`justify-start ${
+                    className={`justify-start text-left whitespace-normal break-words h-auto py-3 ${
                       showQuizFeedback &&
                       option.id === currentQuiz.correctAnswer
                         ? "bg-green-100 border-green-500 text-green-800 dark:bg-green-900 dark:text-green-100"
@@ -425,22 +490,30 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
               </div>
 
               {showQuizFeedback && (
-                <div
-                  className={`mt-4 p-4 rounded-md ${
-                    selectedQuizAnswer === currentQuiz.correctAnswer
-                      ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100"
-                      : "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100"
-                  }`}
-                >
-                  <p className="font-medium">
-                    {selectedQuizAnswer === currentQuiz.correctAnswer
-                      ? t("game.quiz.correct-answer")
-                      : t("game.quiz.incorrect-answer")}
-                  </p>
-                  <p className="mt-2">
-                    {t(`game.quiz.${currentQuiz.explanation}`)}
-                  </p>
-                </div>
+                <>
+                  <div
+                    className={`mt-4 p-4 rounded-md ${
+                      selectedQuizAnswer === currentQuiz.correctAnswer
+                        ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100"
+                        : "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100"
+                    }`}
+                  >
+                    <p className="font-medium">
+                      {selectedQuizAnswer === currentQuiz.correctAnswer
+                        ? t("game.quiz.correct-answer")
+                        : t("game.quiz.incorrect-answer")}
+                    </p>
+                    <p className="mt-2">
+                      {t(`game.quiz.${currentQuiz.explanation}`)}
+                    </p>
+                  </div>
+
+                  <div className="flex justify-center mt-4">
+                    <Button onClick={moveToNextQuiz} className="px-8">
+                      {t("game.challenge.next")}
+                    </Button>
+                  </div>
+                </>
               )}
             </div>
 
@@ -576,9 +649,15 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
     }
   };
 
+  // Dirty hydration error fix
+  const [output, setOutput] = useState<ReactNode>(null);
+  useEffect(() => {
+    setOutput(renderGameStage());
+  }, []);
+
   return (
     <div className="flex flex-col items-center justify-center gap-4">
-      {renderGameStage()}
+      {output}
     </div>
   );
 };

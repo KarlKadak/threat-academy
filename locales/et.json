@@ -202,8 +202,7 @@
         "hide": "Peida",
         "back": "Tagasi",
         "submit": "Esita parool",
-        "complete": "Valmis",
-        "continue-iterate": "Jätka itereerimist?"
+        "complete": "Valmis"
       },
       "results": {
         "title": "Paroolide tulemused",
@@ -223,7 +222,7 @@
   "PHISHING_FRENZY": {
     "slide-1": {
       "title": "Tere tulemast õngitsuskirjade situatsiooni!",
-      "description": "Siin õpid, kuidas tuvastada ja vältida õngitsuskavatsustega e-kirju.",
+      "description": "Siin õpid, kuidas tuvastada õngitsuskavatsustega e-kirju ja vältida nende ohvriks langemist.",
       "bulletPoints": {}
     },
     "slide-2": {
@@ -281,7 +280,6 @@
         "question": "Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?",
         "legitimate": "Päris info",
         "phishing": "Õngitsuskiri",
-        "action-question": "Millist tegevust soovitad?",
         "next": "Edasi"
       },
       "email": {
@@ -295,14 +293,14 @@
         "was-phishing": "See e-kiri oli õngitsuskatse.",
         "was-legitimate": "See e-kiri sisaldas päris infot.",
         "indicators": "Õngitsuse tunnused",
-        "legitimate-indicators": "Õigsuse tunnused",
+        "legitimate-indicators": "Tõese e-kirja tunnused",
         "generic-greeting": "Üldine tervitus sinu nime asemel",
         "urgent-action": "Kajastab kiireloomulist tegevust",
         "suspicious-link": "Sisaldab kahtlaseid linke",
         "threatening-language": "Kasutab ähvardavat keelt",
         "personal-greeting": "Isiklik tervitus sinu nimega",
-        "expected-context": "Viitab oodatavale ärikontekstile",
-        "valid-sender": "E-kiri tuleb tuntud kontaktilt",
+        "expected-context": "Viitab oodatavale ärilisele tegevusele",
+        "valid-sender": "E-kiri tuleb teadaolevalt kontaktilt",
         "no-urgent-request": "Ei sisalda kiireloomulisi või ebatavalisi palveid",
         "unexpected-reward": "Pakub ootamatut auhinda",
         "too-good-true": "Pakkumine tundub liiga hea, et tõsi olla",
@@ -313,25 +311,11 @@
         "no-personal-info-request": "Ei küsi tundlikku teavet",
         "contactable-sender": "Pakub õiget kontaktteavet",
         "unusual-request": "Teeb ebatavalise palve",
-        "authority-figure": "Kehastab ametiasutust",
-        "suspicious-timing": "Saadetud ebatavalisel ajal",
         "account-details": "Sisaldab täpseid konto andmeid",
         "clear-next-steps": "Pakub selgeid, mittekiireloomulisi järgmisi samme",
         "suspicious-attachment": "Sisaldab kahtlast manust",
         "typos-grammar-errors": "Sisaldab mitmeid grammatika- või kirjavigu"
       },
-      "actions": {
-        "action-report-phishing": "Teata õngitsuskirjast",
-        "action-delete": "Kustuta e-kiri",
-        "action-contact-sender": "Võta saatjaga ühendust",
-        "action-open-safely": "Ava e-kiri/lingid turvaliselt",
-        "action-contact-it": "Võta IT-osakonnaga ühendust"
-      },
-      "feedback-report-phishing": "Teatasid sellest kui õngitsuskirjast. {appropriate, select, true {Tubli töö! See aitab kaitsta sinu organisatsiooni.} false {See polnud vajalik, kuna see e-kiri on õige.}}",
-      "feedback-delete": "Kustutasid e-kirja. {appropriate, select, true {See on turvaline tegevus õngitsuskirja puhul.} false {See polnud vajalik, kuna see e-kiri oli õige.}}",
-      "feedback-contact-sender": "Võtsid saatjaga ühendust kontrollimiseks. {appropriate, select, true {Hea lähenemine õige e-kirja puhul.} false {Õngitsuskirjade puhul on parem vältida saatjaga suhtlemist.}}",
-      "feedback-open-safely": "Valisid e-kirja/linkide avamise. {appropriate, select, true {Hea valik õige e-kirja puhul.} false {See on riskantne õngitsuskirjade puhul.}}",
-      "feedback-contact-it": "Võtsid abi saamiseks ühendust IT-osakonnaga. {appropriate, select, true {Hea lähenemine kahtlaste e-kirjade puhul.} false {See polnud vajalik, kuna see e-kiri oli õige.}}",
       "quiz": {
         "title": "Turvalisuse teadmiste kontroll",
         "description": "Vasta sellele küsimusele, et testida oma teadmisi e-posti turvalisuse kohta.",
@@ -343,7 +327,7 @@
         "quiz-q1-option-b": "Vastama otse ja küsima, kas see on õige",
         "quiz-q1-option-c": "Võtma ühendust oletatava saatjaga läbi teadaoleva ametliku kanali",
         "quiz-q1-option-d": "Laadima alla ja skannima kõik manused viirusetõrjega",
-        "quiz-q1-explanation": "Kontrolli alati ametlike kanalite kaudu (ettevõtte veebileht, telefoninumber, mille tead, et on õige). Ära kunagi kliki kahtlastel linkidel ega laadi alla manuseid e-kirjadest, milles sa pole kindel.",
+        "quiz-q1-explanation": "Kontrolli alati ametlike kanalite kaudu (ettevõtte veebileht või telefoninumber, mida saad kindlasti usaldada). Ära kunagi kliki kahtlastel linkidel ega laadi alla manuseid e-kirjadest, mille sisus sa pole kindel.",
         "quiz-question-2": "Milline neist EI OLE tavaliselt õngitsuskirja tunnus?",
         "quiz-q2-option-a": "Kiireloomuline üleskutse tegutsemisele",
         "quiz-q2-option-b": "Isiklik tervitus sinu õige nimega",
@@ -355,54 +339,68 @@
         "quiz-q3-option-b": "Kliki lingil inkognito režiimis",
         "quiz-q3-option-c": "Vasta e-kirjale ja küsi, kas see on õige",
         "quiz-q3-option-d": "Ava link telefonis, mitte arvutis",
-        "quiz-q3-explanation": "Hoia alati kursorit linkide kohal, et näha nende tegelikku sihtkohta enne klikkimist. See aitab sul tuvastada, kas link viib kahtlasele või ootamatule veebilehele.",
+        "quiz-q3-explanation": "Hoia alati enne klikkimist kursorit linkide kohal, et näha nende tegelikku sihtkohta. See aitab sul tuvastada, kas link viib kahtlasele või ootamatule veebilehele.",
         "quiz-question-4": "Milline neist on õige e-kirja tunnus?",
         "quiz-q4-option-a": "E-kiri, mis nõuab kohest tegutsemist, et vältida konto sulgemist",
         "quiz-q4-option-b": "Saatja e-posti aadress tasuta teenusepakkujalt nagu gmail.com",
         "quiz-q4-option-c": "Järjepidev kaubamärgi kasutus ja täpsed kontaktandmed",
         "quiz-q4-option-d": "Mitu vastuvõtjat CC-väljal, keda sa ei tunne",
-        "quiz-q4-explanation": "Õiged e-kirjad säilitavad tavaliselt järjepideva kaubamärgi kasutuse ettevõttega, kelle nimel nad väidavad end olevat, ja sisaldavad täpseid kontaktandmeid."
+        "quiz-q4-explanation": "Õiged e-kirjad säilitavad tavaliselt järjepideva kaubamärgi kasutuse ettevõttega, kelle nimel nad väidavad end olevat, ja sisaldavad täpseid kontaktandmeid.",
+        "quiz-question-5": "Milline tava pakub parimat kaitset õngitsuskatsete vastu?",
+        "quiz-q5-option-a": "Ainult isikliku arvuti kasutamine e-posti jaoks",
+        "quiz-q5-option-b": "Mitme kaitsetaseme rakendamine, sealhulgas e-posti filtreerimine, täiendava info kogumine ja mitmeastmeline autentimine",
+        "quiz-q5-option-c": "Paroolide muutmine igal nädalal",
+        "quiz-q5-option-d": "Mitte kunagi e-kirjades olevatele linkidele klõpsamine",
+        "quiz-q5-option-e": "E-posti kontrollimine ainult turvalistes võrkudes",
+        "quiz-q5-explanation": "Mitmekihiline turbelähenemine, mis ühendab tehnilisi lahendusi regulaarse kasutajakoolitusega, pakub kõige tõhusamat kaitset õngitsusrünnakute vastu.",
+        "quiz-question-6": "Mida peaksid tegema, kui kahtlustad, et oled langenud õngitsusrünnaku ohvriks?",
+        "quiz-q6-option-a": "Muutma kohe paroole ja teavitama IT-turvatiimi",
+        "quiz-q6-option-b": "Kustutama e-kirja, et oht eemaldada",
+        "quiz-q6-option-c": "Ignoreerima seda, kui kohe probleeme ei teki",
+        "quiz-q6-option-d": "Vastama saatjale, et kinnitada, kas see oli õige",
+        "quiz-q6-option-e": "Muretsema ainult siis, kui jagasid finantsteavet",
+        "quiz-q6-explanation": "Kui kahtlustad, et oled langenud õngitsusrünnaku ohvriks, muuda kohe ohustatud paroole ja teavita oma IT-turvatiimi, et nad saaksid jälgida kahtlast tegevust ja võtta asjakohaseid meetmeid."
       },
       "emails": {
         "bank-update": {
           "sender-bank-update": "turvahoiatused@pangauuendused.ee",
           "subject-bank-update": "KIIRE: Sinu pangakonto on peatatud",
-          "content-bank-update": "Lugupeetud klient,\n\nMeie turvaküsimuste tiim on tuvastanud ebatavalise tegevuse teie pangakontol. Teie konto on PEATATUD, et vältida volitamata tehinguid.\n\nKonto uuesti aktiveerimiseks klõpsake alloleval lingil ja kinnitage oma andmed 24 TUNNI jooksul või teie konto suletakse püsivalt:\n\n[KINNITA KONTO KOHE]\n\nKinnitamata jätmisel konto lõpetatakse püsivalt.\n\nLugupidamisega,\nKonto turvatiim"
+          "content-bank-update": "Lugupeetud klient,\n\nMeie turvaküsimuste tiim on tuvastanud ebatavalise tegevuse teie pangakontol. Teie konto on PEATATUD, et vältida volitamata tehinguid.\n\nKonto uuesti aktiveerimiseks klõpsake alloleval lingil ja kinnitage oma andmed 24 TUNNI jooksul või teie konto suletakse püsivalt:\n\n[KINNITA KONTO KOHE]\n\nKinnitamata jätmisel konto sulgetakse püsivalt.\n\nLugupidamisega,\nPanga turvatiim"
         },
         "colleague-share": {
           "sender-colleague-share": "marko.tamm@sinufirma.ee",
           "subject-colleague-share": "Eilse koosoleku protokoll",
-          "content-colleague-share": "Tere Aleksander,\n\nSiin on eilse meeskonna arutelu koosoleku protokoll, nagu lubasin. Palun vaata need üle ja anna teada, kui soovid midagi lisada, enne kui saadan need kogu meeskonnale.\n\nEsitlus läks väga hästi - tubli töö nende müüginumbrite osas!\n\nRäägime hiljem,\nMarko"
+          "content-colleague-share": "Tere Aleksander,\n\nSiin on eilse meeskonna arutelu koosoleku protokoll, nagu lubasin. Palun vaata see üle ja anna teada, kui soovid midagi lisada, enne kui saadan need kogu meeskonnale.\n\nEsitlus läks väga hästi - tubli töö!\n\nRäägime hiljem,\nMarko"
         },
         "prize-winner": {
           "sender-prize-winner": "claims@winnerlottery.net",
           "subject-prize-winner": "ÕNNITLEME! Oled võitnud 5 000 000,00 €!",
-          "content-prize-winner": "ÕNNITLEME ÕNNELIKKU VÕITJAT!!!\n\nTeie e-posti aadress on juhuslikult valitud RAHVUSVAHELISE LOTERII võitjaks, mille peaauhind on 5 000 000,00 € (VIIS MILJONIT EUROT)!!!\n\nAuhinna lunastamiseks saatke vastus koos järgmise teabega:\n- Täisnimi\n- Kodune aadress\n- Telefoninumber\n- ID/passi koopia\n- Pangakonto andmed ülekandeks\n\nVASTA KOHE, kuna lunastamata auhinnad aeguvad 48 TUNNI jooksul!!!\n\nLoterii Komisjon International"
+          "content-prize-winner": "ÕNNITLEME ÕNNELIKKU VÕITJAT!!!\n\nTeie e-posti aadress on juhuslikult valitud RAHVUSVAHELISE LOTERII võitjaks, mille peaauhind on 5 000 000,00 € (VIIS MILJONIT EUROT)!!!\n\nAuhinna lunastamiseks saatke vastus koos järgmise teabega:\n- Täisnimi\n- Kodune aadress\n- Telefoninumber\n- ID/passi koopia\n- Pangakonto andmed ülekandeks\n\nVASTA KOHE, kuna lunastamata auhinnad aeguvad 48 TUNNI jooksul!!!\n\nRahvusvaheline Loterii Komisjon"
         },
         "it-support": {
           "sender-it-support": "it-help@techsupport-dept.com",
           "subject-it-support": "Vajalik tegevus: Teie parool aegub täna",
-          "content-it-support": "Lugupeetud kasutaja,\n\nSee on automaatne teade IT-toelt. Teie süsteemi parool aegub täna.\n\nEt vältida juurdepääsu kaotamist ettevõtte ressurssidele, uuendage oma parool kohe, klõpsates alloleval lingil:\n\n[UUENDA PAROOL]\n\nPeate sisestama oma praeguse kasutajanime ja parooli, seejärel looma uue parooli.\n\nTänan,\nIT-tugi"
+          "content-it-support": "Lugupeetud kasutaja,\n\nSee on automaatne teade IT-toelt. Teie süsteemi parool aegub täna.\n\nEt vältida juurdepääsu kaotamist ettevõtte ressurssidele, uuendage oma parool kohe, klõpsates alloleval lingil:\n\n[UUENDA PAROOL]\n\nPeate sisestama oma praeguse kasutajanime ja parooli, seejärel looma uue parooli.\n\nTäname,\nIT-tugi"
         },
         "shipping-update": {
           "sender-shipping-update": "orders@amazon.com",
-          "subject-shipping-update": "Teie tellimus #A28752 on saadetud",
-          "content-shipping-update": "Tere Alex,\n\nHea uudis! Teie hiljutine Amazoni tellimus #A28752 on lähetatud ja teel.\n\nEeldatav kohaletoimetamise aeg: 10. juuni 2023\n\nTellimuse kokkuvõte:\n- Bluetooth-kõrvaklapid\n- Telefonilaadija\n\nJälgi oma pakki: [Jälgi pakki]\n\nKui teil on küsimusi oma tellimuse kohta, külastage meie abikausta aadressil amazon.com/help.\n\nTäname teid meiega ostlemise eest!\n\nAmazoni tiim"
+          "subject-shipping-update": "Teie tellimus #A28752 on välja saadetud",
+          "content-shipping-update": "Tere Alex,\n\nHea uudis! Teie hiljutine Amazoni tellimus #A28752 on teele pandud.\n\nEeldatav kohaletoimetamise aeg: 10. september 2025\n\nTellimuse kokkuvõte:\n- Bluetooth-kõrvaklapid\n- Telefonilaadija\n\nJälgi oma pakki: [Jälgi pakki]\n\nKui teil on küsimusi oma tellimuse kohta, külastage meie abikeskust aadressil amazon.com/help.\n\nTäname teid meiega ostlemise eest!\n\nAmazoni tiim"
         },
         "ceo-request": {
-          "sender-ceo-request": "ceo.james.smith@company-mgmt.net",
+          "sender-ceo-request": "karl.kadak@company-mgmt.net",
           "subject-ceo-request": "Kiire palve - Vajan abi kohe",
-          "content-ceo-request": "Tere,\n\nOlen konfidentsiaalsel koosolekul ja vajan kiiresti teie abi. Pean saatma kingituskaarte mõnele olulisele kliendile üllatusena, kuid ei saa seda teha oma telefonist.\n\nKas saaksite osta 5 x 100 € Apple'i kingituskaarti ja saata mulle koodid ASAP? Ma hüvitan teile täna.\n\nSee on ajakriitiline, palun hoidke seda konfidentsiaalsena ja kinnitage kohe, et saate aidata.\n\nJames Smith\nTegevjuht"
+          "content-ceo-request": "Tere,\n\nOlen konfidentsiaalsel koosolekul ja vajan kiiresti teie abi. Pean saatma kingituskaarte mõnele olulisele kliendile üllatusena, kuid ei saa seda teha oma telefonist.\n\nKas saaksite osta 5 x 100 € Apple'i kingituskaarti ja saata mulle koodid ASAP? Ma hüvitan summa teile täna.\n\nSee on ajakriitiline, palun hoidke seda konfidentsiaalsena ja kinnitage kohe, et saate aidata.\n\nKarl Kadak\nTegevjuht"
         },
         "subscription-renewal": {
           "sender-subscription-renewal": "billing@netflix.com",
           "subject-subscription-renewal": "Netflix: Sinu igakuine tellimuse pikendamine",
-          "content-subscription-renewal": "Tere Alex,\n\nTeie Netflixi igakuine tellimus uueneb automaatselt 15. juunil 2023.\n\nTellimuse üksikasjad:\n- Pakett: Standard HD\n- Igakuine tasu: 13.99 €\n- Makseviis: Visa, lõpp 4321\n\nKui soovite oma kontot vaadata või muuta, logige sisse aadressil netflix.com.\n\nTäname, et olete Netflixi liige!\n\nNetflixi meeskond\ncustomerservice@netflix.com"
+          "content-subscription-renewal": "Tere Alex,\n\nTeie Netflixi igakuine tellimus uueneb automaatselt 15. septembril 2025.\n\nTellimuse üksikasjad:\n- Pakett: Standard HD\n- Igakuine tasu: 13.99 €\n- Makseviis: Visa, lõpp 4321\n\nKui soovite oma kontot vaadata või tellimust muuta, logige sisse aadressil netflix.com.\n\nTäname, et olete Netflixi liige!\n\nNetflixi meeskond\ncustomerservice@netflix.com"
         },
         "cloud-storage": {
           "sender-cloud-storage": "file-share@googledrive.service-alert.com",
           "subject-cloud-storage": "Uus jagatud dokument vajab kiiret läbivaatamist",
-          "content-cloud-storage": "Tere,\n\nDokument pealkirjaga \"Ettevõtte_Finantsaruanne_2023.docx\" on sinuga jagatud Google Drive'is.\n\nDokument vajab teie kiiret läbivaatamist ja heakskiitu 2 tunni jooksul.\n\nJuurdepääsuks laadige alla manus või klõpsake siin:\n\n[VAATA DOKUMENTI]\n\nSelle turvalise dokumendi vaatamiseks logige sisse oma ettevõtte Google'i kontoga.\n\nGoogle Drive'i meeskond"
+          "content-cloud-storage": "Tere,\n\nDokument pealkirjaga \"Finantsaruanne_2023.docx\" on sinuga jagatud Google Drive'is.\n\nDokument vajab teie kiiret läbivaatamist ja heakskiitu 2 tunni jooksul.\n\nJuurdepääsuks laadige alla manus või klõpsake siin:\n\n[VAATA DOKUMENTI]\n\nSelle turvalise dokumendi vaatamiseks logige sisse oma ettevõtte Google'i kontoga.\n\nGoogle Drive'i meeskond"
         },
         "invoice-payment": {
           "sender-invoice-payment": "maksmised@finants-arved.ee",
@@ -412,12 +410,12 @@
         "job-offer": {
           "sender-job-offer": "recruitment@career-oportunity.net",
           "subject-job-offer": "KIIRE: Eksklusiivne tööpakkumine kõrge palgaga!",
-          "content-job-offer": "Tere tulevane kolleeg,\n\nMeil ON HEA MEEL teatada, et oleme teie LinkedIn profiili vaadanud ja soovime pakkuda teile KOHEST tööd meie rahvusvahelises ettevõttes!\n\nPakkumine:\n- Positsioon: Kõrgem juhtimiskoht\n- Palk: 15,000 € kuus + boonused\n- Töö asukoht: Kaugtöö / Teie valikul\n- Nõudmised: PUUDUB eelnev kogemus, koolitus toimub töö käigus\n\nAlustamiseks vajame järgmist:\n- Täielik CV\n- Isikukoodi või passi koopia\n- Pangakonto andmed töötasu maksmiseks\n\nKLÕPSAKE SIIA, ET KINNITADA OMA HUVI JA ALUSTADA KOHE!\n\nÄRA JÄTA VASTAMATA, need positsioonid täituvad kiiresti!\n\nParimad soovid,\nHr osakond"
+          "content-job-offer": "Tere tulevane kolleeg,\n\nMeil ON HEA MEEL teatada, et oleme teie LinkedIn profiili vaadanud ja soovime pakkuda teile KOHEST tööd meie rahvusvahelises ettevõttes!\n\nPakkumine:\n- Positsioon: Kõrgem juhtimiskoht\n- Palk: 15,000 € kuus + boonused\n- Töö asukoht: Kaugtöö / Teie valikul\n- Nõudmised: PUUDUB eelnev kogemus, koolitus toimub töö käigus\n\nAlustamiseks vajame järgmist:\n- Täielik CV\n- Isikukoodi või passi koopia\n- Pangakonto andmed töötasu maksmiseks\n\nKLÕPSAKE SIIA, ET KINNITADA OMA HUVI JA ALUSTADA KOHE!\n\nÄRA JÄTA VASTAMATA, need positsioonid täituvad kiiresti!\n\nParimad soovid,\nHR osakond"
         },
         "tech-newsletter": {
-          "sender-tech-newsletter": "uudiskiri@tehnikamaailm.ee",
-          "subject-tech-newsletter": "Tehnikamaailma nädalane uudiskiri: Uusimad innovatsioonid",
-          "content-tech-newsletter": "Tere Aleksander,\n\nTäname, et olete Tehnikamaailma uudiskirja tellija. Siin on nädala kõige huvitavamad tehnoloogiauudised:\n\n1. Apple uuendas MacBookide seeriat - lugege ülevaadet\n2. Uued tehisintellekti tööriistad muudavad pilditöötluse lihtsamaks\n3. Top 5 küberturvalisuse trendi 2023. aastal\n\nSoovitame ka meie uusimat artiklit pealkirjaga \"Kuidas kaitsta oma digitaalset identiteeti\" - lugege siin.\n\nTellimusega seotud küsimustes võtke meiega ühendust aadressil klienditugi@tehnikamaailm.ee\n\nHead lugemist!\nTehnikamaailma toimetus\n\n[Uudiskirjast loobumiseks kliki siia]"
+          "sender-tech-newsletter": "uudiskiri@tech-news.net",
+          "subject-tech-newsletter": "Tehnikauudised nädalane uudiskiri: Uusimad innovatsioonid",
+          "content-tech-newsletter": "Tere Aleksander,\n\nTäname, et olete Tehnikauudised uudiskirja tellija. Siin on nädala kõige huvitavamad tehnoloogiauudised:\n\n1. Apple uuendas MacBookide seeriat - lugege ülevaadet\n2. Uued tehisintellekti tööriistad muudavad pilditöötluse lihtsamaks\n3. Top 5 küberturvalisuse trendi 2023. aastal\n\nSoovitame ka meie uusimat artiklit pealkirjaga \"Kuidas kaitsta oma digitaalset identiteeti\" - lugege siin.\n\nTellimusega seotud küsimustes võtke meiega ühendust aadressil klienditugi@tech-news.net\n\nHead lugemist!\nTech-News.net toimetus\n\n[Uudiskirjast loobumiseks kliki siia]"
         },
         "password-reset": {
           "sender-password-reset": "turvalisus@microsft-support.com",
@@ -427,7 +425,7 @@
         "calendar-invite": {
           "sender-calendar-invite": "kristiina.saar@sinufirma.ee",
           "subject-calendar-invite": "Koosoleku kutse: Kvartali müügiülevaade - E, 12. juuni",
-          "content-calendar-invite": "Tere Aleksander,\n\nLoodan, et sul läheb hästi. Soovin kutsuda sind meie kvartaalsele müügiülevaate koosolekule, mis toimub esmaspäeval, 12. juunil kell 14:00-15:30.\n\nAsukoht: Konverentsiruum A või Teams kaudu\n\nPäevakord:\n1. Q2 tulemuste ülevaade\n2. Kolme parima kliendijuhtumi analüüs\n3. Q3 eesmärkide seadmine\n\nPalun anna mulle teada, kas saad osaleda, et saaksin osalejate nimekirja uuendada.\n\nParimad soovid,\nKristiina Saar\nMüügijuht\nTel: 5123 4567"
+          "content-calendar-invite": "Tere Aleksander,\n\nLoodan, et sul läheb hästi. Soovin kutsuda sind meie kvartaalsele müügiülevaate koosolekule, mis toimub esmaspäeval, 12. juunil kell 14:00-15:30.\n\nAsukoht: Konverentsiruum A või Teams'i kaudu\n\nPäevakord:\n1. Q2 tulemuste ülevaade\n2. Kolme parima kliendijuhtumi analüüs\n3. Q3 eesmärkide seadmine\n\nPalun anna mulle teada, kas saad osaleda, et saaksin osalejate nimekirja uuendada.\n\nParimad soovid,\nKristiina Saar\nMüügijuht\nTel: 5123 4567"
         },
         "tax-refund": {
           "sender-tax-refund": "tagasimaksed@maksu-amnet.ee",
@@ -437,31 +435,31 @@
         "social-connection": {
           "sender-social-connection": "notifications@linkedin.com",
           "subject-social-connection": "Märten Kask soovib ühenduda LinkedInis",
-          "content-social-connection": "Tere Aleksander,\n\nMärten Kask (Müügijuht ettevõttes TechSolutions OÜ) soovib lisada teid oma professionaalsesse võrgustikku LinkedInis.\n\nSõnum Märtenilt:\n\"Tere Aleksander! Märkasin, et töötame sarnases valdkonnas ja arvan, et meil võiks olla huvitavaid koostöövõimalusi. Oleks tore ühendust võtta.\"\n\n[KINNITA ÜHENDUS]   [VAATA PROFIILI]\n\nLinkedIni kasutamine on lihtsam, kui teie võrgustik on suurem. Sarnased huvid ja kontaktid võivad avada uusi võimalusi.\n\nTervitustega,\nTeie LinkedIn meeskond"
+          "content-social-connection": "Tere Aleksander,\n\nMärten Kask (Müügijuht ettevõttes TechSolutions OÜ) soovib lisada teid oma võrgustikku LinkedInis.\n\nSõnum Märtenilt:\n\"Tere Aleksander! Märkasin, et töötame sarnases valdkonnas ja arvan, et meil võiks olla huvitavaid koostöövõimalusi. Oleks tore ühendust võtta.\"\n\n[KINNITA ÜHENDUS]   [VAATA PROFIILI]\n\nLinkedIni kasutamine on lihtsam, kui teie võrgustik on suurem. Sarnased huvid ja kontaktid võivad avada uusi võimalusi.\n\nTervitustega,\nTeie LinkedIn meeskond"
         },
         "security-alert": {
           "sender-security-alert": "security@google.com",
           "subject-security-alert": "Google turvateade: Uus sisselogimine teie kontole",
-          "content-security-alert": "Google turvateade\n\nTere Aleksander,\n\nTuvastasime äsja uue sisselogimise teie Google' kontole.\n\nUus sisselogimine:\nKuupäev: 5. juuni 2023, 15:47\nSeade: Windows PC\nAsukoht: Tallinn, Eesti (teie tavaline asukoht)\nBrauser: Chrome\n\nKui see olite teie, pole vaja midagi teha.\n\nKui see POLNUD teie, siis keegi teine võib teie kontole ligi pääseda. Kaitsmiseks:\n\n[KONTROLLI TEGEVUST JA TURVASTA KONTO]\n\nTäname, et hoiate oma konto turvalisust.\n\nGoogle turvalisuse meeskond"
+          "content-security-alert": "Google turvateade\n\nTere Aleksander,\n\nTuvastasime äsja uue sisselogimise teie Google'i kontole.\n\nUus sisselogimine:\nKuupäev: 18. aprill 2025, 15:47\nSeade: Windows PC\nAsukoht: Tallinn, Eesti (teie tavaline asukoht)\nBrauser: Chrome\n\nKui see olite teie, pole vaja midagi teha.\n\nKui see POLNUD teie, siis keegi teine võib teie kontole ligi pääseda. Kaitsmiseks:\n\n[KONTROLLI TEGEVUST]\n\nTäname, et hoiate oma konto turvalisust.\n\nGoogle turvalisuse meeskond"
         }
       },
       "results": {
         "title": "Õngitsuse tuvastamise tulemused",
         "final-score": "Lõppskoor",
         "points": "punkti",
-        "feedback-low": "Vajad rohkem harjutamist õngitsuskatsete turvaliseks tuvastamiseks.",
+        "feedback-low": "Pead rohkem harjutama õngitsuskatsete turvaliseks tuvastamiseks.",
         "feedback-medium": "Sinu õngitsuse tuvastamise oskused arenevad!",
-        "feedback-high": "Suurepärane töö! Oled õngitsuse tuvastamise ekspert!",
-        "email-performance": "E-kirjade tuvastamine",
+        "feedback-high": "Hea töö! Oled õngitsuse tuvastamises osav!",
+        "email-performance": "E-kirjad",
         "emails-identified": "Õigesti tuvastatud e-kirjad",
         "identification-accuracy": "Täpsus",
-        "quiz-performance": "Turvalisuse teadmised",
+        "quiz-performance": "Vahetesti teadmised",
         "questions-correct": "Õigesti vastatud küsimused",
-        "quiz-accuracy": "Viktoriini täpsus",
-        "key-takeaways": "Peamised järeldused",
-        "takeaway-1": "Kontrolli alati kahtlaseid päringuid ametlike kanalite kaudu.",
-        "takeaway-2": "Kontrolli saatja e-posti aadresse hoolikalt - need võivad näida sarnased õigetele, kuid sisaldada väikesi erinevusi.",
-        "takeaway-3": "Ole ettevaatlik kiireloomuliste palvete või ootamatute auhindadega - need on levinud õngitsemistaktikad.",
+        "quiz-accuracy": "Täpsus",
+        "key-takeaways": "Pea meeles:",
+        "takeaway-1": "Kontrolli alati kahtlane info üle ametlike kanalite kaudu.",
+        "takeaway-2": "Kontrolli saatja e-posti aadresse hoolikalt - need võivad näida sarnased õigetele, kuid sisaldada väikeseid erinevusi.",
+        "takeaway-3": "Ole ettevaatlik kiireloomuliste palvete ja ootamatute auhindadega - need on levinuimad õngitsemistaktikad.",
         "play-again": "Mängi uuesti"
       }
     }

@@ -118,7 +118,7 @@ const checkNewBadge = async (
         await addBadgeCmd("PROGRESS", game);
       }
     }
-    if (score && score >= 160) {
+    if (score && score >= 150) {
       if (!checkIfBadgeInArray(existingBadges, "SCORE", game)) {
         badgeAwarded = true;
         await addBadgeCmd("SCORE", game);

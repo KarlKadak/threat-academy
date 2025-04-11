@@ -1,7 +1,7 @@
 import { IntroSlide } from "@/types/game";
 import { shuffle } from "@/lib/utils";
 
-export const phishingFrenzyGameProgressMax = 8;
+export const phishingFrenzyGameProgressMax = 11;
 
 export const phishingFrenzyIntroSlides: IntroSlide[] = [
   {
@@ -70,6 +70,7 @@ export type EmailTemplate = {
   sender: string;
   content: string;
   isPhishing: boolean;
+  relatedLinks?: string[];
   phishingIndicators?: string[];
   legitimateIndicators?: string[];
   phishingType?: string;
@@ -77,13 +78,13 @@ export type EmailTemplate = {
 
 // The complete collection of email challenges for the game
 export const allEmailChallenges: EmailTemplate[] = [
-  // Original emails
   {
     id: "bank-update",
     subject: "subject-bank-update",
     sender: "sender-bank-update",
     content: "content-bank-update",
     isPhishing: true,
+    relatedLinks: ["bankupdate.com/verify?id=24531"],
     phishingIndicators: [
       "generic-greeting",
       "urgent-action",
@@ -125,6 +126,7 @@ export const allEmailChallenges: EmailTemplate[] = [
     sender: "sender-it-support",
     content: "content-it-support",
     isPhishing: true,
+    relatedLinks: ["password.xyz/reset"],
     phishingIndicators: [
       "credential-request",
       "suspicious-sender",
@@ -139,6 +141,7 @@ export const allEmailChallenges: EmailTemplate[] = [
     sender: "sender-shipping-update",
     content: "content-shipping-update",
     isPhishing: false,
+    relatedLinks: ["amazon.com/track?id=41432"],
     legitimateIndicators: [
       "order-number",
       "expected-context",
@@ -152,12 +155,7 @@ export const allEmailChallenges: EmailTemplate[] = [
     sender: "sender-ceo-request",
     content: "content-ceo-request",
     isPhishing: true,
-    phishingIndicators: [
-      "unusual-request",
-      "authority-figure",
-      "suspicious-timing",
-      "urgent-action",
-    ],
+    phishingIndicators: ["unusual-request", "urgent-action"],
     phishingType: "whaling",
   },
   {
@@ -179,6 +177,7 @@ export const allEmailChallenges: EmailTemplate[] = [
     sender: "sender-cloud-storage",
     content: "content-cloud-storage",
     isPhishing: true,
+    relatedLinks: ["googledrive.service-alert.com/download/file?id=45"],
     phishingIndicators: [
       "suspicious-attachment",
       "generic-greeting",
@@ -187,13 +186,13 @@ export const allEmailChallenges: EmailTemplate[] = [
     ],
     phishingType: "malware",
   },
-  // Additional emails
   {
     id: "invoice-payment",
     subject: "subject-invoice-payment",
     sender: "sender-invoice-payment",
     content: "content-invoice-payment",
     isPhishing: true,
+    relatedLinks: ["invoicepayment.com/verify"],
     phishingIndicators: [
       "suspicious-attachment",
       "urgent-action",
@@ -222,11 +221,11 @@ export const allEmailChallenges: EmailTemplate[] = [
     sender: "sender-tech-newsletter",
     content: "content-tech-newsletter",
     isPhishing: false,
+    relatedLinks: ["tech-news.net/unsubscribe?ref=9854"],
     legitimateIndicators: [
       "expected-context",
       "no-urgent-request",
       "no-personal-info-request",
-      "unsubscribe-option",
     ],
   },
   {
@@ -235,6 +234,7 @@ export const allEmailChallenges: EmailTemplate[] = [
     sender: "sender-password-reset",
     content: "content-password-reset",
     isPhishing: true,
+    relatedLinks: ["microsoft-support.com/download"],
     phishingIndicators: [
       "suspicious-sender",
       "generic-greeting",
@@ -262,6 +262,7 @@ export const allEmailChallenges: EmailTemplate[] = [
     sender: "sender-tax-refund",
     content: "content-tax-refund",
     isPhishing: true,
+    relatedLinks: ["tax-refund.com/verify"],
     phishingIndicators: [
       "suspicious-sender",
       "urgent-action",
@@ -276,6 +277,10 @@ export const allEmailChallenges: EmailTemplate[] = [
     sender: "sender-social-connection",
     content: "content-social-connection",
     isPhishing: false,
+    relatedLinks: [
+      "linkedin.com/invitations?id=563&action=confirm",
+      "linkedin.com/profiles?id=85913",
+    ],
     legitimateIndicators: [
       "expected-context",
       "valid-sender",
@@ -289,6 +294,7 @@ export const allEmailChallenges: EmailTemplate[] = [
     sender: "sender-security-alert",
     content: "content-security-alert",
     isPhishing: false,
+    relatedLinks: ["google.com/account/security"],
     legitimateIndicators: [
       "expected-context",
       "valid-sender",
@@ -309,8 +315,8 @@ export const getRandomEmailChallenges = (
   );
 
   // Shuffle both arrays
-  const shuffledPhishing = shuffle([...phishingEmails]);
-  const shuffledLegitimate = shuffle([...legitimateEmails]);
+  const shuffledPhishing = shuffle(phishingEmails);
+  const shuffledLegitimate = shuffle(legitimateEmails);
 
   // Determine how many of each to include
   const phishingCount = Math.floor(count / 2); // Half phishing
@@ -383,9 +389,37 @@ export const allQuizQuestions: QuizQuestion[] = [
     correctAnswer: "q4-c",
     explanation: "quiz-q4-explanation",
   },
+  {
+    id: "question-5",
+    question: "quiz-question-5",
+    options: [
+      { id: "q5-a", text: "quiz-q5-option-a" },
+      { id: "q5-b", text: "quiz-q5-option-b" },
+      { id: "q5-c", text: "quiz-q5-option-c" },
+      { id: "q5-d", text: "quiz-q5-option-d" },
+      { id: "q5-e", text: "quiz-q5-option-e" },
+    ],
+    correctAnswer: "q5-d",
+    explanation: "quiz-q5-explanation",
+  },
+  {
+    id: "question-6",
+    question: "quiz-question-6",
+    options: [
+      { id: "q6-a", text: "quiz-q6-option-a" },
+      { id: "q6-b", text: "quiz-q6-option-b" },
+      { id: "q6-c", text: "quiz-q6-option-c" },
+      { id: "q6-d", text: "quiz-q6-option-d" },
+      { id: "q6-e", text: "quiz-q6-option-e" },
+    ],
+    correctAnswer: "q6-b",
+    explanation: "quiz-q6-explanation",
+  },
 ];
 
 // Get a random selection of quiz questions
 export const getRandomQuizQuestions = (count: number = 3): QuizQuestion[] => {
-  return shuffle([...allQuizQuestions]).slice(0, count);
+  return shuffle(allQuizQuestions)
+    .map((question) => ({ ...question, options: shuffle(question.options) }))
+    .slice(0, count);
 };

@@ -48,11 +48,11 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className="m-0 p-0 h-min-screen w-min-screen"
+      className="m-0 p-0 h-min-screen w-min-screen overflow-x-hidden"
     >
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        style={{ width: "100dvw", overflowX: "hidden" }}
+        style={{ width: "100vw", overflowX: "hidden" }}
       >
         <ClerkProvider>
           <ThemeProvider

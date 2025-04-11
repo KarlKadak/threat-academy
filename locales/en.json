@@ -202,8 +202,7 @@
         "hide": "Hide",
         "back": "Back",
         "submit": "Submit Password",
-        "complete": "Complete",
-        "continue-iterate": "Continue to iterate?"
+        "complete": "Complete"
       },
       "results": {
         "title": "Password Security Results",
@@ -281,7 +280,6 @@
         "question": "Is this email legitimate or phishing?",
         "legitimate": "Legitimate",
         "phishing": "Phishing",
-        "action-question": "What action would you take?",
         "next": "Next"
       },
       "email": {
@@ -313,25 +311,11 @@
         "no-personal-info-request": "Doesn't ask for sensitive information",
         "contactable-sender": "Provides legitimate contact information",
         "unusual-request": "Makes an unusual request",
-        "authority-figure": "Impersonates an authority figure",
-        "suspicious-timing": "Sent at an unusual time",
         "account-details": "Contains accurate account details",
         "clear-next-steps": "Provides clear, non-urgent next steps",
         "suspicious-attachment": "Contains suspicious attachment",
         "typos-grammar-errors": "Contains multiple grammar or spelling errors"
       },
-      "actions": {
-        "action-report-phishing": "Report as phishing",
-        "action-delete": "Delete email",
-        "action-contact-sender": "Contact sender to confirm",
-        "action-open-safely": "Open email/links safely",
-        "action-contact-it": "Contact IT department"
-      },
-      "feedback-report-phishing": "You reported this as phishing. {appropriate, select, true {Good job! This helps protect your organization.} false {This was not necessary as this email is legitimate.}}",
-      "feedback-delete": "You deleted the email. {appropriate, select, true {This is a safe action for a phishing email.} false {This wasn't necessary as this email was legitimate.}}",
-      "feedback-contact-sender": "You contacted the sender to verify. {appropriate, select, true {Good approach for a legitimate email.} false {For phishing, it's better to avoid interacting with the sender.}}",
-      "feedback-open-safely": "You chose to open the email/links. {appropriate, select, true {Good choice for legitimate email.} false {This is risky with phishing emails.}}",
-      "feedback-contact-it": "You contacted IT for help. {appropriate, select, true {Good approach for suspicious emails.} false {This wasn't necessary as this email was legitimate.}}",
       "quiz": {
         "title": "Security Knowledge Check",
         "description": "Answer this question to test your knowledge about email security.",
@@ -361,7 +345,21 @@
         "quiz-q4-option-b": "Sender's email address from a free provider like gmail.com",
         "quiz-q4-option-c": "Consistent branding and accurate contact information",
         "quiz-q4-option-d": "Multiple recipients in the CC field you don't recognize",
-        "quiz-q4-explanation": "Legitimate emails typically maintain consistent branding with the company they claim to be from and include accurate contact information."
+        "quiz-q4-explanation": "Legitimate emails typically maintain consistent branding with the company they claim to be from and include accurate contact information.",
+        "quiz-question-5": "Which security practice provides the best protection against phishing attempts?",
+        "quiz-q5-option-a": "Only using your personal computer for email",
+        "quiz-q5-option-b": "Implementing multiple security layers including email filtering, collecting additional information, and using multifactor authentication",
+        "quiz-q5-option-c": "Changing passwords every week",
+        "quiz-q5-option-d": "Never clicking on any links in emails",
+        "quiz-q5-option-e": "Only checking email on secure networks",
+        "quiz-q5-explanation": "A layered security approach combining technical solutions with regular user education provides the most effective protection against phishing attacks.",
+        "quiz-question-6": "What should you do if you suspect you've fallen for a phishing attack?",
+        "quiz-q6-option-a": "Immediately change passwords and notify your IT security team",
+        "quiz-q6-option-b": "Delete the email to remove the threat",
+        "quiz-q6-option-c": "Ignore it if no immediate problems occur",
+        "quiz-q6-option-d": "Reply to the sender to confirm if it was legitimate",
+        "quiz-q6-option-e": "Only worry if financial information was shared",
+        "quiz-q6-explanation": "If you suspect you've fallen for a phishing attack, immediately change compromised passwords and notify your IT security team so they can monitor for suspicious activity and take appropriate actions."
       },
       "emails": {
         "bank-update": {
@@ -403,6 +401,46 @@
           "sender-cloud-storage": "file-share@googledrive.service-alert.com",
           "subject-cloud-storage": "New Shared Document Requires Urgent Review",
           "content-cloud-storage": "Hello,\n\nA document titled \"Company_Financial_Report_2023.docx\" has been shared with you on Google Drive.\n\nThe document requires your urgent review and approval within 2 hours.\n\nTo access the document, please download the attachment or click here:\n\n[REVIEW DOCUMENT]\n\nPlease login with your corporate Google account to view this secure document.\n\nGoogle Drive Team"
+        },
+        "invoice-payment": {
+          "sender-invoice-payment": "payments@finance-invoices.com",
+          "subject-invoice-payment": "URGENT: Your invoice requires immediate payment!",
+          "content-invoice-payment": "Dear company accountant,\n\nThis notification is being sent to inform you of an unpaid invoice #INV-29875. Your payment due date is PAST DUE and your account has been marked as DELINQUENT.\n\nPay now to avoid additional late fees and legal issues:\n\nInvoice amount: 1,289.99 €\nDue date: 3 days ago\n\nTo make a payment, open the attached invoice or click here:\n\n[PAY INVOICE]\n\nNotice: Your services will be suspended within 24 hours if payment is not received.\n\nFinance Department"
+        },
+        "job-offer": {
+          "sender-job-offer": "recruitment@career-opportunity.net",
+          "subject-job-offer": "URGENT: Exclusive job offer with high salary!",
+          "content-job-offer": "Hello future colleague,\n\nWe ARE PLEASED to announce that we have viewed your LinkedIn profile and would like to offer you an IMMEDIATE position in our international company!\n\nOffer:\n- Position: Senior management role\n- Salary: 15,000 € monthly + bonuses\n- Work location: Remote / Your choice\n- Requirements: NO previous experience needed, training provided on the job\n\nTo get started, we need the following:\n- Complete CV\n- Copy of ID card or passport\n- Bank account details for salary payment\n\nCLICK HERE TO CONFIRM YOUR INTEREST AND START IMMEDIATELY!\n\nDON'T DELAY YOUR RESPONSE, these positions fill quickly!\n\nBest regards,\nHR Department"
+        },
+        "tech-newsletter": {
+          "sender-tech-newsletter": "newsletter@tech-news.net",
+          "subject-tech-newsletter": "Tech News weekly newsletter: Latest innovations",
+          "content-tech-newsletter": "Hello Alexander,\n\nThank you for being a Tech News newsletter subscriber. Here are this week's most interesting technology news:\n\n1. Apple updated their MacBook series - read the overview\n2. New AI tools make image processing easier\n3. Top 5 cybersecurity trends in 2023\n\nWe also recommend our newest article titled \"How to protect your digital identity\" - read it here.\n\nFor subscription-related questions, please contact us at support@tech-news.net\n\nHappy reading!\nTech-News.net Editorial Team\n\n[Click here to unsubscribe]"
+        },
+        "password-reset": {
+          "sender-password-reset": "security@microsft-support.com",
+          "subject-password-reset": "YOUR ACCOUNT ACCESS EXPIRING - Password update required",
+          "content-password-reset": "Dear user,\n\nOur automated system monitoring has detected that your Microsoft account password will expire within 24 hours.\n\nWE MAY TERMINATE YOUR ACCESS to all Microsoft platforms if the password is not updated promptly.\n\nClick the button below to verify your identity and set a new secure password:\n\n[UPDATE YOUR PASSWORD NOW]\n\nSome of our associated services, such as OneDrive, Outlook, and Teams may already become inaccessible.\n\nMicrosoft Security Team\nSupport-ID: MS29781"
+        },
+        "calendar-invite": {
+          "sender-calendar-invite": "christine.roberts@yourcompany.com",
+          "subject-calendar-invite": "Meeting Invitation: Quarterly Sales Review - Mon, June 12",
+          "content-calendar-invite": "Hello Alexander,\n\nHope you're doing well. I would like to invite you to our quarterly sales review meeting, which will take place on Monday, June 12 from 2:00-3:30 PM.\n\nLocation: Conference Room A or via Teams\n\nAgenda:\n1. Q2 results overview\n2. Analysis of top three client cases\n3. Setting Q3 goals\n\nPlease let me know if you can attend so I can update the participant list.\n\nBest wishes,\nChristine Roberts\nSales Manager\nPhone: 555-123-4567"
+        },
+        "tax-refund": {
+          "sender-tax-refund": "refunds@tax-revenue.gov",
+          "subject-tax-refund": "NOTICE: Your tax refund has been approved",
+          "content-tax-refund": "Internal Revenue Service Notice\n\nDear Taxpayer,\n\nWe inform you that you are entitled to receive a tax refund of €847.23 based on your previous year's tax return.\n\nTo process your refund payment, you must confirm your bank account details within 48 hours to avoid delays.\n\n[CONFIRM YOUR REFUND HERE]\n\nClick the link above and enter your:\n- Social Security Number\n- Bank account number\n- Online banking password (for verification only)\n\nThank you for your cooperation.\n\nInternal Revenue Service\nCustomer Service"
+        },
+        "social-connection": {
+          "sender-social-connection": "notifications@linkedin.com",
+          "subject-social-connection": "Martin Kent wants to connect on LinkedIn",
+          "content-social-connection": "Hello Alexander,\n\nMartin Kent (Sales Manager at TechSolutions Ltd) wants to add you to their professional network on LinkedIn.\n\nMessage from Martin:\n\"Hello Alexander! I noticed we work in similar fields and think we might have interesting collaboration opportunities. It would be great to connect.\"\n\n[CONFIRM CONNECTION]   [VIEW PROFILE]\n\nUsing LinkedIn is easier when your network is larger. Similar interests and contacts can open new opportunities.\n\nRegards,\nYour LinkedIn Team"
+        },
+        "security-alert": {
+          "sender-security-alert": "security@google.com",
+          "subject-security-alert": "Google Security Alert: New sign-in to your account",
+          "content-security-alert": "Google Security Alert\n\nHello Alexander,\n\nWe recently detected a new sign-in to your Google account.\n\nNew sign-in:\nDate: June 5, 2023, 3:47 PM\nDevice: Windows PC\nLocation: London, UK (your usual location)\nBrowser: Chrome\n\nIf this was you, no action is needed.\n\nIf this was NOT you, someone else may have access to your account. To protect yourself:\n\n[CHECK ACTIVITY]\n\nThank you for keeping your account secure.\n\nGoogle Security Team"
         }
       },
       "results": {
@@ -418,7 +456,7 @@
         "quiz-performance": "Security Knowledge",
         "questions-correct": "Questions Answered Correctly",
         "quiz-accuracy": "Quiz Accuracy",
-        "key-takeaways": "Key Takeaways",
+        "key-takeaways": "Remember these key takeaways:",
         "takeaway-1": "Always verify suspicious requests through official channels.",
         "takeaway-2": "Check sender email addresses carefully - they may look similar to legitimate ones but contain slight differences.",
         "takeaway-3": "Be wary of urgent requests or unexpected rewards - these are common phishing tactics.",
