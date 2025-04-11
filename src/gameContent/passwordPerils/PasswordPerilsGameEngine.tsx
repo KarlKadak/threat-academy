@@ -375,7 +375,7 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
       notifyHighScore(tNotifications, router);
     }
     if (updateResult.achievedBadge) {
-      notifyBadge("PASSWORD_PERILS", tNotifications, router);
+      notifyBadge(tNotifications, router);
     }
   };
 

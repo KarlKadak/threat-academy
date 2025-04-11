@@ -19,6 +19,10 @@ import {
 import { UpdateGameStateActionResponse } from "@/types/game";
 import { currentUser } from "@clerk/nextjs/server";
 import { addBadgeCmd } from "./badge";
+import {
+  phishingFrenzyGameProgressMax,
+  phishingFrenzyIntroSlides,
+} from "@/gameContent/phishingFrenzy/phishingFrenzyConstants";
 
 export const getGameStateCmd = async (
   game: Game
@@ -98,6 +102,23 @@ const checkNewBadge = async (
       }
     }
     if (score && score >= 240) {
+      if (!checkIfBadgeInArray(existingBadges, "SCORE", game)) {
+        badgeAwarded = true;
+        await addBadgeCmd("SCORE", game);
+      }
+    }
+  }
+  if (game === "PHISHING_FRENZY") {
+    if (
+      progress >=
+      phishingFrenzyGameProgressMax + phishingFrenzyIntroSlides.length - 1
+    ) {
+      if (!checkIfBadgeInArray(existingBadges, "PROGRESS", game)) {
+        badgeAwarded = true;
+        await addBadgeCmd("PROGRESS", game);
+      }
+    }
+    if (score && score >= 150) {
       if (!checkIfBadgeInArray(existingBadges, "SCORE", game)) {
         badgeAwarded = true;
         await addBadgeCmd("SCORE", game);

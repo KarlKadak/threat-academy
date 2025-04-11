@@ -20,6 +20,10 @@ import {
   passwordPerilsGameProgressMax,
   passwordPerilsIntroSlides,
 } from "@/gameContent/passwordPerils/passwordPerilsConstants";
+import {
+  phishingFrenzyGameProgressMax,
+  phishingFrenzyIntroSlides,
+} from "@/gameContent/phishingFrenzy/phishingFrenzyConstants";
 
 type Scenario = {
   id: string;
@@ -38,14 +42,15 @@ const getScenarios = async (
   return [
     {
       id: "phishing-frenzy",
-      title: t("scenarios.phishing-frenzy.title"),
-      description: t("scenarios.phishing-frenzy.description"),
+      title: t("scenarios.PHISHING_FRENZY.title"),
+      description: t("scenarios.PHISHING_FRENZY.description"),
       icon: <Mail className="w-8 h-8" />,
       difficulty: "easy",
       progress:
         gameStates.find((gameState) => gameState.game === "PHISHING_FRENZY")
           ?.currentProgress ?? 0,
-      maxProgress: 100,
+      maxProgress:
+        phishingFrenzyIntroSlides.length + phishingFrenzyGameProgressMax - 1,
     },
     {
       id: "malware-mayhem",

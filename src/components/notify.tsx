@@ -24,13 +24,12 @@ export const notify = (message: string): void => {
 };
 
 export const notifyBadge = (
-  game: Game,
   tNotifications: ReturnType<typeof useTranslations>,
   router: ReturnType<typeof useRouter>
 ): void => {
   toast(tNotifications("badge.title"), {
     ...config,
-    description: tNotifications(`badge.description_${game}`, { game }),
+    description: tNotifications("badge.description"),
     icon: <Award style={iconStyle} />,
     action: {
       label: tNotifications("badge.button"),
