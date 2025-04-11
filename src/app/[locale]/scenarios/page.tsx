@@ -38,8 +38,8 @@ const getScenarios = async (
   return [
     {
       id: "phishing-frenzy",
-      title: t("scenarios.phishing-frenzy.title"),
-      description: t("scenarios.phishing-frenzy.description"),
+      title: t("scenarios.PHISHING_FRENZY.title"),
+      description: t("scenarios.PHISHING_FRENZY.description"),
       icon: <Mail className="w-8 h-8" />,
       difficulty: "easy",
       progress:

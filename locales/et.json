@@ -30,7 +30,7 @@
       "review": "Mängi uuesti"
     },
     "scenarios": {
-      "phishing-frenzy": {
+      "PHISHING_FRENZY": {
         "title": "Õngitsuskirjad",
         "description": "Tunne ära erinevat tüüpi õngitsuskirju."
       },
@@ -217,6 +217,61 @@
         "play-again": "Mängi uuesti",
         "none": "Puudub"
       }
+    }
+  },
+  "PHISHING_FRENZY": {
+    "slide-1": {
+      "title": "Tere tulemast õngitsuskirjade situatsiooni!",
+      "description": "Siin õpid, kuidas tuvastada ja vältida õngitsuskavatsustega e-kirju.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "Mis on õngitsemine?",
+      "description": "Õngitsemine on petturlik katse saada olulist teavet, maskeerides end usaldusväärseks allikaks.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Miks on õngitsemine ohuks ohvrile?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Rahaline kahju: ohvrid kaotavad tihti raha või annavad enesele teadmata juurdepääsu erinevatele kontodele.",
+        "point-2": "Isikuandmete vargus: isiklikku teavet saab varastada ja kasutada petmiseks.",
+        "point-3": "Ettevõtte maine: õngitsemise ohvriks sattumine võib kahjustada klientide usaldust ettevõtte vastu."
+      }
+    },
+    "slide-4": {
+      "title": "Õngitsuskirjade tunnused",
+      "description": "Jälgi järgmist õngitsuskatse tuvastamiseks:",
+      "bulletPoints": {
+        "point-1": "Üldistatud tervitused: e-kirjad, mis algavad näiteks fraasiga \"Austatud Klient\" sinu nime asemel.",
+        "point-2": "Kiireloomulised palved: sõnumid, mis nõuavad kohest tegutsemist.",
+        "point-3": "Kahtlased lingid: uuri linkide peal hiirega hõljudes, kas need viivad legitiimsetele veebilehtedele.",
+        "point-4": "Halb grammatika ja kirjavead: paljudes õngitsuskirjades on õigekirja- või grammatikavigu."
+      }
+    },
+    "slide-5": {
+      "title": "Mida teha, kui kahtlustad et said õngitsuskirja?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Ära kliki linkidel: väldi linkide avamist ja manuste allalaadimist.",
+        "point-2": "Kinnita saatja: võta ühendust otse saatjaga ametlike kanalite kaudu.",
+        "point-3": "Teata e-kirjast: kasuta oma e-posti teenusepakkuja tööriistu, et teatada õngitsuskatsest."
+      }
+    },
+    "slide-6": {
+      "title": "Õngitsuskirja ohvriks langemise vältimine",
+      "description": "Rakenda järgmiseid tehnikaid, et jääda turvaliseks:",
+      "bulletPoints": {
+        "point-1": "Kasuta e-kirja filtreid: seadista rämpsposti filtrid nii, et need peataksid potentsiaalsed õngitsuskirjad.",
+        "point-2": "Hari end ja teisi: hoia end kursis trendidega õngitsus- ja mõjutustaktikates.",
+        "point-3": "Uuenda regulaarselt tarkvara: regulaarne uuendamine aitab kaasa sinu üldisele turvahoiakule.",
+        "point-4": "Kasuta mitmeastmelist autentimist (2FA): lisa oma kontodele täiendav turvakiht."
+      }
+    },
+    "slide-7": {
+      "title": "Lõppsõnad õngitsemise kohta",
+      "description": "Ole alati ettevaatlik ja hinda e-kirju kriitilise pilguga enne tegutsemist.",
+      "bulletPoints": {}
     }
   }
 }

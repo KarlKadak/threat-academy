@@ -30,7 +30,7 @@
       "review": "Review Scenario"
     },
     "scenarios": {
-      "phishing-frenzy": {
+      "PHISHING_FRENZY": {
         "title": "Phishing Frenzy",
         "description": "Identify and handle various types of phishing emails."
       },
@@ -141,7 +141,7 @@
       "title": "Best Practices for Password Management",
       "description": "",
       "bulletPoints": {
-        "point-1": "Enable two-factor authentication.",
+        "point-1": "Enable two-factor authentication (2FA).",
         "point-2": "Regularly update passwords.",
         "point-3": "Use a unique password for each account, or:",
         "point-4": "Use a password manager to create and manage secure passwords."
@@ -217,6 +217,61 @@
         "play-again": "Play Again",
         "none": "None"
       }
+    }
+  },
+  "PHISHING_FRENZY": {
+    "slide-1": {
+      "title": "Welcome to the Phishing Frenzy scenario!",
+      "description": "Learn how to identify and avoid phishing emails.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "What is Phishing?",
+      "description": "Phishing is a fraudulent attempt to obtain sensitive information by disguising as a trustworthy entity in electronic communications.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Why is Phishing a Threat?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Financial Loss: Victims can lose money directly or unknowingly give access to their accounts.",
+        "point-2": "Identity Theft: Personal information can be stolen and used for fraud.",
+        "point-3": "Company Reputation: Phishing attacks can damage the trust customers have in a company."
+      }
+    },
+    "slide-4": {
+      "title": "Common Signs of Phishing Emails",
+      "description": "Look out for these indicators of a phishing attempt:",
+      "bulletPoints": {
+        "point-1": "Generic Greetings: Emails that start with \"Dear Customer\" instead of your name.",
+        "point-2": "Urgent Requests: Messages urging immediate action, often with threats.",
+        "point-3": "Suspicious Links: Hover over links to see if they lead to legitimate websites.",
+        "point-4": "Poor Grammar: Many phishing emails contain misspellings or grammatical errors."
+      }
+    },
+    "slide-5": {
+      "title": "What to Do if You Receive a Phishing Email?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Do Not Click Links: Avoid clicking any links or downloading attachments.",
+        "point-2": "Verify the Sender: Contact the entity directly through official channels.",
+        "point-3": "Report the Email: Use your email service's tools to report phishing."
+      }
+    },
+    "slide-6": {
+      "title": "Phishing Prevention Tips",
+      "description": "Implement these techniques to stay safe:",
+      "bulletPoints": {
+        "point-1": "Use Email Filters: Set up spam filters to catch potential phishing attempts.",
+        "point-2": "Educate Yourself and Others: Stay informed about new phishing tactics.",
+        "point-3": "Keep Software Updated: Regular updates can close vulnerabilities.",
+        "point-4": "Use Two-Factor Authentication (2FA): Add an extra layer of security to your accounts."
+      }
+    },
+    "slide-7": {
+      "title": "Final Thoughts on Phishing",
+      "description": "Always remain vigilant and critically assess emails before taking action.",
+      "bulletPoints": {}
     }
   }
 }
