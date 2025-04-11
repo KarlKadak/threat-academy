@@ -272,6 +272,150 @@
       "title": "Final Thoughts on Phishing",
       "description": "Always remain vigilant and critically assess emails before taking action.",
       "bulletPoints": {}
+    },
+    "game": {
+      "challenge": {
+        "title": "Challenge {current} of {total}",
+        "score": "Score",
+        "question": "Is this email legitimate or phishing?",
+        "legitimate": "Legitimate",
+        "phishing": "Phishing",
+        "action-question": "What action would you take?"
+      },
+      "email": {
+        "from": "From",
+        "subject": "Subject",
+        "date": "Today, 10:45 AM"
+      },
+      "feedback": {
+        "correct-identification": "Correct! Good job identifying this email.",
+        "incorrect-identification": "Incorrect. Let's learn why this was wrong.",
+        "was-phishing": "This email was a phishing attempt.",
+        "was-legitimate": "This email was legitimate.",
+        "indicators": "Phishing indicators",
+        "legitimate-indicators": "Legitimacy indicators",
+        "generic-greeting": "Generic greeting instead of your name",
+        "urgent-action": "Creates false urgency",
+        "suspicious-link": "Contains suspicious links",
+        "threatening-language": "Uses threatening language",
+        "personal-greeting": "Personal greeting with your name",
+        "expected-context": "References expected business context",
+        "valid-sender": "Email comes from a known contact",
+        "no-urgent-request": "No urgent or unusual requests",
+        "unexpected-reward": "Offers an unexpected reward",
+        "too-good-true": "The offer seems too good to be true",
+        "suspicious-sender": "Email address doesn't match company domain",
+        "asking-personal-info": "Requests sensitive personal information",
+        "credential-request": "Asks for your username and password",
+        "order-number": "Contains correct order information",
+        "no-personal-info-request": "Doesn't ask for sensitive information",
+        "contactable-sender": "Provides legitimate contact information",
+        "unusual-request": "Makes an unusual request",
+        "authority-figure": "Impersonates an authority figure",
+        "suspicious-timing": "Sent at an unusual time",
+        "account-details": "Contains accurate account details",
+        "clear-next-steps": "Provides clear, non-urgent next steps",
+        "suspicious-attachment": "Contains suspicious attachment",
+        "typos-grammar-errors": "Contains multiple grammar or spelling errors"
+      },
+      "actions": {
+        "action-report-phishing": "Report as phishing",
+        "action-delete": "Delete email",
+        "action-contact-sender": "Contact sender to confirm",
+        "action-open-safely": "Open email/links safely",
+        "action-contact-it": "Contact IT department"
+      },
+      "feedback-report-phishing": "You reported this as phishing. {appropriate, select, true {Good job! This helps protect your organization.} false {This was not necessary as this email is legitimate.}}",
+      "feedback-delete": "You deleted the email. {appropriate, select, true {This is a safe action for a phishing email.} false {This wasn't necessary as this email was legitimate.}}",
+      "feedback-contact-sender": "You contacted the sender to verify. {appropriate, select, true {Good approach for a legitimate email.} false {For phishing, it's better to avoid interacting with the sender.}}",
+      "feedback-open-safely": "You chose to open the email/links. {appropriate, select, true {Good choice for legitimate email.} false {This is risky with phishing emails.}}",
+      "feedback-contact-it": "You contacted IT for help. {appropriate, select, true {Good approach for suspicious emails.} false {This wasn't necessary as this email was legitimate.}}",
+      "quiz": {
+        "title": "Security Knowledge Check",
+        "description": "Answer this question to test your knowledge about email security.",
+        "progress": "Question {current} of {total}",
+        "correct-answer": "Correct answer!",
+        "incorrect-answer": "Not quite right.",
+        "quiz-question-1": "What should you do if you're unsure whether an email is phishing?",
+        "quiz-q1-option-a": "Open any links to check if they're safe",
+        "quiz-q1-option-b": "Reply directly to ask if it's legitimate",
+        "quiz-q1-option-c": "Contact the supposed sender through a known, official channel",
+        "quiz-q1-option-d": "Download and scan any attachments with antivirus",
+        "quiz-q1-explanation": "Always verify through official channels (company website, phone number you know is legitimate). Never click suspicious links or download attachments from emails you're unsure about.",
+        "quiz-question-2": "Which of these is NOT typically a sign of a phishing email?",
+        "quiz-q2-option-a": "Urgent call to action",
+        "quiz-q2-option-b": "Personal greeting with your correct name",
+        "quiz-q2-option-c": "Misspelled company name",
+        "quiz-q2-option-d": "Request for password or personal information",
+        "quiz-q2-explanation": "Personalized greetings (using your correct name) are typically a sign of legitimate emails, although sophisticated phishing can include this too. Always check multiple indicators.",
+        "quiz-question-3": "What is 'spear phishing'?",
+        "quiz-q3-option-a": "Targeted phishing attacks customized for specific individuals or organizations",
+        "quiz-q3-option-b": "Phishing using only mobile devices",
+        "quiz-q3-option-c": "Attacks that only steal banking information",
+        "quiz-q3-option-d": "Phishing emails that come from compromised friends' accounts",
+        "quiz-q3-explanation": "Spear phishing involves researching targets to create highly customized, convincing attacks for specific individuals or organizations."
+      },
+      "emails": {
+        "bank-update": {
+          "sender-bank-update": "security-alerts@bankupdates.com",
+          "subject-bank-update": "URGENT: Your Bank Account Has Been Suspended",
+          "content-bank-update": "Dear Valued Customer,\n\nOur security team has detected unusual activity on your bank account. Your account has been SUSPENDED to prevent unauthorized transactions.\n\nTo reactivate your account, please click the link below and verify your details within 24 HOURS or your account will be permanently closed:\n\n[VERIFY ACCOUNT NOW]\n\nFailing to verify will result in permanent account termination.\n\nSincerely,\nAccount Security Team"
+        },
+        "colleague-share": {
+          "sender-colleague-share": "mark.johnson@yourcompany.com",
+          "subject-colleague-share": "Minutes from Yesterday's Meeting",
+          "content-colleague-share": "Hi Alex,\n\nHere are the meeting minutes from yesterday's team discussion as I promised. Please review them and let me know if you'd like to add anything before I send them to the whole team.\n\nThe presentation went really well - nice job on those sales figures!\n\nTalk to you later,\nMark"
+        },
+        "prize-winner": {
+          "sender-prize-winner": "claims@winnerlottery.net",
+          "subject-prize-winner": "CONGRATULATIONS! You've WON $5,000,000.00!",
+          "content-prize-winner": "CONGRATULATIONS LUCKY WINNER!!!\n\nYour email has been randomly selected as the winner of our INTERNATIONAL LOTTERY with a grand prize of $5,000,000.00 (FIVE MILLION DOLLARS)!!!\n\nTo claim your prize, please reply with the following information:\n- Full name\n- Home address\n- Phone number\n- Copy of ID/passport\n- Bank account details for transfer\n\nREPLY IMMEDIATELY as unclaimed prizes expire in 48 HOURS!!!\n\nLottery Commission International"
+        },
+        "it-support": {
+          "sender-it-support": "it-help@techsupport-dept.com",
+          "subject-it-support": "Action Required: Your Password Will Expire Today",
+          "content-it-support": "Dear User,\n\nThis is an automated message from IT Support. Your system password will expire today.\n\nTo avoid losing access to company resources, please update your password immediately by clicking the link below:\n\n[UPDATE PASSWORD]\n\nYou will need to enter your current username and password, then create a new password.\n\nThanks,\nIT Support Desk"
+        },
+        "shipping-update": {
+          "sender-shipping-update": "orders@amazon.com",
+          "subject-shipping-update": "Your Order #A28752 Has Shipped",
+          "content-shipping-update": "Hello Alex,\n\nGood news! Your recent Amazon order #A28752 has shipped and is on its way.\n\nEstimated delivery: June 10, 2023\n\nOrder Summary:\n- Bluetooth Headphones\n- Phone Charger\n\nTrack your package: [Track Package]\n\nIf you have questions about your order, please visit our Help Center at amazon.com/help.\n\nThank you for shopping with us!\n\nThe Amazon Team"
+        },
+        "ceo-request": {
+          "sender-ceo-request": "ceo.james.smith@company-mgmt.net",
+          "subject-ceo-request": "Urgent Request - Need Assistance Now",
+          "content-ceo-request": "Hi,\n\nI'm in a confidential meeting and need you to help me urgently. I need to send gift cards to some important clients as a surprise, but can't do it from my phone.\n\nCould you purchase 5 x $100 Apple gift cards and email me the codes ASAP? I'll reimburse you today.\n\nThis is time-sensitive, please keep this confidential and confirm you can help right away.\n\nJames Smith\nCEO"
+        },
+        "subscription-renewal": {
+          "sender-subscription-renewal": "billing@netflix.com",
+          "subject-subscription-renewal": "Netflix: Your Monthly Subscription Renewal",
+          "content-subscription-renewal": "Hi Alex,\n\nYour Netflix monthly subscription will renew automatically on June 15, 2023.\n\nSubscription details:\n- Plan: Standard HD\n- Monthly charge: $13.99\n- Payment method: Visa ending in 4321\n\nIf you'd like to review or make changes to your account, please sign in at netflix.com.\n\nThank you for being a Netflix member!\n\nThe Netflix Team\ncustomerservice@netflix.com"
+        },
+        "cloud-storage": {
+          "sender-cloud-storage": "file-share@googledrive.service-alert.com",
+          "subject-cloud-storage": "New Shared Document Requires Urgent Review",
+          "content-cloud-storage": "Hello,\n\nA document titled \"Company_Financial_Report_2023.docx\" has been shared with you on Google Drive.\n\nThe document requires your urgent review and approval within 2 hours.\n\nTo access the document, please download the attachment or click here:\n\n[REVIEW DOCUMENT]\n\nPlease login with your corporate Google account to view this secure document.\n\nGoogle Drive Team"
+        }
+      },
+      "results": {
+        "title": "Phishing Detection Results",
+        "final-score": "Final Score",
+        "points": "points",
+        "feedback-low": "You need more practice to spot phishing attempts safely.",
+        "feedback-medium": "Your phishing detection skills are improving!",
+        "feedback-high": "Excellent work! You're a phishing detection expert!",
+        "email-performance": "Email Identification",
+        "emails-identified": "Emails Correctly Identified",
+        "identification-accuracy": "Accuracy",
+        "quiz-performance": "Security Knowledge",
+        "questions-correct": "Questions Answered Correctly",
+        "quiz-accuracy": "Quiz Accuracy",
+        "key-takeaways": "Key Takeaways",
+        "takeaway-1": "Always verify suspicious requests through official channels.",
+        "takeaway-2": "Check sender email addresses carefully - they may look similar to legitimate ones but contain slight differences.",
+        "takeaway-3": "Be wary of urgent requests or unexpected rewards - these are common phishing tactics.",
+        "play-again": "Play Again"
+      }
     }
   }
 }

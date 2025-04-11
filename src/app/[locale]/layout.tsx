@@ -52,7 +52,7 @@ export default async function LocaleLayout({
     >
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        style={{ width: "100vw", overflowX: "hidden" }}
+        style={{ width: "100dvw", overflowX: "hidden" }}
       >
         <ClerkProvider>
           <ThemeProvider

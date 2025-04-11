@@ -1,21 +1,21 @@
 import { Game } from "@/components/game/Game";
 import { FC } from "react";
+import {
+  PhishingFrenzyGameEngine,
+  PhishingFrenzyGameState,
+} from "@/gameContent/phishingFrenzy/PhishingFrenzyGameEngine";
 import { getGameStateCmd } from "@/cmd/gameState";
 import { phishingFrenzyIntroSlides } from "@/gameContent/phishingFrenzy/phishingFrenzyConstants";
 
-const PhishingGamePage: FC = async () => {
+const PhishingFrenzyPage: FC = async () => {
   // Fetch the game state from the database
   const savedGameState = await getGameStateCmd("PHISHING_FRENZY");
-  let gameState: { currentStage: number } | undefined = undefined;
+  let gameState: PhishingFrenzyGameState | undefined = undefined;
 
   // Try to parse the game state from the database if it exists and has not reached the max progress
   if (savedGameState.gameState) {
     try {
-      gameState = savedGameState.gameState as {
-        currentStage: number;
-        currentProgress: number;
-        maxProgress: number;
-      };
+      gameState = savedGameState.gameState as PhishingFrenzyGameState;
     } catch (error) {
       console.error("Error parsing game state:", error);
     }
@@ -31,16 +31,16 @@ const PhishingGamePage: FC = async () => {
             ? savedGameState.currentProgress < phishingFrenzyIntroSlides.length
             : true,
           initialSlideIndex: gameState
-            ? Math.max(
-                gameState.currentStage,
-                phishingFrenzyIntroSlides.length
-              ) - 1
+            ? Math.min(
+                phishingFrenzyIntroSlides.length - 1,
+                savedGameState?.currentProgress || 0
+              )
             : 0,
         }}
-        gameEngine={<div />}
+        gameEngine={<PhishingFrenzyGameEngine initialGameState={gameState} />}
       />
     </div>
   );
 };
 
-export default PhishingGamePage;
+export default PhishingFrenzyPage;
