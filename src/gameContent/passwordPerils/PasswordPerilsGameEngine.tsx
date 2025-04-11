@@ -365,7 +365,9 @@ export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
     const updateResult = await updateGameStateAction(
       "PASSWORD_PERILS",
       newState,
-      passwordPerilsIntroSlides.length + newState.currentStage,
+      isLastStage
+        ? passwordPerilsIntroSlides.length + newState.currentStage + 1
+        : passwordPerilsIntroSlides.length + newState.currentStage,
       newState.complete ? newState.score : undefined
     );
 

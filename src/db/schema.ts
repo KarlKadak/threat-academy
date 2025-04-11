@@ -6,7 +6,9 @@ import {
   pgEnum,
   pgTable,
   primaryKey,
+  serial,
   timestamp,
+  unique,
   varchar,
 } from "drizzle-orm/pg-core";
 
@@ -78,6 +80,7 @@ export type BadgeType = (typeof badgeTypeEnum)["enumValues"][number];
 export const badgesTable = pgTable(
   "badges",
   {
+    id: serial("id").primaryKey(),
     userId: varchar("user_id", { length: 225 })
       .notNull()
       .references(() => usersTable.id),
@@ -86,10 +89,11 @@ export const badgesTable = pgTable(
     awardedAt: timestamp("awarded_at", { mode: "date" }).notNull(),
   },
   (table) => [
-    primaryKey({
-      name: "badge_pk",
-      columns: [table.userId, table.game, table.badgeType],
-    }),
+    unique("user_game_badge_type_unique").on(
+      table.userId,
+      table.game,
+      table.badgeType
+    ),
     check("awarded_at_check", sql`${table.awardedAt} <= now()`),
   ]
 );

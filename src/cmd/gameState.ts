@@ -90,7 +90,7 @@ const checkNewBadge = async (
   if (game === "PASSWORD_PERILS") {
     if (
       progress >=
-      passwordPerilsGameProgressMax + passwordPerilsIntroSlides.length - 2
+      passwordPerilsGameProgressMax + passwordPerilsIntroSlides.length - 1
     ) {
       if (!checkIfBadgeInArray(existingBadges, "PROGRESS", game)) {
         badgeAwarded = true;
