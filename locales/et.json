@@ -80,6 +80,18 @@
     "close-intro": "Sulge sissejuhatus",
     "open-intro": "Ava sissejuhatus"
   },
+  "notifications": {
+    "badge": {
+      "title": "Uus saavutusmärk!",
+      "description_PASSWORD_PERILS": "Sa oled saanud uue saavutusmärgi paroolide situatsioonis!",
+      "button": "Vaata profiili"
+    },
+    "highscore": {
+      "title": "Uus parim tulemus!",
+      "description": "Ületasid oma eelmist parimat tulemust selles situatsioonis!",
+      "button": "Vaata kõiki tulemusi"
+    }
+  },
   "PASSWORD_PERILS": {
     "slide-1": {
       "title": "Tere tulemast turvaliste paroolide situatsiooni!",
@@ -172,7 +184,7 @@
         "contains-lowercase": "Sisaldab väiketähti",
         "extra-length": "Lisapikkuse boonus: +{extra} tähemärki",
         "common-pattern": "Parool sisaldab levinud mustreid, mis on kergesti ära arvatavad.",
-        "reuse-warning": "TURVAOHT: Parool on sama mis kontol {accounts} ({points} punkti)",
+        "reuse-warning": "TURVAOHT: Parool on sama: {accounts} ({points} punkti)",
         "unknown-account": "Tundmatu konto"
       },
       "password-strength": {

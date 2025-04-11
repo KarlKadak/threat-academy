@@ -11,3 +11,8 @@ export type IntroSlideData = {
 export type IntroSlideContent = JSX.Element;
 
 export type IntroSlide = IntroSlideData | IntroSlideContent;
+
+export type UpdateGameStateActionResponse = {
+  achievedHighScore?: boolean;
+  achievedBadge?: boolean;
+};

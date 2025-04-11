@@ -2,6 +2,7 @@
 
 import { handleProgressChangeCmd, updateGameStateCmd } from "@/cmd/gameState";
 import { Game } from "@/db/schema";
+import { UpdateGameStateActionResponse } from "@/types/game";
 import { currentUser } from "@clerk/nextjs/server";
 
 export const handleProgressChangeAction = async (
@@ -21,10 +22,10 @@ export const updateGameStateAction = async (
   gameState: unknown,
   progress: number,
   score?: number
-): Promise<void> => {
+): Promise<UpdateGameStateActionResponse> => {
   const user = await currentUser();
   if (!user) {
     throw new Error("User not found");
   }
-  await updateGameStateCmd(game, gameState, progress, score);
+  return await updateGameStateCmd(game, gameState, progress, score);
 };
