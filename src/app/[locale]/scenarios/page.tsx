@@ -14,6 +14,12 @@ import { Mail, WormIcon, Wifi, Lock } from "lucide-react";
 import { currentUser } from "@clerk/nextjs/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FC } from "react";
+import { getUserWithGameStatesCmd } from "@/cmd/user";
+import { GameStateSelectResult } from "@/db/schema";
+import {
+  passwordPerilsGameProgressMax,
+  passwordPerilsIntroSlides,
+} from "@/gameContent/passwordPerils/passwordPerilsConstants";
 
 type Scenario = {
   id: string;
@@ -22,9 +28,12 @@ type Scenario = {
   icon: React.ReactNode;
   difficulty: "easy" | "medium" | "hard";
   progress: number;
+  maxProgress: number;
 };
 
-const getScenarios = async (): Promise<Scenario[]> => {
+const getScenarios = async (
+  gameStates: GameStateSelectResult[]
+): Promise<Scenario[]> => {
   const t = await getTranslations("scenarios-page");
   return [
     {
@@ -33,7 +42,10 @@ const getScenarios = async (): Promise<Scenario[]> => {
       description: t("scenarios.phishing-frenzy.description"),
       icon: <Mail className="w-8 h-8" />,
       difficulty: "easy",
-      progress: 0,
+      progress:
+        gameStates.find((gameState) => gameState.game === "PHISHING_FRENZY")
+          ?.currentProgress ?? 0,
+      maxProgress: 100,
     },
     {
       id: "malware-mayhem",
@@ -41,7 +53,10 @@ const getScenarios = async (): Promise<Scenario[]> => {
       description: t("scenarios.malware-mayhem.description"),
       icon: <WormIcon className="w-8 h-8" />,
       difficulty: "medium",
-      progress: 30,
+      progress:
+        gameStates.find((gameState) => gameState.game === "MALWARE_MAYHEM")
+          ?.currentProgress ?? 0,
+      maxProgress: 100,
     },
     {
       id: "wifi-woes",
@@ -49,7 +64,10 @@ const getScenarios = async (): Promise<Scenario[]> => {
       description: t("scenarios.wifi-woes.description"),
       icon: <Wifi className="w-8 h-8" />,
       difficulty: "hard",
-      progress: 70,
+      progress:
+        gameStates.find((gameState) => gameState.game === "WIFI_WOES")
+          ?.currentProgress ?? 0,
+      maxProgress: 100,
     },
     {
       id: "password-perils",
@@ -57,7 +75,11 @@ const getScenarios = async (): Promise<Scenario[]> => {
       description: t("scenarios.PASSWORD_PERILS.description"),
       icon: <Lock className="w-8 h-8" />,
       difficulty: "easy",
-      progress: 100,
+      progress:
+        gameStates.find((gameState) => gameState.game === "PASSWORD_PERILS")
+          ?.currentProgress ?? 0,
+      maxProgress:
+        passwordPerilsIntroSlides.length + passwordPerilsGameProgressMax - 1,
     },
   ];
 };
@@ -69,9 +91,15 @@ const ScenariosPage = async ({
 }) => {
   // Enable static rendering
   setRequestLocale((await params).locale);
+
   const t = await getTranslations("scenarios-page");
   const user = await currentUser();
-  const scenarios = await getScenarios();
+
+  // Get game states for progress bars
+  const { gameStates }: { gameStates: GameStateSelectResult[] } = user
+    ? await getUserWithGameStatesCmd()
+    : { gameStates: [] };
+  const scenarios = await getScenarios(gameStates);
 
   return (
     <div className="flex flex-col p-8">
@@ -103,6 +131,9 @@ const ScenarioCard: FC<ScenarioCardProps> = async ({
   isUserLoggedIn,
 }) => {
   const t = await getTranslations("scenarios-page");
+  const progressPercent = Math.round(
+    (scenario.progress / scenario.maxProgress) * 100
+  );
   return (
     <Card className="flex flex-col justify-between">
       <div className="flex flex-col gap-4">
@@ -130,18 +161,23 @@ const ScenarioCard: FC<ScenarioCardProps> = async ({
           <CardContent>
             <div className="flex justify-between items-center mb-2">
               <span className="text-sm font-medium">{t("progress")}</span>
-              <span className="text-sm font-medium">{scenario.progress}%</span>
+              <span className="text-sm font-medium">{progressPercent}%</span>
             </div>
-            <Progress value={scenario.progress} className="w-full" />
+            <Progress
+              value={Math.round(
+                (scenario.progress / scenario.maxProgress) * 100
+              )}
+              className="w-full"
+            />
           </CardContent>
         )}
       </div>
       <CardFooter>
         <Button className="w-full" asChild>
           <Link href={isUserLoggedIn ? `/scenarios/${scenario.id}` : "/login"}>
-            {!isUserLoggedIn || scenario.progress === 0
+            {!isUserLoggedIn || progressPercent === 0
               ? t("scenario-actions.start")
-              : scenario.progress === 100
+              : progressPercent === 100
               ? t("scenario-actions.review")
               : t("scenario-actions.continue")}
           </Link>
