@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Mail, WormIcon, Wifi, Lock } from "lucide-react";
+import { Mail, WormIcon, Lock } from "lucide-react";
 import { currentUser } from "@clerk/nextjs/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FC } from "react";
@@ -64,17 +64,6 @@ const getScenarios = async (
       maxProgress: 100,
     },
     {
-      id: "wifi-woes",
-      title: t("scenarios.wifi-woes.title"),
-      description: t("scenarios.wifi-woes.description"),
-      icon: <Wifi className="w-8 h-8" />,
-      difficulty: "hard",
-      progress:
-        gameStates.find((gameState) => gameState.game === "WIFI_WOES")
-          ?.currentProgress ?? 0,
-      maxProgress: 100,
-    },
-    {
       id: "password-perils",
       title: t("scenarios.PASSWORD_PERILS.title"),
       description: t("scenarios.PASSWORD_PERILS.description"),
@@ -111,11 +100,16 @@ const ScenariosPage = async ({
       <main className="flex-grow container mx-auto">
         <h1 className="text-3xl font-bold mb-6">{t("title")}</h1>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {scenarios.map((scenario) => (
+          {scenarios.map((scenario, index) => (
             <ScenarioCard
               key={scenario.id}
               scenario={scenario}
               isUserLoggedIn={!!user}
+              className={
+                index === scenarios.length - 1 && scenarios.length % 2 !== 0
+                  ? "md:col-span-2 md:w-1/2 md:mx-auto"
+                  : ""
+              }
             />
           ))}
         </div>
@@ -129,18 +123,20 @@ export default ScenariosPage;
 type ScenarioCardProps = {
   scenario: Scenario;
   isUserLoggedIn: boolean;
+  className?: string;
 };
 
 const ScenarioCard: FC<ScenarioCardProps> = async ({
   scenario,
   isUserLoggedIn,
+  className,
 }) => {
   const t = await getTranslations("scenarios-page");
   const progressPercent = Math.round(
     (scenario.progress / scenario.maxProgress) * 100
   );
   return (
-    <Card className="flex flex-col justify-between">
+    <Card className={`flex flex-col justify-between ${className}`}>
       <div className="flex flex-col gap-4">
         <CardHeader className="flex flex-col gap-4">
           <div className="flex justify-between items-start w-full">

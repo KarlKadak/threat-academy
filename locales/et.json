@@ -463,5 +463,62 @@
         "play-again": "Mängi uuesti"
       }
     }
+  },
+  "MALWARE_MAYHEM": {
+    "slide-1": {
+      "title": "Tere tulemast pahavara situatsiooni!",
+      "description": "Siin õpid, kuidas tuvastada ja kaitsta end pahavara eest.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "Mis on Malware?",
+      "description": "Malware, lühend sõnast pahavara, on igasugune tarkvara, mis on teadlikult loodud, et tekitada kahju arvutile, serverile, kliendile või arvutivõrgule.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Malware'i Tüübid",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Viirused: Pahalased programmid, mis replitseerivad end ja levivad teistesse failidesse.",
+        "point-2": "Kärbid: Sarnased viirustele, kuid võivad levida ilma kasutaja sekkumiseta.",
+        "point-3": "Troojalased: Maskeeritud seaduslike tarkvaradena, et petta kasutajaid neid käivitama.",
+        "point-4": "Lunaraha: Lukustab või krüpteerib faile ja nõuab lunavara juurdepääsu eest."
+      }
+    },
+    "slide-4": {
+      "title": "Kuidas Tuvastada, Kas Teie Seade on Nakatunud",
+      "description": "Otsige neid märke malware'i nakatumisest:",
+      "bulletPoints": {
+        "point-1": "Aeglane Töötlus: Arvuti või seadme üha aeglasem töötamine.",
+        "point-2": "Sagedased Krahhid: Rakenduste või kogu süsteemi ootamatud kokku kukkumised.",
+        "point-3": "Pop-up Reklaamid: Oodatult suurenenud reklaamide arv.",
+        "point-4": "Volitatud Tegevused: Selgitamata ostud või kontomuutused."
+      }
+    },
+    "slide-5": {
+      "title": "Kuidas Kaitsta End Malware'i Eest",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Kasuta Viirusetõrjetarkvara: Paigaldage mainekas viirusetõrjetarkvara malware'i tuvastamiseks ja eemaldamiseks.",
+        "point-2": "Hoia Tarkvara Uuendatuna: Uuenda regulaarselt oma operatsioonisüsteemi ja rakendusi.",
+        "point-3": "Ole Allalaadimistega Ettevaatlik: Laadi tarkvara alla ainult usaldusväärsetest allikatest.",
+        "point-4": "Lülita Tulemüür: Kasuta tulemüüri, et kaitsta oma võrku."
+      }
+    },
+    "slide-6": {
+      "title": "Mida Teha, Kui Kahtlustad Malware'i?",
+      "description": "Tee kohe need tegevused:",
+      "bulletPoints": {
+        "point-1": "Eemalda Internetist: Takista edasist kahju ja andmete vargust.",
+        "point-2": "Tee Täiskontroll: Kasuta oma viirusetõrjetarkvara, et kontrollida malware'i.",
+        "point-3": "Muuda Paroolid: Uuenda oma kontode paroolid ettevaatusabinõuna.",
+        "point-4": "Küsi Eksperdi Abi: Konsulteeri küberturbe spetsialistiga, kui on vaja."
+      }
+    },
+    "slide-7": {
+      "title": "Lõppsõnad Malware'i Kohta",
+      "description": "Ole kursis ja ettevaatlik, et kaitsta oma seadmeid ja isikuandmeid.",
+      "bulletPoints": {}
+    }
   }
 }
