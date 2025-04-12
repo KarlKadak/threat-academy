@@ -15,7 +15,6 @@ import {
 } from "./phishingFrenzyConstants";
 import { notifyBadge, notifyHighScore } from "@/components/notify";
 import { useRouter } from "@/i18n/navigation";
-import { shuffle } from "@/lib/utils";
 import {
   Tooltip,
   TooltipContent,
@@ -546,7 +545,7 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
     // Calculate quiz performance
     const totalQuizzes = Object.keys(gameState.quizAnswers).length;
     const correctQuizAnswers = Object.values(gameState.quizAnswers).filter(
-      (a: any) => a.correct
+      (a) => a.correct
     ).length;
     const quizAccuracy =
       totalQuizzes > 0
@@ -653,6 +652,7 @@ export const PhishingFrenzyGameEngine: FC<PhishingFrenzyGameEngineProps> = ({
   const [output, setOutput] = useState<ReactNode>(null);
   useEffect(() => {
     setOutput(renderGameStage());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

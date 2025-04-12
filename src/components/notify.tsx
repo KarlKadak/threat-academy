@@ -1,4 +1,3 @@
-import { Game } from "@/db/schema";
 import { useTranslations } from "next-intl";
 import { ExternalToast, toast } from "sonner";
 import { Award, ChartNoAxesColumnIncreasing, LucideProps } from "lucide-react";
