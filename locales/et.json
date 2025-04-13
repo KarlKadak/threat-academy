@@ -471,53 +471,54 @@
       "bulletPoints": {}
     },
     "slide-2": {
-      "title": "Mis on Malware?",
-      "description": "Malware, lühend sõnast pahavara, on igasugune tarkvara, mis on teadlikult loodud, et tekitada kahju arvutile, serverile, kliendile või arvutivõrgule.",
+      "title": "Mis on pahavara?",
+      "description": "Pahavara (inglise keeles malware, lühend sõnadest malicious software) on mis tahes tarkvara, mis on teadlikult loodud kahjustama arvutit, serverit või arvutivõrku.",
       "bulletPoints": {}
     },
     "slide-3": {
-      "title": "Malware'i Tüübid",
+      "title": "Pahavara tüübid",
       "description": "",
       "bulletPoints": {
-        "point-1": "Viirused: Pahalased programmid, mis replitseerivad end ja levivad teistesse failidesse.",
-        "point-2": "Kärbid: Sarnased viirustele, kuid võivad levida ilma kasutaja sekkumiseta.",
-        "point-3": "Troojalased: Maskeeritud seaduslike tarkvaradena, et petta kasutajaid neid käivitama.",
-        "point-4": "Lunaraha: Lukustab või krüpteerib faile ja nõuab lunavara juurdepääsu eest."
+        "point-1": "Viirused: programmid, mis paljunevad ja levivad teistele failidele.",
+        "point-2": "Ussid: sarnased viirustele, kuid võivad levida ilma, et arvutikasutaja süsteemiga suhtleks.",
+        "point-3": "Trooja hobused: maskeeritud legitiimseks tarkvaraks, et kasutajaid nende käivitamiseks petta.",
+        "point-4": "Lunavara: lukustab või krüpteerib failid ja nõuab juurdepääsu tagasi saamiseks lunaraha."
       }
     },
     "slide-4": {
-      "title": "Kuidas Tuvastada, Kas Teie Seade on Nakatunud",
-      "description": "Otsige neid märke malware'i nakatumisest:",
+      "title": "Märgid, et su seade võib olla nakatunud",
+      "description": "Otsi neid pahavaraga nakatumise tunnuseid:",
       "bulletPoints": {
-        "point-1": "Aeglane Töötlus: Arvuti või seadme üha aeglasem töötamine.",
-        "point-2": "Sagedased Krahhid: Rakenduste või kogu süsteemi ootamatud kokku kukkumised.",
-        "point-3": "Pop-up Reklaamid: Oodatult suurenenud reklaamide arv.",
-        "point-4": "Volitatud Tegevused: Selgitamata ostud või kontomuutused."
+        "point-1": "Süsteemi aeglustumine: seade muutub järjest aeglasemaks.",
+        "point-2": "Hüpikreklaamid: ootamatult ilmub üha rohkem reklaame.",
+        "point-3": "Volitamata tegevused: seletamatud ostud või muudatused kontodel."
       }
     },
     "slide-5": {
-      "title": "Kuidas Kaitsta End Malware'i Eest",
+      "title": "Kuidas end pahavara eest kaitsta",
       "description": "",
       "bulletPoints": {
-        "point-1": "Kasuta Viirusetõrjetarkvara: Paigaldage mainekas viirusetõrjetarkvara malware'i tuvastamiseks ja eemaldamiseks.",
-        "point-2": "Hoia Tarkvara Uuendatuna: Uuenda regulaarselt oma operatsioonisüsteemi ja rakendusi.",
-        "point-3": "Ole Allalaadimistega Ettevaatlik: Laadi tarkvara alla ainult usaldusväärsetest allikatest.",
-        "point-4": "Lülita Tulemüür: Kasuta tulemüüri, et kaitsta oma võrku."
+        "point-1": "Hoia tarkvara uuendatuna: uuenda regulaarselt oma operatsioonisüsteemi ja rakendusi.",
+        "point-2": "Ole allalaadimistega ettevaatlik: laadi tarkvara alla ainult usaldusväärsetest allikatest.",
+        "point-3": "Kuigi sisseehitatud viirusetõrje on tavaliselt piisav, pead siiski olema nutikas, ettevaatlik ja teadlik:",
+        "point-4": "ära külasta kahtlaseid veebisaite",
+        "point-5": "ära laadi alla soovimatuid faile",
+        "point-6": "ära klõpsa linke e-kirjades või sotsiaalmeedia sõnumites"
       }
     },
     "slide-6": {
-      "title": "Mida Teha, Kui Kahtlustad Malware'i?",
-      "description": "Tee kohe need tegevused:",
+      "title": "Mida teha, kui kahtlustad pahavaraga nakatumist?",
+      "description": "Rakenda kohe järgmisi meetmeid:",
       "bulletPoints": {
-        "point-1": "Eemalda Internetist: Takista edasist kahju ja andmete vargust.",
-        "point-2": "Tee Täiskontroll: Kasuta oma viirusetõrjetarkvara, et kontrollida malware'i.",
-        "point-3": "Muuda Paroolid: Uuenda oma kontode paroolid ettevaatusabinõuna.",
-        "point-4": "Küsi Eksperdi Abi: Konsulteeri küberturbe spetsialistiga, kui on vaja."
+        "point-1": "Ühenda internetist lahti: vältid edasist kahju ja andmevargust.",
+        "point-2": "Tee täielik süsteemi skaneering: kasuta oma operatsioonisüsteemi või muud viirusetõrjet pahavara kontrollimiseks.",
+        "point-3": "Muuda paroole: värskenda oma kontode paroole ettevaatusabinõuna.",
+        "point-4": "Pöördu professionaali poole: vajadusel konsulteeri eksperdiga."
       }
     },
     "slide-7": {
-      "title": "Lõppsõnad Malware'i Kohta",
-      "description": "Ole kursis ja ettevaatlik, et kaitsta oma seadmeid ja isikuandmeid.",
+      "title": "Lõppmärkused pahavara kohta",
+      "description": "Ole teadlik ja valvas, et kaitsta oma seadmeid ja isiklikku teavet.",
       "bulletPoints": {}
     }
   }

@@ -472,17 +472,17 @@
     },
     "slide-2": {
       "title": "What is Malware?",
-      "description": "Malware, short for malicious software, is any software intentionally designed to cause damage to a computer, server, client, or computer network.",
+      "description": "Malware, short for malicious software, is any software intentionally designed to cause damage to a computer, server, or network.",
       "bulletPoints": {}
     },
     "slide-3": {
       "title": "Types of Malware",
       "description": "",
       "bulletPoints": {
-        "point-1": "Viruses: Malicious programs that replicate themselves and spread to other files.",
-        "point-2": "Worms: Similar to viruses, but can spread without user interaction.",
+        "point-1": "Viruses: Programs that replicate themselves and spread to other files.",
+        "point-2": "Worms: Similar to viruses, but can spread without the computer user interacting with the system.",
         "point-3": "Trojan Horses: Disguised as legitimate software to trick users into running them.",
-        "point-4": "Ransomware: Locks or encrypts files and demands a ransom for access."
+        "point-4": "Ransomware: Locks or encrypts files and demands a ransom for getting back access."
       }
     },
     "slide-4": {
@@ -490,19 +490,20 @@
       "description": "Look for these indicators of malware infection:",
       "bulletPoints": {
         "point-1": "Slow Performance: Computer or device becoming increasingly slow.",
-        "point-2": "Frequent Crashes: Applications or the entire system crashing unexpectedly.",
-        "point-3": "Pop-up Ads: Increased number of ads appearing unexpectedly.",
-        "point-4": "Unauthorized Activities: Unexplained purchases or account changes."
+        "point-2": "Pop-up Ads: Increased number of ads appearing unexpectedly.",
+        "point-3": "Unauthorized Activities: Unexplained purchases or account changes."
       }
     },
     "slide-5": {
       "title": "How to Protect Yourself from Malware",
       "description": "",
       "bulletPoints": {
-        "point-1": "Use Antivirus Software: Install reputable antivirus software to detect and remove malware.",
-        "point-2": "Keep Software Updated: Regularly update your operating system and applications.",
-        "point-3": "Be Cautious with Downloads: Only download software from trusted sources.",
-        "point-4": "Enable Firewall: Use a firewall to protect your network."
+        "point-1": "Keep Software Updated: Regularly update your operating system and applications.",
+        "point-2": "Be Cautious with Downloads: Only download software from trusted sources.",
+        "point-3": "While built-in antivirus is usually enough, you still need to be smart, careful, and aware by:",
+        "point-4": "not visiting shady websites",
+        "point-5": "not downloading unsolicited files",
+        "point-6": "not clicking links in emails or social media messages"
       }
     },
     "slide-6": {
@@ -510,9 +511,9 @@
       "description": "Take these immediate actions:",
       "bulletPoints": {
         "point-1": "Disconnect from the Internet: Prevent further damage and data theft.",
-        "point-2": "Run a Full System Scan: Use your antivirus software to check for malware.",
+        "point-2": "Run a Full System Scan: Use your operating system or another antivirus to check for malware.",
         "point-3": "Change Passwords: Update passwords for your accounts as a precaution.",
-        "point-4": "Seek Professional Help: Consult with a cybersecurity expert if needed."
+        "point-4": "Seek Professional Help: Consult with an expert if needed."
       }
     },
     "slide-7": {
