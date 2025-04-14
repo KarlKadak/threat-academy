@@ -536,7 +536,7 @@
         "notifications": "Notifications"
       },
       "email": {
-        "title": "Email Client",
+        "title": "Email Application",
         "from": "From",
         "subject": "Subject",
         "no-emails": "No unread emails"
@@ -604,7 +604,7 @@
         "file-deleted": "You've safely removed the potentially malicious file!",
         "opened-malicious-file": "You've executed a malicious file that contained ransomware!",
         "good-backup-strategy": "Excellent choice! Creating redundant backups ensures your data is protected against various threats.",
-        "poor-backup-strategy": "Storing files only locally puts them at risk of loss due to hardware failure, malware attacks, or physical damage.",
+        "poor-backup-strategy": "Storing files only locally puts them at risk of loss due to hardware failure and malware attacks.",
         "scan-threat-found": "{threat}! Threat has been quarantined."
       },
       "actions": {
@@ -622,17 +622,17 @@
         "install-patches": "Install patches",
         "schedule-later": "Schedule for later",
         "delete-file": "Delete the file",
-        "open-file": "Open the file to see what it is",
-        "multiple-backups": "Create multiple backups (local and cloud)",
+        "open-file": "Open the file to see what it contains",
+        "multiple-backups": "Create multiple backups (saved on your computer and the internet)",
         "only-local-storage": "Save only on your computer"
       },
       "consequences": {
         "malware-installed": "Malware was installed on your system.",
         "system-vulnerable": "Your system remains vulnerable to this threat.",
-        "malware-from-usb": "Malware from the USB drive has infected your system.",
-        "possible-infection": "Your system may now be compromised with malware.",
-        "ransomware-executed": "Your files are now being encrypted by ransomware.",
-        "data-loss-risk": "Your data is now vulnerable to loss."
+        "malware-from-usb": "Malware from the USB drive could have infected your system.",
+        "possible-infection": "Your system could have been compromised with malware.",
+        "ransomware-executed": "Your files could have been encrypted by ransomware.",
+        "data-loss-risk": "Your data could now be vulnerable to loss."
       },
       "scenarios": {
         "suspicious-email": {
@@ -649,7 +649,7 @@
         },
         "usb-device": {
           "title": "USB Device Detected",
-          "content": "You've plugged in a USB drive that a colleague shared with you containing work files. Windows is asking what you want to do with the device."
+          "content": "You've plugged in a USB drive that a colleague shared with you containing work files. Your computer is asking what you want to do with the device."
         },
         "suspicious-download": {
           "title": "Warning: Suspicious Download",
@@ -672,8 +672,8 @@
         "title": "Security Performance Results",
         "final-score": "Final Score",
         "points": "points",
-        "feedback-high": "Excellent work! You have strong security awareness skills.",
-        "feedback-medium": "Good job! You handled some threats well, but there's room for improvement.",
+        "feedback-high": "Good work! You have great security awareness skills.",
+        "feedback-medium": "Practice some more! You handled some threats well, but there's room for improvement.",
         "feedback-low": "You need to improve your security practices to better protect yourself from malware.",
         "decisions-title": "Decision Performance",
         "correct-decisions": "Correct Decisions",
