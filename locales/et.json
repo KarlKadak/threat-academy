@@ -52,7 +52,34 @@
   },
   "account": {
     "username": "Kasutajanimi",
-    "high-scores": "Parimad tulemused"
+    "high-scores": "Parimad tulemused",
+    "profile-title": "Profiil",
+    "badges-title": "Sinu saavutusmärgid",
+    "no-badges": "Sa pole veel ühtegi märki teeninud. Mängi läbi situatsioone, et märke teenida!",
+    "achievements": "Saavutused",
+    "game-history": "Mängude statistika",
+    "score": "Tulemus",
+    "progress": "Edenemine",
+    "badge-types": {
+      "PROGRESS": {
+        "title": "Läbitud",
+        "description": "Oled edukalt läbinud situatsiooni"
+      },
+      "SCORE": {
+        "title": "Täiuslik tulemus",
+        "description": "Oled saavutanud maksimaalse tulemuse situatsioonis"
+      },
+      "LEADERBOARD": {
+        "title": "Edetabel",
+        "description": "Oled saavutanud kõrge koha edetabelis"
+      }
+    },
+    "games": {
+      "PHISHING_FRENZY": "Õngitsuskirjad",
+      "MALWARE_MAYHEM": "Pahavara",
+      "PASSWORD_PERILS": "Turvalised paroolid"
+    },
+    "no-score": "Pole veel läbi mänginud"
   },
   "auth": {
     "log-in": "Logi sisse",

@@ -52,7 +52,34 @@
   },
   "account": {
     "username": "Username",
-    "high-scores": "High scores"
+    "high-scores": "High scores",
+    "profile-title": "Your Profile",
+    "badges-title": "Your Badges",
+    "no-badges": "You haven't earned any badges yet. Play games to earn badges!",
+    "achievements": "Achievements",
+    "game-history": "Game Statistics",
+    "score": "Best Score",
+    "progress": "Progress",
+    "badge-types": {
+      "PROGRESS": {
+        "title": "Progress",
+        "description": "You have completed this scenario successfully"
+      },
+      "SCORE": {
+        "title": "Perfect Score",
+        "description": "You have achieved the maximum score in this scenario"
+      },
+      "LEADERBOARD": {
+        "title": "Leaderboard",
+        "description": "You have achieved a high rank on the leaderboard for this scenario"
+      }
+    },
+    "games": {
+      "PHISHING_FRENZY": "Phishing Frenzy",
+      "MALWARE_MAYHEM": "Malware Mayhem",
+      "PASSWORD_PERILS": "Password Perils"
+    },
+    "no-score": "Not completed yet"
   },
   "auth": {
     "log-in": "Log in",
