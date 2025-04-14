@@ -6,9 +6,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { updateGameStateAction } from "@/actions/dataActions";
-import { passwordPerilsIntroSlides } from "./passwordPerilsConstants";
+import { passwordPerilsIntroSlides } from "./constants";
 import { notifyBadge, notifyHighScore } from "@/components/notify";
 import { useRouter } from "@/i18n/navigation";
+import { GameEnginePropsBase } from "@/types/game";
 
 type PasswordRequirements = {
   minLength: number;
@@ -25,7 +26,7 @@ type AccountChallenge = {
   requirements: PasswordRequirements;
 };
 
-export type PasswordPerilsGameState = {
+type PasswordPerilsGameState = {
   currentStage: number;
   complete: boolean;
   score: number;
@@ -235,13 +236,9 @@ const calculateStrength = (
   return { strength: strengthPercent, message };
 };
 
-type PasswordPerilsGameEngineProps = {
-  initialGameState?: PasswordPerilsGameState;
-};
-
-export const PasswordPerilsGameEngine: FC<PasswordPerilsGameEngineProps> = ({
-  initialGameState,
-}) => {
+export const PasswordPerilsGameEngine: FC<
+  GameEnginePropsBase<PasswordPerilsGameState>
+> = ({ initialGameState }) => {
   const router = useRouter();
   const t = useTranslations("PASSWORD_PERILS");
   const tNotifications = useTranslations("notifications");

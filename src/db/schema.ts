@@ -28,7 +28,6 @@ export const usersRelations = relations(usersTable, ({ many }) => ({
 export const gameEnum = pgEnum("game_enum", [
   "PHISHING_FRENZY",
   "MALWARE_MAYHEM",
-  "WIFI_WOES",
   "PASSWORD_PERILS",
 ]);
 
