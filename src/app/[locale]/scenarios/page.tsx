@@ -122,7 +122,8 @@ const ScenarioCard: FC<ScenarioCardProps> = async ({
   const gameAssets = getGameAssetsFromRouteSlug(scenario.id);
   const progressPercent = Math.round(
     (scenario.progress /
-      (gameAssets.customProgressBadgeThreshold ?? gameAssets.gameProgressMax)) *
+      (gameAssets.customProgressBadgeThreshold ??
+        gameAssets.gameProgressMax + gameAssets.introSlides.length - 1)) *
       100
   );
   return (
