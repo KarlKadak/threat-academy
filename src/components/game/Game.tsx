@@ -62,7 +62,7 @@ export const Game: FC<GameProps> = ({ game, gameEngine, intro }) => {
   const goToSlide = async (index: number) => {
     if (!intro) return;
     carouselApi?.scrollTo(index);
-    await handleProgressChangeAction(game, index, intro.slides.length);
+    await handleProgressChangeAction(game, index);
   };
 
   return (
