@@ -16,18 +16,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FC } from "react";
 import { getUserWithGameStatesCmd } from "@/cmd/user";
 import { GameStateSelectResult } from "@/db/schema";
-import {
-  passwordPerilsGameProgressMax,
-  passwordPerilsIntroSlides,
-} from "@/gameContent/passwordPerils/passwordPerilsConstants";
-import {
-  phishingFrenzyGameProgressMax,
-  phishingFrenzyIntroSlides,
-} from "@/gameContent/phishingFrenzy/phishingFrenzyConstants";
-import {
-  malwareMayhemGameProgressMax,
-  malwareMayhemIntroSlides,
-} from "@/gameContent/malwareMayhem/malwareMayhemConstants";
+import { getGameAssetsFromRouteSlug } from "@/gameAssets/getGameAssets";
 
 type Scenario = {
   id: string;
@@ -36,7 +25,6 @@ type Scenario = {
   icon: React.ReactNode;
   difficulty: "easy" | "medium" | "hard";
   progress: number;
-  maxProgress: number;
 };
 
 const getScenarios = async (
@@ -53,8 +41,6 @@ const getScenarios = async (
       progress:
         gameStates.find((gameState) => gameState.game === "PHISHING_FRENZY")
           ?.currentProgress ?? 0,
-      maxProgress:
-        phishingFrenzyIntroSlides.length + phishingFrenzyGameProgressMax - 1,
     },
     {
       id: "malware-mayhem",
@@ -65,8 +51,6 @@ const getScenarios = async (
       progress:
         gameStates.find((gameState) => gameState.game === "MALWARE_MAYHEM")
           ?.currentProgress ?? 0,
-      maxProgress:
-        malwareMayhemIntroSlides.length + malwareMayhemGameProgressMax,
     },
     {
       id: "password-perils",
@@ -77,8 +61,6 @@ const getScenarios = async (
       progress:
         gameStates.find((gameState) => gameState.game === "PASSWORD_PERILS")
           ?.currentProgress ?? 0,
-      maxProgress:
-        passwordPerilsIntroSlides.length + passwordPerilsGameProgressMax - 1,
     },
   ];
 };
@@ -137,8 +119,11 @@ const ScenarioCard: FC<ScenarioCardProps> = async ({
   className,
 }) => {
   const t = await getTranslations("scenarios-page");
+  const gameAssets = getGameAssetsFromRouteSlug(scenario.id);
   const progressPercent = Math.round(
-    (scenario.progress / scenario.maxProgress) * 100
+    (scenario.progress /
+      (gameAssets.customProgressBadgeThreshold ?? gameAssets.gameProgressMax)) *
+      100
   );
   return (
     <Card className={`flex flex-col justify-between ${className}`}>
@@ -169,12 +154,7 @@ const ScenarioCard: FC<ScenarioCardProps> = async ({
               <span className="text-sm font-medium">{t("progress")}</span>
               <span className="text-sm font-medium">{progressPercent}%</span>
             </div>
-            <Progress
-              value={Math.round(
-                (scenario.progress / scenario.maxProgress) * 100
-              )}
-              className="w-full"
-            />
+            <Progress value={progressPercent} className="w-full" />
           </CardContent>
         )}
       </div>

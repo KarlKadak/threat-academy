@@ -27,6 +27,7 @@ export type GameAssets = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   engine: FC<GameEnginePropsBase<any>>;
   introSlides: IntroSlide[];
-  gameProgressMax?: number;
+  gameProgressMax: number;
   scoreMax: number;
+  customProgressBadgeThreshold?: number;
 };

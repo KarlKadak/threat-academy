@@ -36,6 +36,8 @@ export const getGameAssets = (game: Game): GameAssets => {
         introSlides: malwareMayhemIntroSlides,
         gameProgressMax: malwareMayhemGameProgressMax,
         scoreMax: malwareMayhemScoreMax,
+        customProgressBadgeThreshold:
+          malwareMayhemGameProgressMax + malwareMayhemIntroSlides.length,
       };
     case "PHISHING_FRENZY":
       return {
