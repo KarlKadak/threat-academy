@@ -520,6 +520,178 @@
       "title": "Final Thoughts on Malware",
       "description": "Stay informed and vigilant to protect your devices and personal information.",
       "bulletPoints": {}
+    },
+    "game": {
+      "computer-title": "My Computer",
+      "current-time": "Time",
+      "score": "Score",
+      "scenario": "Completed actions",
+      "instructions": "Make safe decisions and protect your computer from malware",
+      "complete-scenario": "Complete Scenario",
+      "desktop": {
+        "email": "Email",
+        "browser": "Browser",
+        "antivirus": "Antivirus",
+        "files": "Files",
+        "notifications": "Notifications"
+      },
+      "email": {
+        "title": "Email Client",
+        "from": "From",
+        "subject": "Subject",
+        "no-emails": "No unread emails"
+      },
+      "browser": {
+        "title": "Web Browser",
+        "address": "Address",
+        "no-activity": "No current browser activity"
+      },
+      "antivirus": {
+        "title": "Antivirus Protection",
+        "name": "SecureShield Antivirus",
+        "status": "Status",
+        "status-updated": "Up to date",
+        "status-outdated": "Update required",
+        "last-scan": "Last scan",
+        "never": "Never",
+        "recently": "Recently",
+        "quick-scan": "Run Quick Scan",
+        "already-updated": "Already up to date",
+        "update": "Update Antivirus",
+        "settings": "Antivirus Settings",
+        "threat-trojan": "Trojan detected and removed",
+        "threat-adware": "Adware detected and removed",
+        "threat-ransomware": "Ransomware detected and removed"
+      },
+      "notifications": {
+        "title": "Notifications",
+        "no-notifications": "No new notifications"
+      },
+      "files": {
+        "title": "File Explorer",
+        "description": "Select a folder to explore",
+        "documents": "Documents",
+        "downloads": "Downloads",
+        "pictures": "Pictures",
+        "work-files": "Work Files"
+      },
+      "popup": {
+        "time-left": "Time left",
+        "seconds": "seconds"
+      },
+      "common": {
+        "close": "Close",
+        "settings": "Settings"
+      },
+      "feedback": {
+        "correct-title": "Good Choice!",
+        "incorrect-title": "Not the best choice",
+        "scan-complete": "Scan complete! No threats detected.",
+        "correct-phishing-report": "Excellent! You correctly identified and reported an attempt to spread malware. This helps protect yourself and others.",
+        "clicked-dangerous-link": "You clicked on a suspicious link which could have led to malware being installed on your system.",
+        "ignored-threat": "You ignored a potential security threat. Always report suspicious emails to your IT department.",
+        "antivirus-updated": "Good job! Keeping your antivirus up to date is essential for protecting against the latest threats.",
+        "update-postponed": "Postponing updates leaves your system vulnerable to known security threats that could have been patched.",
+        "scan-started": "Smart move! Running a security scan can help detect and remove malware from your system.",
+        "ignored-warning": "Ignoring security warnings can leave your system vulnerable to active threats.",
+        "usb-scanned": "Excellent! Always scan external devices before accessing their files to prevent malware infections.",
+        "opened-unsafe-usb": "Opening files from an unscanned USB drive is risky. Malware can spread this way without warning signs.",
+        "download-cancelled": "Good decision! The file could have contained malware disguised as legitimate software.",
+        "downloaded-unsafe-file": "You downloaded a file from an untrusted source which could contain malware.",
+        "patches-installed": "Great job! Installing security patches protects your system from known vulnerabilities.",
+        "patches-postponed": "Delaying security patches leaves your system vulnerable to exploits that could have been prevented.",
+        "popup-timeout": "You didn't respond to the security alert in time. When security warnings appear, it's important to address them promptly to prevent potential threats.",
+        "file-deleted": "You've safely removed the potentially malicious file!",
+        "opened-malicious-file": "You've executed a malicious file that contained ransomware!",
+        "good-backup-strategy": "Excellent choice! Creating redundant backups ensures your data is protected against various threats.",
+        "poor-backup-strategy": "Storing files only locally puts them at risk of loss due to hardware failure, malware attacks, or physical damage.",
+        "scan-threat-found": "{threat}! Threat has been quarantined."
+      },
+      "actions": {
+        "delete-email": "Delete email",
+        "open-link": "Open the file to see if it is important",
+        "ignore-email": "Ignore email",
+        "update-now": "Update now",
+        "remind-later": "Remind me later",
+        "scan-computer": "Run security scan",
+        "close-popup": "Close warning",
+        "scan-before-use": "Scan USB drive",
+        "open-directly": "Open files directly",
+        "cancel-download": "Cancel download",
+        "continue-anyway": "Continue anyway",
+        "install-patches": "Install patches",
+        "schedule-later": "Schedule for later",
+        "delete-file": "Delete the file",
+        "open-file": "Open the file to see what it is",
+        "multiple-backups": "Create multiple backups (local and cloud)",
+        "only-local-storage": "Save only on your computer"
+      },
+      "consequences": {
+        "malware-installed": "Malware was installed on your system.",
+        "system-vulnerable": "Your system remains vulnerable to this threat.",
+        "malware-from-usb": "Malware from the USB drive has infected your system.",
+        "possible-infection": "Your system may now be compromised with malware.",
+        "ransomware-executed": "Your files are now being encrypted by ransomware.",
+        "data-loss-risk": "Your data is now vulnerable to loss."
+      },
+      "scenarios": {
+        "suspicious-email": {
+          "title": "Unknown Email Attachment",
+          "content": "You've received an email with the subject 'Important Invoice' containing a file attachment named 'invoice_details.zip'. You don't recognize the sender's address and weren't expecting any invoices."
+        },
+        "antivirus-update": {
+          "title": "Antivirus Update Available",
+          "content": "Your antivirus software is notifying you that a new security update is available. The update includes protection against recently discovered threats."
+        },
+        "system-popup": {
+          "title": "Security Warning",
+          "content": "Your system has detected unusual activity that may indicate a malware infection. It's recommended to run a security scan immediately."
+        },
+        "usb-device": {
+          "title": "USB Device Detected",
+          "content": "You've plugged in a USB drive that a colleague shared with you containing work files. Windows is asking what you want to do with the device."
+        },
+        "suspicious-download": {
+          "title": "Warning: Suspicious Download",
+          "content": "You attempted to download software and your browser has flagged it as potentially harmful. The file is from an unknown publisher."
+        },
+        "security-patches": {
+          "title": "Security Updates Available",
+          "content": "Your operating system has important security updates ready to install. These patches fix critical vulnerabilities that could be exploited by malware."
+        },
+        "suspicious-file": {
+          "title": "Suspicious File Found",
+          "content": "You've discovered a suspicious file named 'INVOICE_urgent.exe' in your downloads folder. The file appears to have been downloaded recently but you don't remember downloading it."
+        },
+        "work-files-backup": {
+          "title": "Work Files Backup",
+          "content": "You need to save an important project. Where should you store your critical work files for maximum security?"
+        }
+      },
+      "results": {
+        "title": "Security Performance Results",
+        "final-score": "Final Score",
+        "points": "points",
+        "feedback-high": "Excellent work! You have strong security awareness skills.",
+        "feedback-medium": "Good job! You handled some threats well, but there's room for improvement.",
+        "feedback-low": "You need to improve your security practices to better protect yourself from malware.",
+        "decisions-title": "Decision Performance",
+        "correct-decisions": "Correct Decisions",
+        "system-status": "System Security Status",
+        "antivirus": "Antivirus",
+        "security-patches": "Security Patches",
+        "scan-status": "Security Scan",
+        "scan-penalty-title": "Antivirus Scan Penalty",
+        "scan-penalty-description": "You didn't run an antivirus scan. This is a critical security practice. Penalty: {points} points.",
+        "status-good": "Protected",
+        "status-vulnerable": "Vulnerable",
+        "decision-breakdown": "Decision Breakdown",
+        "key-takeaways": "Key Takeaways",
+        "takeaway-1": "Keep your software and antivirus updated to protect against the latest threats.",
+        "takeaway-2": "Always scan external devices and downloaded files before accessing them.",
+        "takeaway-3": "Be cautious with unexpected emails and links, even if they appear to be from trusted sources.",
+        "play-again": "Play Again"
+      }
     }
   }
 }

@@ -520,6 +520,178 @@
       "title": "Lõppmärkused pahavara kohta",
       "description": "Ole teadlik ja valvas, et kaitsta oma seadmeid ja isiklikku teavet.",
       "bulletPoints": {}
+    },
+    "game": {
+      "computer-title": "Minu arvuti",
+      "current-time": "Kellaaeg",
+      "score": "Punktid",
+      "scenario": "Stsenaarium",
+      "instructions": "Tee turvalisi otsuseid ja kaitse oma arvutit pahavara eest",
+      "complete-scenario": "Lõpeta stsenaarium",
+      "desktop": {
+        "email": "E-post",
+        "browser": "Veebilehitseja",
+        "antivirus": "Viirusetõrje",
+        "files": "Failid",
+        "notifications": "Teavitused"
+      },
+      "email": {
+        "title": "E-posti klient",
+        "from": "Saatja",
+        "subject": "Teema",
+        "no-emails": "Pole lugemata kirju"
+      },
+      "browser": {
+        "title": "Veebilehitseja",
+        "address": "Aadress",
+        "no-activity": "Praegu pole veebitegevust"
+      },
+      "antivirus": {
+        "title": "Viirusekaitse",
+        "name": "SecureShield Viirusetõrje",
+        "status": "Olek",
+        "status-updated": "Ajakohane",
+        "status-outdated": "Vajab uuendamist",
+        "last-scan": "Viimane skaneering",
+        "never": "Pole kunagi tehtud",
+        "recently": "Hiljuti",
+        "quick-scan": "Kiirskaneering",
+        "already-updated": "Juba ajakohane",
+        "update": "Uuenda viirusetõrjet",
+        "settings": "Viirusetõrje seaded",
+        "threat-trojan": "Trooja hobune tuvastatud ja eemaldatud",
+        "threat-adware": "Reklaamvara tuvastatud ja eemaldatud",
+        "threat-ransomware": "Lunavara katse blokeeritud"
+      },
+      "notifications": {
+        "title": "Teavitused",
+        "no-notifications": "Pole uusi teavitusi"
+      },
+      "files": {
+        "title": "Failihaldur",
+        "description": "Vali kaust, mida soovid uurida",
+        "documents": "Dokumendid",
+        "downloads": "Allalaadimised",
+        "pictures": "Pildid",
+        "work-files": "Tööfailid"
+      },
+      "popup": {
+        "time-left": "Aega jäänud",
+        "seconds": "sekundit"
+      },
+      "common": {
+        "close": "Sulge",
+        "settings": "Seaded"
+      },
+      "feedback": {
+        "correct-title": "Hea valik!",
+        "incorrect-title": "Mitte parim valik",
+        "scan-complete": "Skaneering lõpetatud! Ohte ei tuvastatud.",
+        "correct-phishing-report": "Suurepärane! Tuvastasite ja teatasite õigesti katse levitada pahavara. See aitab kaitsta nii teid kui ka teisi.",
+        "clicked-dangerous-link": "Klõpsasite kahtlasel lingil, mis oleks võinud põhjustada pahavara installimise teie süsteemi.",
+        "ignored-threat": "Ignoreerisite potentsiaalset turvaohtu. Teatage alati kahtlastest e-kirjadest oma IT-osakonnale.",
+        "antivirus-updated": "Tubli töö! Viirusetõrje ajakohasena hoidmine on ülioluline uusimate ohtude eest kaitsmisel.",
+        "update-postponed": "Uuenduste edasilükkamine jätab teie süsteemi haavatavaks teadaolevate turvariskide suhtes, mida oleks saanud parandada.",
+        "scan-started": "Nutikas käik! Turvaskaneering aitab tuvastada ja eemaldada pahavara teie süsteemist.",
+        "ignored-warning": "Turvaviidetele tähelepanu pööramata jätmine võib jätta teie süsteemi aktiivsete ohtude suhtes haavatavaks.",
+        "usb-scanned": "Suurepärane! Enne väliste seadmete failidele juurdepääsu kontrollige neid alati, et vältida pahavaraga nakatumist.",
+        "opened-unsafe-usb": "Kontrollimata USB-seadmelt failide avamine on riskantne. Pahavara võib sel viisil levida ilma hoiatusmärkideta.",
+        "download-cancelled": "Hea otsus! Fail oleks võinud sisaldada legitiimse tarkvarana maskeeritud pahavara.",
+        "downloaded-unsafe-file": "Laadisite alla faili ebausaldusväärsest allikast, mis võib sisaldada pahavara.",
+        "patches-installed": "Suurepärane töö! Turvapaigad kaitsevad teie süsteemi teadaolevate haavatavuste eest.",
+        "patches-postponed": "Turvapaikade edasilükkamine jätab teie süsteemi haavatavaks rünnakutele, mida oleks saanud ära hoida.",
+        "popup-timeout": "Te ei vastanud turvahoiatusele õigeaegselt. Kui ilmuvad turvateated, on oluline neile kiirelt reageerida, et vältida võimalikke ohte.",
+        "file-deleted": "Olete turvaliselt eemaldanud potentsiaalselt pahatahtliku faili!",
+        "opened-malicious-file": "Käivitasite pahavara sisaldava faili, mis sisaldas lunavara!",
+        "good-backup-strategy": "Suurepärane valik! Mitme varukoopia loomine tagab, et teie andmed on kaitstud erinevate ohtude eest.",
+        "poor-backup-strategy": "Failide salvestamine ainult kohalikult seab need ohtu riistvararikke, pahavararünnakute või füüsiliste kahjustuste korral.",
+        "scan-threat-found": "{threat}! Oht on karantiini pandud."
+      },
+      "actions": {
+        "delete-email": "Kustuta e-kiri",
+        "open-link": "Ava link",
+        "ignore-email": "Ignoreeri kirja",
+        "update-now": "Uuenda kohe",
+        "remind-later": "Tuleta hiljem meelde",
+        "scan-computer": "Käivita turvaskaneering",
+        "close-popup": "Sulge hoiatus",
+        "scan-before-use": "Skaneeri USB-seade",
+        "open-directly": "Ava failid otse",
+        "cancel-download": "Tühista allalaadimine",
+        "continue-anyway": "Jätka sellegipoolest",
+        "install-patches": "Installi paigad",
+        "schedule-later": "Ajasta hilisemaks",
+        "delete-file": "Kustuta fail",
+        "open-file": "Ava fail, et näha, mis see on",
+        "multiple-backups": "Loo mitu varukoopiat (kohalik ja pilv)",
+        "only-local-storage": "Salvesta ainult oma arvutisse"
+      },
+      "consequences": {
+        "malware-installed": "Teie süsteemi paigaldati pahavara.",
+        "system-vulnerable": "Teie süsteem on selle ohu suhtes endiselt haavatav.",
+        "malware-from-usb": "USB-seadmel olev pahavara nakatas teie süsteemi.",
+        "possible-infection": "Teie süsteem võib nüüd olla pahavarast ohustatud.",
+        "ransomware-executed": "Teie failid krüpteeritakse nüüd lunavara poolt.",
+        "data-loss-risk": "Teie andmed on nüüd haavatavad kaotuse suhtes."
+      },
+      "scenarios": {
+        "suspicious-email": {
+          "title": "Tundmatu e-kirja manus",
+          "content": "Olete saanud e-kirja teemaga 'Tähtis arve', mis sisaldab failimanust nimega 'arve_andmed.zip'. Te ei tunne saatja aadressi ära ega oodanud ühtegi arvet."
+        },
+        "suspicious-file": {
+          "title": "Kahtlane fail leitud",
+          "content": "Olete avastanud kahtlase faili nimega 'ARVE_kiire.exe' oma allalaadimiste kaustas. Fail näib olevat hiljuti alla laaditud, kuid te ei mäleta selle allalaadimist."
+        },
+        "work-files-backup": {
+          "title": "Tööfailide varundamine",
+          "content": "Teil on vaja salvestada oluline projekt. Kuhu peaksite oma olulised tööfailid maksimaalse turvalisuse tagamiseks salvestama?"
+        },
+        "antivirus-update": {
+          "title": "Viirusetõrje uuendus saadaval",
+          "content": "Teie viirusetõrje tarkvara teavitab, et saadaval on uus turvauuendus. Uuendus sisaldab kaitset hiljuti avastatud ohtude eest."
+        },
+        "system-popup": {
+          "title": "Turvahoiatus",
+          "content": "Teie süsteem on tuvastanud ebatavalise tegevuse, mis võib viidata pahavara nakkusele. Soovitatav on viivitamatult käivitada turvakontroll."
+        },
+        "usb-device": {
+          "title": "USB-seade tuvastatud",
+          "content": "Olete ühendanud USB-seadme, mida kolleeg teiega jagas ja mis sisaldab tööfaile. Windows küsib, mida soovite selle seadmega teha."
+        },
+        "suspicious-download": {
+          "title": "Hoiatus: Kahtlane allalaadimine",
+          "content": "Üritasite tarkvara alla laadida ja teie brauser on selle märkinud potentsiaalselt ohtlikuks. Fail on tundmatult väljaandjalt ja pole sageli allalaaditud."
+        },
+        "security-patches": {
+          "title": "Turvauuendused saadaval",
+          "content": "Teie operatsioonisüsteemil on olulised turvauuendused valmis installimiseks. Need paigad parandavad kriitilisi haavatavusi, mida pahavara võiks ära kasutada."
+        }
+      },
+      "results": {
+        "title": "Turvateadlikkuse tulemused",
+        "final-score": "Lõpptulemus",
+        "points": "punkti",
+        "feedback-high": "Suurepärane töö! Teil on tugevad turvateadlikkuse oskused.",
+        "feedback-medium": "Hea töö! Lahendasite mõned ohud hästi, kuid on veel arenguruumi.",
+        "feedback-low": "Peaksite parandama oma turvatavasid, et end pahavara eest paremini kaitsta.",
+        "decisions-title": "Otsuste tulemuslikkus",
+        "correct-decisions": "Õiged otsused",
+        "system-status": "Süsteemi turvaolek",
+        "antivirus": "Viirusetõrje",
+        "security-patches": "Turvapaigad",
+        "scan-status": "Turvaskaneering",
+        "scan-penalty-title": "Viirusetõrje skaneerimise trahv",
+        "scan-penalty-description": "Te ei käivitanud viirusetõrje skaneeringut. See on oluline turvatava. Trahv: {points} punkti.",
+        "status-good": "Kaitstud",
+        "status-vulnerable": "Haavatav",
+        "decision-breakdown": "Otsuste ülevaade",
+        "key-takeaways": "Olulised õppetunnid",
+        "takeaway-1": "Hoidke oma tarkvara ja viirusetõrje uuendatuna, et kaitsta end uusimate ohtude eest.",
+        "takeaway-2": "Skanneerige alati väliseid seadmeid ja allalaaditud faile enne nende avamist.",
+        "takeaway-3": "Olge ettevaatlik ootamatute e-kirjade ja linkidega, isegi kui need näivad pärinevat usaldusväärsetest allikatest.",
+        "play-again": "Mängi uuesti"
+      }
     }
   }
 }
