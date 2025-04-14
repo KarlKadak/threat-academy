@@ -439,15 +439,20 @@ export const PhishingFrenzyGameEngine: FC<
   const [showQuizFeedback, setShowQuizFeedback] = useState<boolean>(false);
 
   // Initialize with random emails and quiz questions
-  const [emailChallenges, setEmailChallenges] = useState<EmailTemplate[]>(() =>
-    getRandomEmailChallenges(8)
-  );
-  const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>(() =>
-    getRandomQuizQuestions(3)
-  );
+  const [emailChallenges, setEmailChallenges] = useState<EmailTemplate[]>([]);
+  const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>([]);
 
   const currentEmail = emailChallenges[gameState.currentEmailIndex];
   const currentQuiz = quizQuestions[gameState.currentQuizIndex];
+
+  const [isClient, setIsClient] = useState(false);
+
+  // Run this effect only once after component mounts (client-side only)
+  useEffect(() => {
+    setIsClient(true);
+    setEmailChallenges(getRandomEmailChallenges(8));
+    setQuizQuestions(getRandomQuizQuestions(3));
+  }, []);
 
   // Function to identify an email as phishing or legitimate
   const identifyEmail = async (isPhishing: boolean) => {
@@ -987,6 +992,13 @@ export const PhishingFrenzyGameEngine: FC<
 
   // Render different stages of the game
   const renderGameStage = () => {
+    if (
+      !isClient ||
+      emailChallenges.length === 0 ||
+      quizQuestions.length === 0
+    ) {
+      return <div>Loading game...</div>; // Or a nicer loading component
+    }
     switch (gameState.currentStage) {
       case "email":
         return renderEmailChallenge();
@@ -999,16 +1011,9 @@ export const PhishingFrenzyGameEngine: FC<
     }
   };
 
-  // Dirty hydration error fix
-  const [output, setOutput] = useState<ReactNode>(null);
-  useEffect(() => {
-    setOutput(renderGameStage());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   return (
     <div className="flex flex-col items-center justify-center gap-4">
-      {output}
+      {renderGameStage()}
     </div>
   );
 };
