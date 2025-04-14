@@ -29,38 +29,23 @@ type Scenario = {
 
 const getScenarios = async (
   gameStates: GameStateSelectResult[]
-): Promise<Scenario[]> => {
+): Promise<Omit<Scenario, "title" | "description" | "progress">[]> => {
   const t = await getTranslations("scenarios-page");
   return [
     {
       id: "phishing-frenzy",
-      title: t("scenarios.PHISHING_FRENZY.title"),
-      description: t("scenarios.PHISHING_FRENZY.description"),
       icon: <Mail className="w-8 h-8" />,
       lengthMinutes: 10,
-      progress:
-        gameStates.find((gameState) => gameState.game === "PHISHING_FRENZY")
-          ?.currentProgress ?? 0,
     },
     {
       id: "malware-mayhem",
-      title: t("scenarios.malware-mayhem.title"),
-      description: t("scenarios.malware-mayhem.description"),
       icon: <WormIcon className="w-8 h-8" />,
       lengthMinutes: 10,
-      progress:
-        gameStates.find((gameState) => gameState.game === "MALWARE_MAYHEM")
-          ?.currentProgress ?? 0,
     },
     {
       id: "password-perils",
-      title: t("scenarios.PASSWORD_PERILS.title"),
-      description: t("scenarios.PASSWORD_PERILS.description"),
       icon: <Lock className="w-8 h-8" />,
       lengthMinutes: 5,
-      progress:
-        gameStates.find((gameState) => gameState.game === "PASSWORD_PERILS")
-          ?.currentProgress ?? 0,
     },
   ];
 };
@@ -87,18 +72,31 @@ const ScenariosPage = async ({
       <main className="flex-grow container mx-auto">
         <h1 className="text-3xl font-bold mb-6">{t("title")}</h1>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {scenarios.map((scenario, index) => (
-            <ScenarioCard
-              key={scenario.id}
-              scenario={scenario}
-              isUserLoggedIn={!!user}
-              className={
-                index === scenarios.length - 1 && scenarios.length % 2 !== 0
-                  ? "md:col-span-2 md:w-1/2 md:mx-auto"
-                  : ""
-              }
-            />
-          ))}
+          {scenarios.map((scenario, index) => {
+            const scenarioFull = {
+              ...scenario,
+              title: t(`scenarios.${scenario.id}.title`),
+              description: t(`scenarios.${scenario.id}.description`),
+              progress:
+                gameStates.find(
+                  (gameState) =>
+                    gameState.game ===
+                    getGameAssetsFromRouteSlug(scenario.id).game
+                )?.currentProgress ?? 0,
+            };
+            return (
+              <ScenarioCard
+                key={scenario.id}
+                scenario={scenarioFull}
+                isUserLoggedIn={!!user}
+                className={
+                  index === scenarios.length - 1 && scenarios.length % 2 !== 0
+                    ? "md:col-span-2 md:w-1/2 md:mx-auto"
+                    : ""
+                }
+              />
+            );
+          })}
         </div>
       </main>
     </div>

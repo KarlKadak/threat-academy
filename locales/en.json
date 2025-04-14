@@ -25,7 +25,7 @@
       "review": "Review Scenario"
     },
     "scenarios": {
-      "PHISHING_FRENZY": {
+      "phishing-frenzy": {
         "title": "Phishing Frenzy",
         "description": "Identify and handle various types of phishing emails."
       },
@@ -33,7 +33,7 @@
         "title": "Malware Mayhem",
         "description": "Detect and mitigate different types of malware infections."
       },
-      "PASSWORD_PERILS": {
+      "password-perils": {
         "title": "Password Perils",
         "description": "Create and manage strong, unique passwords for all your accounts."
       }

@@ -25,7 +25,7 @@
       "review": "Mängi uuesti"
     },
     "scenarios": {
-      "PHISHING_FRENZY": {
+      "phishing-frenzy": {
         "title": "Õngitsuskirjad",
         "description": "Tunne ära erinevat tüüpi õngitsuskirju."
       },
@@ -33,7 +33,7 @@
         "title": "Pahavara",
         "description": "Tuvasta ja leevenda erinevat tüüpi pahavaraga nakatumisi."
       },
-      "PASSWORD_PERILS": {
+      "password-perils": {
         "title": "Turvalised paroolid",
         "description": "Õpi looma ja haldama tugevaid, unikaalseid paroole kõigile oma kontodele."
       }
