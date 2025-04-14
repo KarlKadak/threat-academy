@@ -38,10 +38,6 @@
         "title": "Malware Mayhem",
         "description": "Detect and mitigate different types of malware infections."
       },
-      "wifi-woes": {
-        "title": "Wi-Fi Woes",
-        "description": "Secure your connections on various types of Wi-Fi networks."
-      },
       "PASSWORD_PERILS": {
         "title": "Password Perils",
         "description": "Create and manage strong, unique passwords for all your accounts."
