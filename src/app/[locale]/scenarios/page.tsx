@@ -27,10 +27,9 @@ type Scenario = {
   progress: number;
 };
 
-const getScenarios = async (
-  gameStates: GameStateSelectResult[]
-): Promise<Omit<Scenario, "title" | "description" | "progress">[]> => {
-  const t = await getTranslations("scenarios-page");
+const getScenarios = async (): Promise<
+  Omit<Scenario, "title" | "description" | "progress">[]
+> => {
   return [
     {
       id: "phishing-frenzy",
@@ -65,7 +64,7 @@ const ScenariosPage = async ({
   const { gameStates }: { gameStates: GameStateSelectResult[] } = user
     ? await getUserWithGameStatesCmd()
     : { gameStates: [] };
-  const scenarios = await getScenarios(gameStates);
+  const scenarios = await getScenarios();
 
   return (
     <div className="flex flex-col p-8">
