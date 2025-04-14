@@ -1,12 +1,17 @@
+import { getBadgesCmd } from "@/cmd/badge";
 import { getUserWithGameStatesCmd } from "@/cmd/user";
-import { AccountInfoCard } from "@/components/ui/AccountInfoCard";
 import { FC } from "react";
+import { UserProfile } from "@/components/ui/UserProfile";
 
 const AccountPage: FC = async () => {
   const user = await getUserWithGameStatesCmd();
+  const badges = await getBadgesCmd();
+
   return (
-    <div className="justify-items-center p-8">
-      <AccountInfoCard user={user} className="row-start-2" />
+    <div className="container p-4 md:p-8 max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <UserProfile user={user} badges={badges} />
+      </div>
     </div>
   );
 };
