@@ -93,6 +93,23 @@
     "scenarios": "Situatsioonid",
     "leaderboards": "Edetabelid"
   },
+  "leaderboards-page": {
+    "title": "Edetabelid",
+    "description": "Võrdle ennast teiste mängijatega erinevates stsenaariumites.",
+    "top-players": "Parimad mängijad",
+    "your-position": "Sinu positsioon",
+    "rank": "Koht",
+    "user": "Kasutaja",
+    "score": "Tulemus",
+    "not-ranked": "Sa pole veel seda mängu mänginud",
+    "user-not-logged-in": "Logi sisse, et näha oma kohta edetabelis",
+    "empty-leaderboard": "Ükski mängija pole veel seda mängu läbinud",
+    "games": {
+      "PHISHING_FRENZY": "Õngitsuskirjad",
+      "MALWARE_MAYHEM": "Pahavara",
+      "PASSWORD_PERILS": "Turvalised paroolid"
+    }
+  },
   "game-common": {
     "continue": "Jätka",
     "close-intro": "Sulge sissejuhatus",

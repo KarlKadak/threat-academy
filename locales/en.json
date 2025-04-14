@@ -93,6 +93,23 @@
     "scenarios": "Scenarios",
     "leaderboards": "Leaderboards"
   },
+  "leaderboards-page": {
+    "title": "Leaderboards",
+    "description": "See how you rank against other players in various scenarios.",
+    "top-players": "Top Players",
+    "your-position": "Your Position",
+    "rank": "Rank",
+    "user": "User",
+    "score": "Score",
+    "not-ranked": "You haven't played this game yet",
+    "user-not-logged-in": "Log in to see your ranking",
+    "empty-leaderboard": "No players have completed this game yet",
+    "games": {
+      "PHISHING_FRENZY": "Phishing Frenzy",
+      "MALWARE_MAYHEM": "Malware Mayhem",
+      "PASSWORD_PERILS": "Password Perils"
+    }
+  },
   "game-common": {
     "continue": "Continue",
     "close-intro": "Close intro",
