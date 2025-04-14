@@ -24,6 +24,10 @@ import {
   phishingFrenzyGameProgressMax,
   phishingFrenzyIntroSlides,
 } from "@/gameContent/phishingFrenzy/phishingFrenzyConstants";
+import {
+  malwareMayhemGameProgressMax,
+  malwareMayhemIntroSlides,
+} from "@/gameContent/malwareMayhem/malwareMayhemConstants";
 
 type Scenario = {
   id: string;
@@ -61,7 +65,8 @@ const getScenarios = async (
       progress:
         gameStates.find((gameState) => gameState.game === "MALWARE_MAYHEM")
           ?.currentProgress ?? 0,
-      maxProgress: 100,
+      maxProgress:
+        malwareMayhemIntroSlides.length + malwareMayhemGameProgressMax,
     },
     {
       id: "password-perils",
