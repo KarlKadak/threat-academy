@@ -6,6 +6,9 @@ import { Metadata } from "next";
 import "../globals.css";
 import { setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { ClerkProvider } from "@clerk/nextjs";
+import { NavBar } from "@/components/ui/NavBar";
+import { Toaster } from "@/components/ui/sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,18 +45,29 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className="m-0 p-0 h-min-screen w-min-screen overflow-x-hidden"
+    >
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        style={{ width: "100vw", overflowX: "hidden" }}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <NextIntlClientProvider>{children}</NextIntlClientProvider>
-        </ThemeProvider>
+        <ClerkProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <NextIntlClientProvider>
+              <NavBar />
+              <Toaster />
+              {children}
+            </NextIntlClientProvider>
+          </ThemeProvider>
+        </ClerkProvider>
       </body>
     </html>
   );

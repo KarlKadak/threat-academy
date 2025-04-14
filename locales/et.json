@@ -1,6 +1,732 @@
 {
   "homepage": {
-    "under-construction": "Leht on ehitamisel",
-    "check-later": "Vaata siia tagasi hiljem"
+    "title": "Õpi küberturvalisust mänguliselt",
+    "description": "Koge reaalseid olukordi ja õpi kaitsma ennast küberohtude eest.",
+    "start-scenario": "Alusta oma esimest situatsiooni",
+    "why-title": "Miks Threat Academy?",
+    "feature-1-title": "Reaalsed stsenaariumid",
+    "feature-1-description": "Kohtu autentsete õngitsuskirjade, pahavara nakkuste ja muude küberohtudega turvalises keskkonnas.",
+    "feature-2-title": "Mänguline õppimine",
+    "feature-2-description": "Teeni punkte ja saavutusmärke ning tõuse edetabelis, parandades oma küberturvalisuse oskuseid.",
+    "feature-3-title": "Rahvusvaheline platvorm",
+    "feature-3-description": "Platvorm on saadaval mitmes keeles, sealhulgas inglise keeles, et tagada juurdepääs laiale publikule.",
+    "ready-title": "Kas oled valmis avastama meie platvormi?",
+    "ready-description": "Liitu teiste kasutajatega, kes on parandanud oma kaitset küberohtude vastu.",
+    "create-account": "Liitu tasuta",
+    "language-button": "IN ENGLISH / INGLISE KEELES",
+    "view-scenarios": "Vaata situatsioone"
+  },
+  "scenarios-page": {
+    "title": "Situatsioonid",
+    "progress": "Läbitud:",
+    "scenario-actions": {
+      "start": "Alusta",
+      "continue": "Jätka",
+      "review": "Mängi uuesti"
+    },
+    "scenarios": {
+      "phishing-frenzy": {
+        "title": "Õngitsuskirjad",
+        "description": "Tunne ära erinevat tüüpi õngitsuskirju."
+      },
+      "malware-mayhem": {
+        "title": "Pahavara",
+        "description": "Tuvasta ja leevenda erinevat tüüpi pahavaraga nakatumisi."
+      },
+      "password-perils": {
+        "title": "Turvalised paroolid",
+        "description": "Õpi looma ja haldama tugevaid, unikaalseid paroole kõigile oma kontodele."
+      }
+    }
+  },
+  "login": {
+    "benefits-title": "Sisse logides saad:",
+    "benefits-1": "salvestada oma edusamme",
+    "benefits-2": "näha oma isiklikku statistikat",
+    "benefits-3": "osaleda edetabelites"
+  },
+  "theme": {
+    "light": "Hele",
+    "dark": "Tume",
+    "system": "Süsteemi järgi"
+  },
+  "account": {
+    "username": "Kasutajanimi",
+    "high-scores": "Parimad tulemused",
+    "profile-title": "Profiil",
+    "badges-title": "Sinu saavutusmärgid",
+    "no-badges": "Sa pole veel ühtegi märki teeninud. Mängi läbi situatsioone, et märke teenida!",
+    "achievements": "Saavutused",
+    "game-history": "Mängude statistika",
+    "score": "Tulemus",
+    "progress": "Edenemine",
+    "badge-types": {
+      "PROGRESS": {
+        "title": "Läbitud",
+        "description": "Oled edukalt läbinud situatsiooni"
+      },
+      "SCORE": {
+        "title": "Täiuslik tulemus",
+        "description": "Oled saavutanud maksimaalse tulemuse situatsioonis"
+      },
+      "LEADERBOARD": {
+        "title": "Edetabel",
+        "description": "Oled saavutanud kõrge koha edetabelis"
+      }
+    },
+    "games": {
+      "PHISHING_FRENZY": "Õngitsuskirjad",
+      "MALWARE_MAYHEM": "Pahavara",
+      "PASSWORD_PERILS": "Turvalised paroolid"
+    },
+    "no-score": "Pole veel läbi mänginud"
+  },
+  "auth": {
+    "log-in": "Logi sisse",
+    "log-out": "Logi välja",
+    "logging-out": "Login välja...",
+    "sign-up": "Registreeru",
+    "your-account": "Sinu konto"
+  },
+  "nav-bar": {
+    "home": "Avaleht",
+    "scenarios": "Situatsioonid",
+    "leaderboards": "Edetabelid"
+  },
+  "leaderboards-page": {
+    "title": "Edetabelid",
+    "description": "Võrdle ennast teiste mängijatega erinevates stsenaariumites.",
+    "top-players": "Parimad mängijad",
+    "your-position": "Sinu positsioon",
+    "rank": "Koht",
+    "user": "Kasutaja",
+    "score": "Tulemus",
+    "not-ranked": "Sa pole veel seda mängu mänginud",
+    "user-not-logged-in": "Logi sisse, et näha oma kohta edetabelis",
+    "empty-leaderboard": "Ükski mängija pole veel seda mängu läbinud",
+    "games": {
+      "PHISHING_FRENZY": "Õngitsuskirjad",
+      "MALWARE_MAYHEM": "Pahavara",
+      "PASSWORD_PERILS": "Turvalised paroolid"
+    }
+  },
+  "game-common": {
+    "continue": "Jätka",
+    "close-intro": "Sulge sissejuhatus",
+    "open-intro": "Ava sissejuhatus"
+  },
+  "notifications": {
+    "badge": {
+      "title": "Uus saavutusmärk!",
+      "description": "Sa oled saanud uue saavutusmärgi selles situatsioonis!",
+      "button": "Vaata profiili"
+    },
+    "highscore": {
+      "title": "Uus parim tulemus!",
+      "description": "Ületasid oma eelmist parimat tulemust selles situatsioonis!",
+      "button": "Vaata kõiki tulemusi"
+    }
+  },
+  "PASSWORD_PERILS": {
+    "slide-1": {
+      "title": "Tere tulemast turvaliste paroolide situatsiooni!",
+      "description": "Siin õpid, kuidas kaitsta oma digitaalset elu.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "Mis on paroolide turvalisus?",
+      "description": "Paroolide turvalisus on meetod, millega kaitstakse oma veebikontosid tugevate, ainulaadsete paroolidega. Paroolid on sageli esimeseks kaitseliiniks autoriseerimata ligipääsu vastu.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Miks on turvaliste paroolide kasutamine oluline?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "lihtsamate paroolidega kontod on häkkerite jaoks lihtsad sihtmärgid",
+        "point-2": "nõrgad paroolid võivad viia isikuandmete ja identiteedi varastamiseni",
+        "point-3": "kaitsed oma privaatsust ja naudid turvalisemat veebikogemust"
+      }
+    },
+    "slide-4": {
+      "title": "Tugeva parooli omadused",
+      "description": "Tugev parool peaks:",
+      "bulletPoints": {
+        "point-1": "koosnema vähemalt 12 tähemärgist, kuid mida pikem, seda turvalisem see on",
+        "point-2": "sisaldama suuri ja väikeseid tähti",
+        "point-3": "sisaldama numbreid ja erimärke",
+        "point-4": "vältima tavalisi sõnu ja fraase"
+      }
+    },
+    "slide-5": {
+      "title": "Paroolihaldurid",
+      "description": "Mis on paroolihaldurid? Paroolihaldurid salvestavad ja krüpteerivad su paroole turvaliselt, aidates sul neid hõlpsasti hallata.",
+      "bulletPoints": {}
+    },
+    "slide-6": {
+      "title": "Populaarsed paroolihaldurid",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "LastPass: kasutajasõbralik",
+        "point-2": "1Password: hea valik peredele ja meeskondadele, paroolide jagamise võimalused",
+        "point-3": "Dashlane: koostab automaatselt paroolide turvaaruandeid",
+        "point-4": "Bitwarden: avatud lähtekoodiga valik"
+      }
+    },
+    "slide-7": {
+      "title": "Paroolihalduse parimad tavad",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "lülita sisse kaheastmeline autentimine (2FA)",
+        "point-2": "uuenda paroole regulaarselt",
+        "point-3": "kasuta iga konto jaoks unikaalset parooli, või",
+        "point-4": "kasuta paroolihaldurit, et luua ja hallata tugevaid paroole"
+      }
+    },
+    "game": {
+      "accounts": {
+        "banking": {
+          "type": "Pangakonto",
+          "description": "Loo tugev parool oma internetipanga konto jaoks. See parool kaitseb sinu rahalisi andmeid ja peaks seetõttu olema väga tugev."
+        },
+        "email": {
+          "type": "E-posti konto",
+          "description": "Loo parool oma e-posti kontole. See on oluline konto, kuna seda kasutatakse sageli teiste kontode paroolide taastamiseks."
+        },
+        "social": {
+          "type": "Sotsiaalmeedia konto",
+          "description": "Loo parool oma sotsiaalmeedia kontole. Kuigi see võib tunduda vähem oluline, võib kompromiteeritud sotsiaalmeedia viia identiteedivarguseni."
+        },
+        "work": {
+          "type": "Tööalane e-posti konto",
+          "description": "Loo parool oma töö meilikontole. See parool kaitseb tundlikku teavet sinu ettevõtte kohta ja peaks olema väga turvaline."
+        }
+      },
+      "password-feedback": {
+        "length-short": "Parool on liiga lühike. Vajab vähemalt {minLength} tähemärki.",
+        "length-met": "✓ Pikkuse nõue täidetud ({minLength}+ tähemärki)",
+        "length-requirement": "Pikkus: {length} tähemärki (min: {minLength})",
+        "needs-numbers": "Parool peaks sisaldama vähemalt ühte numbrit.",
+        "has-numbers": "✓ Sisaldab numbreid",
+        "contains-numbers": "Sisaldab numbreid",
+        "needs-special": "Parool peaks sisaldama vähemalt ühte erimärki.",
+        "has-special": "✓ Sisaldab erimärke",
+        "contains-special": "Sisaldab erimärke",
+        "needs-uppercase": "Parool peaks sisaldama vähemalt ühte suurt tähte.",
+        "has-uppercase": "✓ Sisaldab suuri tähti",
+        "contains-uppercase": "Sisaldab suurtähti",
+        "needs-lowercase": "Parool peaks sisaldama vähemalt ühte väikest tähte.",
+        "has-lowercase": "✓ Sisaldab väikeseid tähti",
+        "contains-lowercase": "Sisaldab väiketähti",
+        "extra-length": "Lisapikkuse boonus: +{extra} tähemärki",
+        "common-pattern": "Parool sisaldab levinud mustreid, mis on kergesti ära arvatavad.",
+        "reuse-warning": "TURVAOHT: Parool on sama: {accounts} ({points} punkti)",
+        "unknown-account": "Tundmatu konto"
+      },
+      "password-strength": {
+        "very-weak": "Väga nõrk",
+        "weak": "Nõrk",
+        "moderate": "Keskmine",
+        "strong": "Tugev",
+        "very-strong": "Väga tugev"
+      },
+      "challenge": {
+        "title": "Ülesanne {current} / {total}",
+        "create-password": "Loo parool:",
+        "password-placeholder": "Sisesta parool siia",
+        "show": "Näita",
+        "hide": "Peida",
+        "back": "Tagasi",
+        "submit": "Esita parool",
+        "complete": "Valmis"
+      },
+      "results": {
+        "title": "Paroolide tulemused",
+        "final-score": "Lõpptulemus:",
+        "points": "punkti",
+        "feedback-low": "Pinguta rohkem!",
+        "feedback-medium": "Kesine tulemus.",
+        "feedback-high": "Hea tulemus!",
+        "password": "Parool:",
+        "strength": "Tugevus:",
+        "improvements": "Parandused:",
+        "play-again": "Mängi uuesti",
+        "none": "Puudub"
+      }
+    }
+  },
+  "PHISHING_FRENZY": {
+    "slide-1": {
+      "title": "Tere tulemast õngitsuskirjade situatsiooni!",
+      "description": "Siin õpid, kuidas tuvastada õngitsuskavatsustega e-kirju ja vältida nende ohvriks langemist.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "Mis on õngitsemine?",
+      "description": "Õngitsemine on petturlik katse saada olulist teavet, maskeerides end usaldusväärseks allikaks.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Miks on õngitsemine ohuks ohvrile?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Rahaline kahju: ohvrid kaotavad tihti raha või annavad enesele teadmata juurdepääsu erinevatele kontodele.",
+        "point-2": "Isikuandmete vargus: isiklikku teavet saab varastada ja kasutada petmiseks.",
+        "point-3": "Ettevõtte maine: õngitsemise ohvriks sattumine võib kahjustada klientide usaldust ettevõtte vastu."
+      }
+    },
+    "slide-4": {
+      "title": "Õngitsuskirjade tunnused",
+      "description": "Jälgi järgmist õngitsuskatse tuvastamiseks:",
+      "bulletPoints": {
+        "point-1": "Üldistatud tervitused: e-kirjad, mis algavad näiteks fraasiga \"Austatud Klient\" sinu nime asemel.",
+        "point-2": "Kiireloomulised palved: sõnumid, mis nõuavad kohest tegutsemist.",
+        "point-3": "Kahtlased lingid: uuri linkide peal hiirega hõljudes, kas need viivad legitiimsetele veebilehtedele.",
+        "point-4": "Halb grammatika ja kirjavead: paljudes õngitsuskirjades on õigekirja- või grammatikavigu."
+      }
+    },
+    "slide-5": {
+      "title": "Mida teha, kui kahtlustad et said õngitsuskirja?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Ära kliki linkidel: väldi linkide avamist ja manuste allalaadimist.",
+        "point-2": "Kinnita saatja: võta ühendust otse saatjaga ametlike kanalite kaudu.",
+        "point-3": "Teata e-kirjast: kasuta oma e-posti teenusepakkuja tööriistu, et teatada õngitsuskatsest."
+      }
+    },
+    "slide-6": {
+      "title": "Õngitsuskirja ohvriks langemise vältimine",
+      "description": "Rakenda järgmiseid tehnikaid, et jääda turvaliseks:",
+      "bulletPoints": {
+        "point-1": "Kasuta e-kirja filtreid: seadista rämpsposti filtrid nii, et need peataksid potentsiaalsed õngitsuskirjad.",
+        "point-2": "Hari end ja teisi: hoia end kursis trendidega õngitsus- ja mõjutustaktikates.",
+        "point-3": "Uuenda regulaarselt tarkvara: regulaarne uuendamine aitab kaasa sinu üldisele turvahoiakule.",
+        "point-4": "Kasuta mitmeastmelist autentimist (2FA): lisa oma kontodele täiendav turvakiht."
+      }
+    },
+    "slide-7": {
+      "title": "Lõppsõnad õngitsemise kohta",
+      "description": "Ole alati ettevaatlik ja hinda e-kirju kriitilise pilguga enne tegutsemist.",
+      "bulletPoints": {}
+    },
+    "game": {
+      "challenge": {
+        "title": "Ülesanne {current} / {total}",
+        "score": "Punktid",
+        "question": "Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?",
+        "legitimate": "Päris info",
+        "phishing": "Õngitsuskiri",
+        "next": "Edasi"
+      },
+      "email": {
+        "from": "Saatja",
+        "subject": "Teema",
+        "date": "Täna, 10:45"
+      },
+      "feedback": {
+        "correct-identification": "Õige! Tubli töö selle kirja tuvastamisel.",
+        "incorrect-identification": "Vale. Vaatame, miks see oli vale.",
+        "was-phishing": "See e-kiri oli õngitsuskatse.",
+        "was-legitimate": "See e-kiri sisaldas päris infot.",
+        "indicators": "Õngitsuse tunnused",
+        "legitimate-indicators": "Tõese e-kirja tunnused",
+        "generic-greeting": "Üldine tervitus sinu nime asemel",
+        "urgent-action": "Kajastab kiireloomulist tegevust",
+        "suspicious-link": "Sisaldab kahtlaseid linke",
+        "threatening-language": "Kasutab ähvardavat keelt",
+        "personal-greeting": "Isiklik tervitus sinu nimega",
+        "expected-context": "Viitab oodatavale ärilisele tegevusele",
+        "valid-sender": "E-kiri tuleb teadaolevalt kontaktilt",
+        "no-urgent-request": "Ei sisalda kiireloomulisi või ebatavalisi palveid",
+        "unexpected-reward": "Pakub ootamatut auhinda",
+        "too-good-true": "Pakkumine tundub liiga hea, et tõsi olla",
+        "suspicious-sender": "E-posti aadress ei vasta ettevõtte domeenile",
+        "asking-personal-info": "Küsib tundlikku isiklikku teavet",
+        "credential-request": "Küsib sinu kasutajanime ja parooli",
+        "order-number": "Sisaldab infot tellimuse kohta",
+        "no-personal-info-request": "Ei küsi tundlikku teavet",
+        "contactable-sender": "Pakub õiget kontaktteavet",
+        "unusual-request": "Teeb ebatavalise palve",
+        "account-details": "Sisaldab täpseid konto andmeid",
+        "clear-next-steps": "Pakub selgeid, mittekiireloomulisi järgmisi samme",
+        "suspicious-attachment": "Sisaldab kahtlast manust",
+        "typos-grammar-errors": "Sisaldab mitmeid grammatika- või kirjavigu"
+      },
+      "quiz": {
+        "title": "Turvalisuse teadmiste kontroll",
+        "description": "Vasta sellele küsimusele, et testida oma teadmisi e-posti turvalisuse kohta.",
+        "progress": "Küsimus {current} / {total}",
+        "correct-answer": "Õige vastus!",
+        "incorrect-answer": "Mitte päris õige.",
+        "quiz-question-1": "Mida peaksid tegema, kui sa pole kindel, kas e-kiri on õngitsuskatse?",
+        "quiz-q1-option-a": "Avama lingid, et kontrollida, kas need on turvalised",
+        "quiz-q1-option-b": "Vastama otse ja küsima, kas see on õige",
+        "quiz-q1-option-c": "Võtma ühendust oletatava saatjaga läbi teadaoleva ametliku kanali",
+        "quiz-q1-option-d": "Laadima alla ja skannima kõik manused viirusetõrjega",
+        "quiz-q1-explanation": "Kontrolli alati ametlike kanalite kaudu (ettevõtte veebileht või telefoninumber, mida saad kindlasti usaldada). Ära kunagi kliki kahtlastel linkidel ega laadi alla manuseid e-kirjadest, mille sisus sa pole kindel.",
+        "quiz-question-2": "Milline neist EI OLE tavaliselt õngitsuskirja tunnus?",
+        "quiz-q2-option-a": "Kiireloomuline üleskutse tegutsemisele",
+        "quiz-q2-option-b": "Isiklik tervitus sinu õige nimega",
+        "quiz-q2-option-c": "Valesti kirjutatud ettevõtte nimi",
+        "quiz-q2-option-d": "Parooli või isikliku teabe küsimine",
+        "quiz-q2-explanation": "Isikustatud tervitused (kasutades sinu õiget nime) on tavaliselt õigete e-kirjade tunnus, kuigi ka keerukamad õngitsuskirjad võivad seda kasutada. Kontrolli alati mitut tunnust.",
+        "quiz-question-3": "Mida peaksid kontrollima, kui saad ootamatu e-kirja koos lingiga?",
+        "quiz-q3-option-a": "Hoia kursorit lingi kohal, et näha tegelikku sihtkoha URL-i enne klikkimist",
+        "quiz-q3-option-b": "Kliki lingil inkognito režiimis",
+        "quiz-q3-option-c": "Vasta e-kirjale ja küsi, kas see on õige",
+        "quiz-q3-option-d": "Ava link telefonis, mitte arvutis",
+        "quiz-q3-explanation": "Hoia alati enne klikkimist kursorit linkide kohal, et näha nende tegelikku sihtkohta. See aitab sul tuvastada, kas link viib kahtlasele või ootamatule veebilehele.",
+        "quiz-question-4": "Milline neist on õige e-kirja tunnus?",
+        "quiz-q4-option-a": "E-kiri, mis nõuab kohest tegutsemist, et vältida konto sulgemist",
+        "quiz-q4-option-b": "Saatja e-posti aadress tasuta teenusepakkujalt nagu gmail.com",
+        "quiz-q4-option-c": "Järjepidev kaubamärgi kasutus ja täpsed kontaktandmed",
+        "quiz-q4-option-d": "Mitu vastuvõtjat CC-väljal, keda sa ei tunne",
+        "quiz-q4-explanation": "Õiged e-kirjad säilitavad tavaliselt järjepideva kaubamärgi kasutuse ettevõttega, kelle nimel nad väidavad end olevat, ja sisaldavad täpseid kontaktandmeid.",
+        "quiz-question-5": "Milline tava pakub parimat kaitset õngitsuskatsete vastu?",
+        "quiz-q5-option-a": "Ainult isikliku arvuti kasutamine e-posti jaoks",
+        "quiz-q5-option-b": "Mitme kaitsetaseme rakendamine, sealhulgas e-posti filtreerimine, täiendava info kogumine ja mitmeastmeline autentimine",
+        "quiz-q5-option-c": "Paroolide muutmine igal nädalal",
+        "quiz-q5-option-d": "Mitte kunagi e-kirjades olevatele linkidele klõpsamine",
+        "quiz-q5-option-e": "E-posti kontrollimine ainult turvalistes võrkudes",
+        "quiz-q5-explanation": "Mitmekihiline turbelähenemine, mis ühendab tehnilisi lahendusi regulaarse kasutajakoolitusega, pakub kõige tõhusamat kaitset õngitsusrünnakute vastu.",
+        "quiz-question-6": "Mida peaksid tegema, kui kahtlustad, et oled langenud õngitsusrünnaku ohvriks?",
+        "quiz-q6-option-a": "Muutma kohe paroole ja teavitama IT-turvatiimi",
+        "quiz-q6-option-b": "Kustutama e-kirja, et oht eemaldada",
+        "quiz-q6-option-c": "Ignoreerima seda, kui kohe probleeme ei teki",
+        "quiz-q6-option-d": "Vastama saatjale, et kinnitada, kas see oli õige",
+        "quiz-q6-option-e": "Muretsema ainult siis, kui jagasid finantsteavet",
+        "quiz-q6-explanation": "Kui kahtlustad, et oled langenud õngitsusrünnaku ohvriks, muuda kohe ohustatud paroole ja teavita oma IT-turvatiimi, et nad saaksid jälgida kahtlast tegevust ja võtta asjakohaseid meetmeid."
+      },
+      "emails": {
+        "bank-update": {
+          "sender-bank-update": "turvahoiatused@pangauuendused.ee",
+          "subject-bank-update": "KIIRE: Sinu pangakonto on peatatud",
+          "content-bank-update": "Lugupeetud klient,\n\nMeie turvaküsimuste tiim on tuvastanud ebatavalise tegevuse teie pangakontol. Teie konto on PEATATUD, et vältida volitamata tehinguid.\n\nKonto uuesti aktiveerimiseks klõpsake alloleval lingil ja kinnitage oma andmed 24 TUNNI jooksul või teie konto suletakse püsivalt:\n\n[KINNITA KONTO KOHE]\n\nKinnitamata jätmisel konto sulgetakse püsivalt.\n\nLugupidamisega,\nPanga turvatiim"
+        },
+        "colleague-share": {
+          "sender-colleague-share": "marko.tamm@sinufirma.ee",
+          "subject-colleague-share": "Eilse koosoleku protokoll",
+          "content-colleague-share": "Tere Aleksander,\n\nSiin on eilse meeskonna arutelu koosoleku protokoll, nagu lubasin. Palun vaata see üle ja anna teada, kui soovid midagi lisada, enne kui saadan need kogu meeskonnale.\n\nEsitlus läks väga hästi - tubli töö!\n\nRäägime hiljem,\nMarko"
+        },
+        "prize-winner": {
+          "sender-prize-winner": "claims@winnerlottery.net",
+          "subject-prize-winner": "ÕNNITLEME! Oled võitnud 5 000 000,00 €!",
+          "content-prize-winner": "ÕNNITLEME ÕNNELIKKU VÕITJAT!!!\n\nTeie e-posti aadress on juhuslikult valitud RAHVUSVAHELISE LOTERII võitjaks, mille peaauhind on 5 000 000,00 € (VIIS MILJONIT EUROT)!!!\n\nAuhinna lunastamiseks saatke vastus koos järgmise teabega:\n- Täisnimi\n- Kodune aadress\n- Telefoninumber\n- ID/passi koopia\n- Pangakonto andmed ülekandeks\n\nVASTA KOHE, kuna lunastamata auhinnad aeguvad 48 TUNNI jooksul!!!\n\nRahvusvaheline Loterii Komisjon"
+        },
+        "it-support": {
+          "sender-it-support": "it-help@techsupport-dept.com",
+          "subject-it-support": "Vajalik tegevus: Teie parool aegub täna",
+          "content-it-support": "Lugupeetud kasutaja,\n\nSee on automaatne teade IT-toelt. Teie süsteemi parool aegub täna.\n\nEt vältida juurdepääsu kaotamist ettevõtte ressurssidele, uuendage oma parool kohe, klõpsates alloleval lingil:\n\n[UUENDA PAROOL]\n\nPeate sisestama oma praeguse kasutajanime ja parooli, seejärel looma uue parooli.\n\nTäname,\nIT-tugi"
+        },
+        "shipping-update": {
+          "sender-shipping-update": "orders@amazon.com",
+          "subject-shipping-update": "Teie tellimus #A28752 on välja saadetud",
+          "content-shipping-update": "Tere Alex,\n\nHea uudis! Teie hiljutine Amazoni tellimus #A28752 on teele pandud.\n\nEeldatav kohaletoimetamise aeg: 10. september 2025\n\nTellimuse kokkuvõte:\n- Bluetooth-kõrvaklapid\n- Telefonilaadija\n\nJälgi oma pakki: [Jälgi pakki]\n\nKui teil on küsimusi oma tellimuse kohta, külastage meie abikeskust aadressil amazon.com/help.\n\nTäname teid meiega ostlemise eest!\n\nAmazoni tiim"
+        },
+        "ceo-request": {
+          "sender-ceo-request": "karl.kadak@company-mgmt.net",
+          "subject-ceo-request": "Kiire palve - Vajan abi kohe",
+          "content-ceo-request": "Tere,\n\nOlen konfidentsiaalsel koosolekul ja vajan kiiresti teie abi. Pean saatma kingituskaarte mõnele olulisele kliendile üllatusena, kuid ei saa seda teha oma telefonist.\n\nKas saaksite osta 5 x 100 € Apple'i kingituskaarti ja saata mulle koodid ASAP? Ma hüvitan summa teile täna.\n\nSee on ajakriitiline, palun hoidke seda konfidentsiaalsena ja kinnitage kohe, et saate aidata.\n\nKarl Kadak\nTegevjuht"
+        },
+        "subscription-renewal": {
+          "sender-subscription-renewal": "billing@netflix.com",
+          "subject-subscription-renewal": "Netflix: Sinu igakuine tellimuse pikendamine",
+          "content-subscription-renewal": "Tere Alex,\n\nTeie Netflixi igakuine tellimus uueneb automaatselt 15. septembril 2025.\n\nTellimuse üksikasjad:\n- Pakett: Standard HD\n- Igakuine tasu: 13.99 €\n- Makseviis: Visa, lõpp 4321\n\nKui soovite oma kontot vaadata või tellimust muuta, logige sisse aadressil netflix.com.\n\nTäname, et olete Netflixi liige!\n\nNetflixi meeskond\ncustomerservice@netflix.com"
+        },
+        "cloud-storage": {
+          "sender-cloud-storage": "file-share@googledrive.service-alert.com",
+          "subject-cloud-storage": "Uus jagatud dokument vajab kiiret läbivaatamist",
+          "content-cloud-storage": "Tere,\n\nDokument pealkirjaga \"Finantsaruanne_2023.docx\" on sinuga jagatud Google Drive'is.\n\nDokument vajab teie kiiret läbivaatamist ja heakskiitu 2 tunni jooksul.\n\nJuurdepääsuks laadige alla manus või klõpsake siin:\n\n[VAATA DOKUMENTI]\n\nSelle turvalise dokumendi vaatamiseks logige sisse oma ettevõtte Google'i kontoga.\n\nGoogle Drive'i meeskond"
+        },
+        "invoice-payment": {
+          "sender-invoice-payment": "maksmised@finants-arved.ee",
+          "subject-invoice-payment": "KIIRE: Teie arve vajab kohest tasumist!",
+          "content-invoice-payment": "Tere ettevõtte raamatupidaja,\n\nTeile saadetakse see teade, et informeerida teid maksmata arvest #INV-29875. Teie maksetähtaeg on MÖÖDUNUD ja teie konto on määratud VIIVITUSES olevaks.\n\nTasu kohe, et vältida täiendavaid hilistasusid ja juriidilisi probleeme:\n\nArve summa: 1,289.99 €\nMaksetähtaeg: 3 päeva tagasi\n\nMaksmiseks avage manustatud arve või klõpsake siin:\n\n[MAKSA ARVE]\n\nTähelepanu: Teie teenused peatatakse 24 tunni jooksul, kui makse ei laeku.\n\nFinantsosakond"
+        },
+        "job-offer": {
+          "sender-job-offer": "recruitment@career-oportunity.net",
+          "subject-job-offer": "KIIRE: Eksklusiivne tööpakkumine kõrge palgaga!",
+          "content-job-offer": "Tere tulevane kolleeg,\n\nMeil ON HEA MEEL teatada, et oleme teie LinkedIn profiili vaadanud ja soovime pakkuda teile KOHEST tööd meie rahvusvahelises ettevõttes!\n\nPakkumine:\n- Positsioon: Kõrgem juhtimiskoht\n- Palk: 15,000 € kuus + boonused\n- Töö asukoht: Kaugtöö / Teie valikul\n- Nõudmised: PUUDUB eelnev kogemus, koolitus toimub töö käigus\n\nAlustamiseks vajame järgmist:\n- Täielik CV\n- Isikukoodi või passi koopia\n- Pangakonto andmed töötasu maksmiseks\n\nKLÕPSAKE SIIA, ET KINNITADA OMA HUVI JA ALUSTADA KOHE!\n\nÄRA JÄTA VASTAMATA, need positsioonid täituvad kiiresti!\n\nParimad soovid,\nHR osakond"
+        },
+        "tech-newsletter": {
+          "sender-tech-newsletter": "uudiskiri@tech-news.net",
+          "subject-tech-newsletter": "Tehnikauudised nädalane uudiskiri: Uusimad innovatsioonid",
+          "content-tech-newsletter": "Tere Aleksander,\n\nTäname, et olete Tehnikauudised uudiskirja tellija. Siin on nädala kõige huvitavamad tehnoloogiauudised:\n\n1. Apple uuendas MacBookide seeriat - lugege ülevaadet\n2. Uued tehisintellekti tööriistad muudavad pilditöötluse lihtsamaks\n3. Top 5 küberturvalisuse trendi 2023. aastal\n\nSoovitame ka meie uusimat artiklit pealkirjaga \"Kuidas kaitsta oma digitaalset identiteeti\" - lugege siin.\n\nTellimusega seotud küsimustes võtke meiega ühendust aadressil klienditugi@tech-news.net\n\nHead lugemist!\nTech-News.net toimetus\n\n[Uudiskirjast loobumiseks kliki siia]"
+        },
+        "password-reset": {
+          "sender-password-reset": "turvalisus@microsft-support.com",
+          "subject-password-reset": "TEIE KONTO LIGIPÄÄS AEGUB - Parooli uuendamine on vajalik",
+          "content-password-reset": "Lugupeetud kasutaja,\n\nMeie automaatne süsteemi jälgimine tuvastas, et teie Microsoft konto parool aegub 24 tunni jooksul.\n\nVÕIME LÕPETADA TEIE JUURDEPÄÄSU kõigile Microsoft platvormidele, kui parooli ei uuendata kiiresti.\n\nVajutage allpool olevat nuppu, et kinnitada oma isik ja määrata uus turvaline parool:\n\n[UUENDA OMA PAROOL KOHE]\n\nMõned meiega seotud teenused, nagu OneDrive, Outlook ja Teams võivad juba kättesaamatuks muutuda.\n\nMicrosoft turvalisuse meeskond\nSupport-ID: MS29781"
+        },
+        "calendar-invite": {
+          "sender-calendar-invite": "kristiina.saar@sinufirma.ee",
+          "subject-calendar-invite": "Koosoleku kutse: Kvartali müügiülevaade - E, 12. juuni",
+          "content-calendar-invite": "Tere Aleksander,\n\nLoodan, et sul läheb hästi. Soovin kutsuda sind meie kvartaalsele müügiülevaate koosolekule, mis toimub esmaspäeval, 12. juunil kell 14:00-15:30.\n\nAsukoht: Konverentsiruum A või Teams'i kaudu\n\nPäevakord:\n1. Q2 tulemuste ülevaade\n2. Kolme parima kliendijuhtumi analüüs\n3. Q3 eesmärkide seadmine\n\nPalun anna mulle teada, kas saad osaleda, et saaksin osalejate nimekirja uuendada.\n\nParimad soovid,\nKristiina Saar\nMüügijuht\nTel: 5123 4567"
+        },
+        "tax-refund": {
+          "sender-tax-refund": "tagasimaksed@maksu-amnet.ee",
+          "subject-tax-refund": "TEATIS: Teie maksutulu tagasimakse on kinnitatud",
+          "content-tax-refund": "Maksu- ja Tolliameti teatis\n\nLugupeetud maksumaksja,\n\nTeavitame Teid, et olete õigustatud saama 847,23 € suurust maksutagastust eelmise aasta deklaratsiooni alusel.\n\nTagasimakse väljamaksmiseks peate kinnitama oma pangakonto andmed 48 tunni jooksul, et vältida viivitusi.\n\n[KINNITAGE OMA TAGASIMAKSE SIIT]\n\nKlõpsake ülaltoodud lingil ja sisestage oma:\n- Isikukood\n- Pangakonto number\n- Online pangakonto parool (ainult verifitseerimiseks)\n\nTäname koostöö eest.\n\nMaksu- ja Tolliamet\nKlienditeenindus"
+        },
+        "social-connection": {
+          "sender-social-connection": "notifications@linkedin.com",
+          "subject-social-connection": "Märten Kask soovib ühenduda LinkedInis",
+          "content-social-connection": "Tere Aleksander,\n\nMärten Kask (Müügijuht ettevõttes TechSolutions OÜ) soovib lisada teid oma võrgustikku LinkedInis.\n\nSõnum Märtenilt:\n\"Tere Aleksander! Märkasin, et töötame sarnases valdkonnas ja arvan, et meil võiks olla huvitavaid koostöövõimalusi. Oleks tore ühendust võtta.\"\n\n[KINNITA ÜHENDUS]   [VAATA PROFIILI]\n\nLinkedIni kasutamine on lihtsam, kui teie võrgustik on suurem. Sarnased huvid ja kontaktid võivad avada uusi võimalusi.\n\nTervitustega,\nTeie LinkedIn meeskond"
+        },
+        "security-alert": {
+          "sender-security-alert": "security@google.com",
+          "subject-security-alert": "Google turvateade: Uus sisselogimine teie kontole",
+          "content-security-alert": "Google turvateade\n\nTere Aleksander,\n\nTuvastasime äsja uue sisselogimise teie Google'i kontole.\n\nUus sisselogimine:\nKuupäev: 18. aprill 2025, 15:47\nSeade: Windows PC\nAsukoht: Tallinn, Eesti (teie tavaline asukoht)\nBrauser: Chrome\n\nKui see olite teie, pole vaja midagi teha.\n\nKui see POLNUD teie, siis keegi teine võib teie kontole ligi pääseda. Kaitsmiseks:\n\n[KONTROLLI TEGEVUST]\n\nTäname, et hoiate oma konto turvalisust.\n\nGoogle turvalisuse meeskond"
+        }
+      },
+      "results": {
+        "title": "Õngitsuse tuvastamise tulemused",
+        "final-score": "Lõppskoor",
+        "points": "punkti",
+        "feedback-low": "Pead rohkem harjutama õngitsuskatsete turvaliseks tuvastamiseks.",
+        "feedback-medium": "Sinu õngitsuse tuvastamise oskused arenevad!",
+        "feedback-high": "Hea töö! Oled õngitsuse tuvastamises osav!",
+        "email-performance": "E-kirjad",
+        "emails-identified": "Õigesti tuvastatud e-kirjad",
+        "identification-accuracy": "Täpsus",
+        "quiz-performance": "Vahetesti teadmised",
+        "questions-correct": "Õigesti vastatud küsimused",
+        "quiz-accuracy": "Täpsus",
+        "key-takeaways": "Pea meeles:",
+        "takeaway-1": "Kontrolli alati kahtlane info üle ametlike kanalite kaudu.",
+        "takeaway-2": "Kontrolli saatja e-posti aadresse hoolikalt - need võivad näida sarnased õigetele, kuid sisaldada väikeseid erinevusi.",
+        "takeaway-3": "Ole ettevaatlik kiireloomuliste palvete ja ootamatute auhindadega - need on levinuimad õngitsemistaktikad.",
+        "play-again": "Mängi uuesti"
+      }
+    }
+  },
+  "MALWARE_MAYHEM": {
+    "slide-1": {
+      "title": "Tere tulemast pahavara situatsiooni!",
+      "description": "Siin õpid, kuidas tuvastada ja kaitsta end pahavara eest.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "Mis on pahavara?",
+      "description": "Pahavara (inglise keeles malware, lühend sõnadest malicious software) on mis tahes tarkvara, mis on teadlikult loodud kahjustama arvutit, serverit või arvutivõrku.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Pahavara tüübid",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Viirused: programmid, mis paljunevad ja levivad teistele failidele.",
+        "point-2": "Ussid: sarnased viirustele, kuid võivad levida ilma, et arvutikasutaja süsteemiga suhtleks.",
+        "point-3": "Trooja hobused: maskeeritud legitiimseks tarkvaraks, et kasutajaid nende käivitamiseks petta.",
+        "point-4": "Lunavara: lukustab või krüpteerib failid ja nõuab juurdepääsu tagasi saamiseks lunaraha."
+      }
+    },
+    "slide-4": {
+      "title": "Märgid, et su seade võib olla nakatunud",
+      "description": "Otsi neid pahavaraga nakatumise tunnuseid:",
+      "bulletPoints": {
+        "point-1": "Süsteemi aeglustumine: seade muutub järjest aeglasemaks.",
+        "point-2": "Hüpikreklaamid: ootamatult ilmub üha rohkem reklaame.",
+        "point-3": "Volitamata tegevused: seletamatud ostud või muudatused kontodel."
+      }
+    },
+    "slide-5": {
+      "title": "Kuidas end pahavara eest kaitsta",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Hoia tarkvara uuendatuna: uuenda regulaarselt oma operatsioonisüsteemi ja rakendusi.",
+        "point-2": "Ole allalaadimistega ettevaatlik: laadi tarkvara alla ainult usaldusväärsetest allikatest.",
+        "point-3": "Kuigi sisseehitatud viirusetõrje on tavaliselt piisav, pead siiski olema nutikas, ettevaatlik ja teadlik:",
+        "point-4": "ära külasta kahtlaseid veebisaite",
+        "point-5": "ära laadi alla soovimatuid faile",
+        "point-6": "ära klõpsa linke e-kirjades või sotsiaalmeedia sõnumites"
+      }
+    },
+    "slide-6": {
+      "title": "Mida teha, kui kahtlustad pahavaraga nakatumist?",
+      "description": "Rakenda kohe järgmisi meetmeid:",
+      "bulletPoints": {
+        "point-1": "Ühenda internetist lahti: vältid edasist kahju ja andmevargust.",
+        "point-2": "Tee täielik süsteemi skaneering: kasuta oma operatsioonisüsteemi või muud viirusetõrjet pahavara kontrollimiseks.",
+        "point-3": "Muuda paroole: värskenda oma kontode paroole ettevaatusabinõuna.",
+        "point-4": "Pöördu professionaali poole: vajadusel konsulteeri eksperdiga."
+      }
+    },
+    "slide-7": {
+      "title": "Lõppmärkused pahavara kohta",
+      "description": "Ole teadlik ja valvas, et kaitsta oma seadmeid ja isiklikku teavet.",
+      "bulletPoints": {}
+    },
+    "game": {
+      "computer-title": "Minu arvuti",
+      "current-time": "Kellaaeg",
+      "score": "Punktid",
+      "scenario": "Läbitud olukorrad",
+      "instructions": "Tee turvalisi otsuseid ja kaitse oma arvutit pahavara eest",
+      "complete-scenario": "Lõpeta situatsioon",
+      "desktop": {
+        "email": "E-post",
+        "browser": "Veebilehitseja",
+        "antivirus": "Viirusetõrje",
+        "files": "Failid",
+        "notifications": "Teavitused"
+      },
+      "email": {
+        "title": "E-posti rakendus",
+        "from": "Saatja",
+        "subject": "Teema",
+        "no-emails": "Pole lugemata kirju"
+      },
+      "browser": {
+        "title": "Veebilehitseja",
+        "address": "Aadress",
+        "no-activity": "Praegu pole veebitegevust"
+      },
+      "antivirus": {
+        "title": "Viirusetõrje",
+        "name": "SecureShield Viirusetõrje",
+        "status": "Olek",
+        "status-updated": "Uusim versioon",
+        "status-outdated": "Vajab uuendamist",
+        "last-scan": "Viimane skaneering",
+        "never": "Pole kunagi tehtud",
+        "recently": "Hiljuti",
+        "quick-scan": "Kiirskaneering",
+        "already-updated": "Juba uuendatud",
+        "update": "Uuenda viirusetõrjet",
+        "settings": "Viirusetõrje seaded",
+        "threat-trojan": "Trooja hobune tuvastatud ja eemaldatud",
+        "threat-adware": "Reklaamvara tuvastatud ja eemaldatud",
+        "threat-ransomware": "Lunavara tuvastatud ja eemaldatud"
+      },
+      "notifications": {
+        "title": "Teavitused",
+        "no-notifications": "Pole uusi teavitusi"
+      },
+      "files": {
+        "title": "Failihaldur",
+        "description": "Vali kaust",
+        "documents": "Dokumendid",
+        "downloads": "Allalaadimised",
+        "pictures": "Pildid",
+        "work-files": "Tööfailid"
+      },
+      "popup": {
+        "time-left": "Aega jäänud",
+        "seconds": "sekundit"
+      },
+      "common": {
+        "close": "Sulge",
+        "settings": "Seaded"
+      },
+      "feedback": {
+        "correct-title": "Hea valik!",
+        "incorrect-title": "Halb otsus!",
+        "scan-complete": "Skaneering lõpetatud! Ohte ei tuvastatud.",
+        "correct-phishing-report": "Suurepärane! Tuvastasid ja teatasid õigesti katse levitada pahavara. See aitab kaitsta nii sind kui ka teisi.",
+        "clicked-dangerous-link": "Klõpsasid kahtlasel lingil, mis oleks võinud põhjustada pahavara installimise sinu arvutisse.",
+        "ignored-threat": "Ignoreerisid potentsiaalset turvaohtu. Teata alati kahtlastest e-kirjadest oma IT-osakonnale.",
+        "antivirus-updated": "Tubli töö! Viirusetõrje ajakohasena hoidmine on ülioluline uute ohtude eest kaitsmisel.",
+        "update-postponed": "Uuenduste edasilükkamine jätab sinu süsteemi haavatavaks teadaolevate turvariskide suhtes, mida oleks saanud parandada.",
+        "scan-started": "Nutikas käik! Turvaskaneering aitab tuvastada ja eemaldada pahavara sinu arvutist.",
+        "ignored-warning": "Turvaviidetele tähelepanu pööramata jätmine võib jätta sinu süsteemi aktiivsete ohtude suhtes haavatavaks.",
+        "usb-scanned": "Suurepärane! Enne väliste seadmete failide avamist kontrolli neid alati, et vältida pahavaraga nakatumist.",
+        "opened-unsafe-usb": "Kontrollimata USB-seadmelt failide avamine on riskantne. Pahavara võib sel viisil levida ilma hoiatusmärkideta.",
+        "download-cancelled": "Hea otsus! Fail oleks võinud sisaldada päris tarkvaraks maskeeritud pahavara.",
+        "downloaded-unsafe-file": "Laadisid alla faili ebausaldusväärsest allikast, mis võib sisaldada pahavara.",
+        "patches-installed": "Suurepärane töö! Turvauuendused kaitsevad sinu süsteemi teadaolevate haavatavuste eest.",
+        "patches-postponed": "Turvauuenduste edasilükkamine jätab sinu süsteemi haavatavaks rünnakutele, mida oleks saanud ära hoida.",
+        "popup-timeout": "Sa ei vastanud turvahoiatusele õigeaegselt. Kui ilmuvad turvateated, on oluline neile kiirelt reageerida, et vältida võimalikke ohte.",
+        "file-deleted": "Oled turvaliselt eemaldanud potentsiaalselt pahatahtliku faili!",
+        "opened-malicious-file": "Käivitasid tundmatu faili, mis oleks võinud sisaldada lunavara!",
+        "good-backup-strategy": "Suurepärane valik! Mitme varukoopia loomine tagab, et sinu andmed on kaitstud erinevate ohtude eest.",
+        "poor-backup-strategy": "Failide salvestamine ainult enda arvutisse seab need ohtu riistvararikete ja pahavararünnakute korral.",
+        "scan-threat-found": "{threat}! Oht on kõrvaldatud."
+      },
+      "actions": {
+        "delete-email": "Kustuta e-kiri",
+        "open-link": "Ava link",
+        "ignore-email": "Ignoreeri kirja",
+        "update-now": "Uuenda kohe",
+        "remind-later": "Tuleta hiljem meelde",
+        "scan-computer": "Käivita turvaskaneering",
+        "close-popup": "Sulge hoiatus",
+        "scan-before-use": "Skaneeri USB-seade",
+        "open-directly": "Ava failid kohe",
+        "cancel-download": "Tühista allalaadimine",
+        "continue-anyway": "Jätka sellegipoolest",
+        "install-patches": "Paigalda uuendused",
+        "schedule-later": "Ajasta hilisemaks",
+        "delete-file": "Kustuta fail",
+        "open-file": "Ava fail, et näha, mida see sisaldab",
+        "multiple-backups": "Loo mitu varukoopiat (arvutis ja pilves)",
+        "only-local-storage": "Salvesta ainult oma arvutisse"
+      },
+      "consequences": {
+        "malware-installed": "Sinu arvuti võis nakatuda pahavaraga.",
+        "system-vulnerable": "Sinu arvuti on selle ohu suhtes endiselt haavatav.",
+        "malware-from-usb": "USB-seadmel olev pahavara võis nakatada sinu arvutit.",
+        "possible-infection": "Sinu arvuti võib nüüd olla pahavarast ohustatud.",
+        "ransomware-executed": "Sinu failid oleksid võinud saada krüpteeritud lunavara poolt.",
+        "data-loss-risk": "Sinu andmed on nüüd haavatavad nende ohtude suhtes."
+      },
+      "scenarios": {
+        "suspicious-email": {
+          "title": "Tundmatu e-kirja manus",
+          "content": "Oled saanud e-kirja teemaga 'Tähtis arve', mis sisaldab failimanust nimega 'arve_andmed.zip'. Sa ei tunne saatja aadressi ega oodanud ühtegi arvet."
+        },
+        "suspicious-file": {
+          "title": "Kahtlane fail leitud",
+          "content": "Oled avastanud kahtlase faili nimega 'ARVE_kiire.exe' oma allalaadimiste kaustas. Fail näib olevat hiljuti alla laaditud, kuid sa ei mäleta selle allalaadimist."
+        },
+        "work-files-backup": {
+          "title": "Tööfailide varundamine",
+          "content": "Sul on vaja salvestada oluline projekt. Kuhu peaksid oma olulised tööfailid turvalisuse tagamiseks salvestama?"
+        },
+        "antivirus-update": {
+          "title": "Viirusetõrje uuendus saadaval",
+          "content": "Sinu viirusetõrje tarkvara teavitab, et saadaval on turvauuendus. Uuendus sisaldab kaitset hiljuti avastatud ohtude eest."
+        },
+        "system-popup": {
+          "title": "Turvahoiatus",
+          "content": "Sinu arvuti on tuvastanud ebatavalise tegevuse, mis võib viidata pahavaranakkusele. Soovitatav on viivitamatult käivitada turvakontroll."
+        },
+        "usb-device": {
+          "title": "USB-seade tuvastatud",
+          "content": "Oled ühendanud USB-seadme, mida kolleeg sinuga jagas ja mis peaks sisaldama tööfaile. Su arvuti küsib, mida soovid selle seadmega teha."
+        },
+        "suspicious-download": {
+          "title": "Hoiatus: Kahtlane allalaadimine",
+          "content": "Üritasid tarkvara alla laadida ja sinu brauser on selle märkinud potentsiaalselt ohtlikuks. Fail pärineb tundmatust allikast."
+        },
+        "security-patches": {
+          "title": "Turvauuendused saadaval",
+          "content": "Sinu operatsioonisüsteemil on olulised turvauuendused valmis installimiseks. Need uuendused parandavad kriitilisi haavatavusi, mida pahavara võiks ära kasutada."
+        }
+      },
+      "results": {
+        "title": "Turvateadlikkuse tulemused",
+        "final-score": "Lõpptulemus",
+        "points": "punkti",
+        "feedback-high": "Tubli töö! Sul on head turvateadlikkuse oskused.",
+        "feedback-medium": "Proovi paremini! Lahendasid mõned ohud hästi, kuid on veel arenguruumi.",
+        "feedback-low": "Peaksid parandama oma turvatavasid, et end pahavara eest paremini kaitsta.",
+        "decisions-title": "Tehtud otsused",
+        "correct-decisions": "Õiged otsused",
+        "system-status": "Süsteemi turvalisus",
+        "antivirus": "Viirusetõrje",
+        "security-patches": "Turvauuendused",
+        "scan-status": "Turvaskaneering",
+        "scan-penalty-title": "Viirusetõrje skaneerimise trahv",
+        "scan-penalty-description": "Sa ei käivitanud viirusetõrje skaneeringut. See on oluline turvatava. Trahv: {points} punkti.",
+        "status-good": "Kaitstud",
+        "status-vulnerable": "Haavatav",
+        "decision-breakdown": "Otsuste ülevaade",
+        "key-takeaways": "Jäta meelde:",
+        "takeaway-1": "Hoia oma tarkvara ja viirusetõrje uuendatuna, et kaitsta end uusimate ohtude eest.",
+        "takeaway-2": "Skanneeri alati väliseid seadmeid ja allalaaditud faile enne nende avamist.",
+        "takeaway-3": "Ole ettevaatlik ootamatute e-kirjade ja linkidega, isegi kui need näivad pärinevat usaldusväärsetest allikatest.",
+        "play-again": "Mängi uuesti"
+      }
+    }
   }
 }

@@ -1,6 +1,732 @@
 {
   "homepage": {
-    "under-construction": "Site under construction",
-    "check-later": "Check back later"
+    "title": "Master Cyber Security Through Play",
+    "description": "Experience real-world scenarios and learn to protect yourself from cyber threats.",
+    "start-scenario": "Start Your First Scenario",
+    "why-title": "Why Threat Academy?",
+    "feature-1-title": "Real-life Scenarios",
+    "feature-1-description": "Face authentic phishing emails, malware infections, and other cyber threats in a safe environment.",
+    "feature-2-title": "Gamified Learning",
+    "feature-2-description": "Earn points, badges, and climb the leaderboard as you improve your cyber security skills.",
+    "feature-3-title": "Internationalized Platform",
+    "feature-3-description": "Our platform is available in multiple languages, including Estonian, to ensure accessibility for a large audience.",
+    "ready-title": "Ready to Boost Your Cyber Security Skills?",
+    "ready-description": "Join other users who have strengthened their defenses against cyber threats.",
+    "create-account": "Join for free",
+    "language-button": "EESTI KEELES / IN ESTONIAN",
+    "view-scenarios": "View Scenarios"
+  },
+  "scenarios-page": {
+    "title": "Scenarios",
+    "progress": "Progress",
+    "scenario-actions": {
+      "start": "Start Scenario",
+      "continue": "Continue Scenario",
+      "review": "Review Scenario"
+    },
+    "scenarios": {
+      "phishing-frenzy": {
+        "title": "Phishing Frenzy",
+        "description": "Identify and handle various types of phishing emails."
+      },
+      "malware-mayhem": {
+        "title": "Malware Mayhem",
+        "description": "Detect and mitigate different types of malware infections."
+      },
+      "password-perils": {
+        "title": "Password Perils",
+        "description": "Create and manage strong, unique passwords for all your accounts."
+      }
+    }
+  },
+  "login": {
+    "benefits-title": "By logging in you will be able to:",
+    "benefits-1": "save your progress",
+    "benefits-2": "access your personal stats",
+    "benefits-3": "participate in leaderboards"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "account": {
+    "username": "Username",
+    "high-scores": "High scores",
+    "profile-title": "Your Profile",
+    "badges-title": "Your Badges",
+    "no-badges": "You haven't earned any badges yet. Play games to earn badges!",
+    "achievements": "Achievements",
+    "game-history": "Game Statistics",
+    "score": "Best Score",
+    "progress": "Progress",
+    "badge-types": {
+      "PROGRESS": {
+        "title": "Progress",
+        "description": "You have completed this scenario successfully"
+      },
+      "SCORE": {
+        "title": "Perfect Score",
+        "description": "You have achieved the maximum score in this scenario"
+      },
+      "LEADERBOARD": {
+        "title": "Leaderboard",
+        "description": "You have achieved a high rank on the leaderboard for this scenario"
+      }
+    },
+    "games": {
+      "PHISHING_FRENZY": "Phishing Frenzy",
+      "MALWARE_MAYHEM": "Malware Mayhem",
+      "PASSWORD_PERILS": "Password Perils"
+    },
+    "no-score": "Not completed yet"
+  },
+  "auth": {
+    "log-in": "Log in",
+    "log-out": "Log out",
+    "logging-out": "Logging out...",
+    "sign-up": "Sign up",
+    "your-account": "Your account"
+  },
+  "nav-bar": {
+    "home": "Home",
+    "scenarios": "Scenarios",
+    "leaderboards": "Leaderboards"
+  },
+  "leaderboards-page": {
+    "title": "Leaderboards",
+    "description": "See how you rank against other players in various scenarios.",
+    "top-players": "Top Players",
+    "your-position": "Your Position",
+    "rank": "Rank",
+    "user": "User",
+    "score": "Score",
+    "not-ranked": "You haven't played this game yet",
+    "user-not-logged-in": "Log in to see your ranking",
+    "empty-leaderboard": "No players have completed this game yet",
+    "games": {
+      "PHISHING_FRENZY": "Phishing Frenzy",
+      "MALWARE_MAYHEM": "Malware Mayhem",
+      "PASSWORD_PERILS": "Password Perils"
+    }
+  },
+  "game-common": {
+    "continue": "Continue",
+    "close-intro": "Close intro",
+    "open-intro": "Open intro"
+  },
+  "notifications": {
+    "badge": {
+      "title": "New badge!",
+      "description": "You have been awarded a new badge in this scenario!",
+      "button": "View Badges"
+    },
+    "highscore": {
+      "title": "New high score!",
+      "description": "You have achieved a new high score!",
+      "button": "View All Scores"
+    }
+  },
+  "PASSWORD_PERILS": {
+    "slide-1": {
+      "title": "Welcome to the Password Perils scenario!",
+      "description": "Here you will learn how to protect your digital life.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "What is Password Security?",
+      "description": "Password security is the practice of protecting your online accounts by using strong, unique passwords. Passwords are often the first line of defense against unauthorized access.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Why is Password Security Important?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Data Breaches: Accounts with common passwords are easy targets for hackers.",
+        "point-2": "Identity Theft: Weak passwords can lead to personal information and your identity being stolen.",
+        "point-3": "Peace of Mind: Protect your privacy and enjoy a safer online experience."
+      }
+    },
+    "slide-4": {
+      "title": "Characteristics of Strong Passwords",
+      "description": "A strong password should:",
+      "bulletPoints": {
+        "point-1": "Compose of least 12 characters, but the longer, the safer",
+        "point-2": "Contain a mix of uppercase and lowercase letters",
+        "point-3": "Contain numbers and special symbols",
+        "point-4": "Avoid commonly used words and phrases"
+      }
+    },
+    "slide-5": {
+      "title": "Introducing Password Managers",
+      "description": "What are Password Managers? Password managers store and encrypt your passwords securely, helping you manage them easily.",
+      "bulletPoints": {}
+    },
+    "slide-6": {
+      "title": "Popular Password Managers",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "LastPass: Offers strong security features and a user-friendly interface.",
+        "point-2": "1Password: Great for families and teams with robust sharing options.",
+        "point-3": "Dashlane: Includes a password health report.",
+        "point-4": "Bitwarden: An open-source option."
+      }
+    },
+    "slide-7": {
+      "title": "Best Practices for Password Management",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Enable two-factor authentication (2FA).",
+        "point-2": "Regularly update passwords.",
+        "point-3": "Use a unique password for each account, or:",
+        "point-4": "Use a password manager to create and manage secure passwords."
+      }
+    },
+    "game": {
+      "accounts": {
+        "banking": {
+          "type": "Banking Account",
+          "description": "Create a highly secure password for your online banking account. This password protects your financial information and should be very strong."
+        },
+        "email": {
+          "type": "Email Account",
+          "description": "Create a password for your email account. This is a critical account as it's often used for password recovery of other accounts."
+        },
+        "social": {
+          "type": "Social Media Account",
+          "description": "Create a password for your social media accounts. While these might seem less important, compromised social media can lead to identity theft or embarrassment."
+        },
+        "work": {
+          "type": "Work Email Account",
+          "description": "Create a password for your work account. This password protects sensitive company information and should be very secure."
+        }
+      },
+      "password-feedback": {
+        "length-short": "Password is too short. Needs at least {minLength} characters.",
+        "length-met": "✓ Length requirement met ({minLength}+ characters)",
+        "length-requirement": "Length: {length} characters (min: {minLength})",
+        "needs-numbers": "Password should contain at least one number.",
+        "has-numbers": "✓ Contains numbers",
+        "contains-numbers": "Contains numbers",
+        "needs-special": "Password should contain at least one special character.",
+        "has-special": "✓ Contains special characters",
+        "contains-special": "Contains special characters",
+        "needs-uppercase": "Password should contain at least one uppercase letter.",
+        "has-uppercase": "✓ Contains uppercase letters",
+        "contains-uppercase": "Contains uppercase letters",
+        "needs-lowercase": "Password should contain at least one lowercase letter.",
+        "has-lowercase": "✓ Contains lowercase letters",
+        "contains-lowercase": "Contains lowercase letters",
+        "extra-length": "Extra length bonus: +{extra} characters",
+        "common-pattern": "Password contains common patterns that are easy to guess.",
+        "reuse-warning": "SECURITY RISK: Password reused: {accounts} ({points} points)",
+        "unknown-account": "Unknown Account"
+      },
+      "password-strength": {
+        "very-weak": "Very Weak",
+        "weak": "Weak",
+        "moderate": "Moderate",
+        "strong": "Strong",
+        "very-strong": "Very Strong"
+      },
+      "challenge": {
+        "title": "Challenge {current} of {total}",
+        "create-password": "Create a password:",
+        "password-placeholder": "Enter password here",
+        "show": "Show",
+        "hide": "Hide",
+        "back": "Back",
+        "submit": "Submit Password",
+        "complete": "Complete"
+      },
+      "results": {
+        "title": "Password Security Results",
+        "final-score": "Final Score:",
+        "points": "points",
+        "feedback-low": "Try harder next time!",
+        "feedback-medium": "Average result.",
+        "feedback-high": "Good work!",
+        "password": "Password:",
+        "strength": "Strength:",
+        "improvements": "Improvements:",
+        "play-again": "Play Again",
+        "none": "None"
+      }
+    }
+  },
+  "PHISHING_FRENZY": {
+    "slide-1": {
+      "title": "Welcome to the Phishing Frenzy scenario!",
+      "description": "Learn how to identify and avoid phishing emails.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "What is Phishing?",
+      "description": "Phishing is a fraudulent attempt to obtain sensitive information by disguising as a trustworthy entity in electronic communications.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Why is Phishing a Threat?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Financial Loss: Victims can lose money directly or unknowingly give access to their accounts.",
+        "point-2": "Identity Theft: Personal information can be stolen and used for fraud.",
+        "point-3": "Company Reputation: Phishing attacks can damage the trust customers have in a company."
+      }
+    },
+    "slide-4": {
+      "title": "Common Signs of Phishing Emails",
+      "description": "Look out for these indicators of a phishing attempt:",
+      "bulletPoints": {
+        "point-1": "Generic Greetings: Emails that start with \"Dear Customer\" instead of your name.",
+        "point-2": "Urgent Requests: Messages urging immediate action, often with threats.",
+        "point-3": "Suspicious Links: Hover over links to see if they lead to legitimate websites.",
+        "point-4": "Poor Grammar: Many phishing emails contain misspellings or grammatical errors."
+      }
+    },
+    "slide-5": {
+      "title": "What to Do if You Receive a Phishing Email?",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Do Not Click Links: Avoid clicking any links or downloading attachments.",
+        "point-2": "Verify the Sender: Contact the entity directly through official channels.",
+        "point-3": "Report the Email: Use your email service's tools to report phishing."
+      }
+    },
+    "slide-6": {
+      "title": "Phishing Prevention Tips",
+      "description": "Implement these techniques to stay safe:",
+      "bulletPoints": {
+        "point-1": "Use Email Filters: Set up spam filters to catch potential phishing attempts.",
+        "point-2": "Educate Yourself and Others: Stay informed about new phishing tactics.",
+        "point-3": "Keep Software Updated: Regular updates can close vulnerabilities.",
+        "point-4": "Use Two-Factor Authentication (2FA): Add an extra layer of security to your accounts."
+      }
+    },
+    "slide-7": {
+      "title": "Final Thoughts on Phishing",
+      "description": "Always remain vigilant and critically assess emails before taking action.",
+      "bulletPoints": {}
+    },
+    "game": {
+      "challenge": {
+        "title": "Challenge {current} of {total}",
+        "score": "Score",
+        "question": "Is this email legitimate or phishing?",
+        "legitimate": "Legitimate",
+        "phishing": "Phishing",
+        "next": "Next"
+      },
+      "email": {
+        "from": "From",
+        "subject": "Subject",
+        "date": "Today, 10:45 AM"
+      },
+      "feedback": {
+        "correct-identification": "Correct! Good job identifying this email.",
+        "incorrect-identification": "Incorrect. Let's learn why this was wrong.",
+        "was-phishing": "This email was a phishing attempt.",
+        "was-legitimate": "This email was legitimate.",
+        "indicators": "Phishing indicators",
+        "legitimate-indicators": "Legitimacy indicators",
+        "generic-greeting": "Generic greeting instead of your name",
+        "urgent-action": "Creates false urgency",
+        "suspicious-link": "Contains suspicious links",
+        "threatening-language": "Uses threatening language",
+        "personal-greeting": "Personal greeting with your name",
+        "expected-context": "References expected business context",
+        "valid-sender": "Email comes from a known contact",
+        "no-urgent-request": "No urgent or unusual requests",
+        "unexpected-reward": "Offers an unexpected reward",
+        "too-good-true": "The offer seems too good to be true",
+        "suspicious-sender": "Email address doesn't match company domain",
+        "asking-personal-info": "Requests sensitive personal information",
+        "credential-request": "Asks for your username and password",
+        "order-number": "Contains correct order information",
+        "no-personal-info-request": "Doesn't ask for sensitive information",
+        "contactable-sender": "Provides legitimate contact information",
+        "unusual-request": "Makes an unusual request",
+        "account-details": "Contains accurate account details",
+        "clear-next-steps": "Provides clear, non-urgent next steps",
+        "suspicious-attachment": "Contains suspicious attachment",
+        "typos-grammar-errors": "Contains multiple grammar or spelling errors"
+      },
+      "quiz": {
+        "title": "Security Knowledge Check",
+        "description": "Answer this question to test your knowledge about email security.",
+        "progress": "Question {current} of {total}",
+        "correct-answer": "Correct answer!",
+        "incorrect-answer": "Not quite right.",
+        "quiz-question-1": "What should you do if you're unsure whether an email is phishing?",
+        "quiz-q1-option-a": "Open any links to check if they're safe",
+        "quiz-q1-option-b": "Reply directly to ask if it's legitimate",
+        "quiz-q1-option-c": "Contact the supposed sender through a known, official channel",
+        "quiz-q1-option-d": "Download and scan any attachments with antivirus",
+        "quiz-q1-explanation": "Always verify through official channels (company website, phone number you know is legitimate). Never click suspicious links or download attachments from emails you're unsure about.",
+        "quiz-question-2": "Which of these is NOT typically a sign of a phishing email?",
+        "quiz-q2-option-a": "Urgent call to action",
+        "quiz-q2-option-b": "Personal greeting with your correct name",
+        "quiz-q2-option-c": "Misspelled company name",
+        "quiz-q2-option-d": "Request for password or personal information",
+        "quiz-q2-explanation": "Personalized greetings (using your correct name) are typically a sign of legitimate emails, although sophisticated phishing can include this too. Always check multiple indicators.",
+        "quiz-question-3": "What should you check when receiving an unexpected email with a link?",
+        "quiz-q3-option-a": "Hover over the link to see the actual destination URL before clicking",
+        "quiz-q3-option-b": "Click the link in incognito mode",
+        "quiz-q3-option-c": "Reply to the email asking if it's legitimate",
+        "quiz-q3-option-d": "Open the link on your phone instead of your computer",
+        "quiz-q3-explanation": "Always hover over links to see their actual destination before clicking. This helps you identify if the link leads to a suspicious or unexpected website.",
+        "quiz-question-4": "Which of these is considered a sign of a legitimate email?",
+        "quiz-q4-option-a": "Email requesting immediate action to prevent account closure",
+        "quiz-q4-option-b": "Sender's email address from a free provider like gmail.com",
+        "quiz-q4-option-c": "Consistent branding and accurate contact information",
+        "quiz-q4-option-d": "Multiple recipients in the CC field you don't recognize",
+        "quiz-q4-explanation": "Legitimate emails typically maintain consistent branding with the company they claim to be from and include accurate contact information.",
+        "quiz-question-5": "Which security practice provides the best protection against phishing attempts?",
+        "quiz-q5-option-a": "Only using your personal computer for email",
+        "quiz-q5-option-b": "Implementing multiple security layers including email filtering, collecting additional information, and using multifactor authentication",
+        "quiz-q5-option-c": "Changing passwords every week",
+        "quiz-q5-option-d": "Never clicking on any links in emails",
+        "quiz-q5-option-e": "Only checking email on secure networks",
+        "quiz-q5-explanation": "A layered security approach combining technical solutions with regular user education provides the most effective protection against phishing attacks.",
+        "quiz-question-6": "What should you do if you suspect you've fallen for a phishing attack?",
+        "quiz-q6-option-a": "Immediately change passwords and notify your IT security team",
+        "quiz-q6-option-b": "Delete the email to remove the threat",
+        "quiz-q6-option-c": "Ignore it if no immediate problems occur",
+        "quiz-q6-option-d": "Reply to the sender to confirm if it was legitimate",
+        "quiz-q6-option-e": "Only worry if financial information was shared",
+        "quiz-q6-explanation": "If you suspect you've fallen for a phishing attack, immediately change compromised passwords and notify your IT security team so they can monitor for suspicious activity and take appropriate actions."
+      },
+      "emails": {
+        "bank-update": {
+          "sender-bank-update": "security-alerts@bankupdates.com",
+          "subject-bank-update": "URGENT: Your Bank Account Has Been Suspended",
+          "content-bank-update": "Dear Valued Customer,\n\nOur security team has detected unusual activity on your bank account. Your account has been SUSPENDED to prevent unauthorized transactions.\n\nTo reactivate your account, please click the link below and verify your details within 24 HOURS or your account will be permanently closed:\n\n[VERIFY ACCOUNT NOW]\n\nFailing to verify will result in permanent account termination.\n\nSincerely,\nAccount Security Team"
+        },
+        "colleague-share": {
+          "sender-colleague-share": "mark.johnson@yourcompany.com",
+          "subject-colleague-share": "Minutes from Yesterday's Meeting",
+          "content-colleague-share": "Hi Alex,\n\nHere are the meeting minutes from yesterday's team discussion as I promised. Please review them and let me know if you'd like to add anything before I send them to the whole team.\n\nThe presentation went really well - nice job on those sales figures!\n\nTalk to you later,\nMark"
+        },
+        "prize-winner": {
+          "sender-prize-winner": "claims@winnerlottery.net",
+          "subject-prize-winner": "CONGRATULATIONS! You've WON $5,000,000.00!",
+          "content-prize-winner": "CONGRATULATIONS LUCKY WINNER!!!\n\nYour email has been randomly selected as the winner of our INTERNATIONAL LOTTERY with a grand prize of $5,000,000.00 (FIVE MILLION DOLLARS)!!!\n\nTo claim your prize, please reply with the following information:\n- Full name\n- Home address\n- Phone number\n- Copy of ID/passport\n- Bank account details for transfer\n\nREPLY IMMEDIATELY as unclaimed prizes expire in 48 HOURS!!!\n\nLottery Commission International"
+        },
+        "it-support": {
+          "sender-it-support": "it-help@techsupport-dept.com",
+          "subject-it-support": "Action Required: Your Password Will Expire Today",
+          "content-it-support": "Dear User,\n\nThis is an automated message from IT Support. Your system password will expire today.\n\nTo avoid losing access to company resources, please update your password immediately by clicking the link below:\n\n[UPDATE PASSWORD]\n\nYou will need to enter your current username and password, then create a new password.\n\nThanks,\nIT Support Desk"
+        },
+        "shipping-update": {
+          "sender-shipping-update": "orders@amazon.com",
+          "subject-shipping-update": "Your Order #A28752 Has Shipped",
+          "content-shipping-update": "Hello Alex,\n\nGood news! Your recent Amazon order #A28752 has shipped and is on its way.\n\nEstimated delivery: June 10, 2023\n\nOrder Summary:\n- Bluetooth Headphones\n- Phone Charger\n\nTrack your package: [Track Package]\n\nIf you have questions about your order, please visit our Help Center at amazon.com/help.\n\nThank you for shopping with us!\n\nThe Amazon Team"
+        },
+        "ceo-request": {
+          "sender-ceo-request": "ceo.james.smith@company-mgmt.net",
+          "subject-ceo-request": "Urgent Request - Need Assistance Now",
+          "content-ceo-request": "Hi,\n\nI'm in a confidential meeting and need you to help me urgently. I need to send gift cards to some important clients as a surprise, but can't do it from my phone.\n\nCould you purchase 5 x $100 Apple gift cards and email me the codes ASAP? I'll reimburse you today.\n\nThis is time-sensitive, please keep this confidential and confirm you can help right away.\n\nJames Smith\nCEO"
+        },
+        "subscription-renewal": {
+          "sender-subscription-renewal": "billing@netflix.com",
+          "subject-subscription-renewal": "Netflix: Your Monthly Subscription Renewal",
+          "content-subscription-renewal": "Hi Alex,\n\nYour Netflix monthly subscription will renew automatically on June 15, 2023.\n\nSubscription details:\n- Plan: Standard HD\n- Monthly charge: $13.99\n- Payment method: Visa ending in 4321\n\nIf you'd like to review or make changes to your account, please sign in at netflix.com.\n\nThank you for being a Netflix member!\n\nThe Netflix Team\ncustomerservice@netflix.com"
+        },
+        "cloud-storage": {
+          "sender-cloud-storage": "file-share@googledrive.service-alert.com",
+          "subject-cloud-storage": "New Shared Document Requires Urgent Review",
+          "content-cloud-storage": "Hello,\n\nA document titled \"Company_Financial_Report_2023.docx\" has been shared with you on Google Drive.\n\nThe document requires your urgent review and approval within 2 hours.\n\nTo access the document, please download the attachment or click here:\n\n[REVIEW DOCUMENT]\n\nPlease login with your corporate Google account to view this secure document.\n\nGoogle Drive Team"
+        },
+        "invoice-payment": {
+          "sender-invoice-payment": "payments@finance-invoices.com",
+          "subject-invoice-payment": "URGENT: Your invoice requires immediate payment!",
+          "content-invoice-payment": "Dear company accountant,\n\nThis notification is being sent to inform you of an unpaid invoice #INV-29875. Your payment due date is PAST DUE and your account has been marked as DELINQUENT.\n\nPay now to avoid additional late fees and legal issues:\n\nInvoice amount: 1,289.99 €\nDue date: 3 days ago\n\nTo make a payment, open the attached invoice or click here:\n\n[PAY INVOICE]\n\nNotice: Your services will be suspended within 24 hours if payment is not received.\n\nFinance Department"
+        },
+        "job-offer": {
+          "sender-job-offer": "recruitment@career-opportunity.net",
+          "subject-job-offer": "URGENT: Exclusive job offer with high salary!",
+          "content-job-offer": "Hello future colleague,\n\nWe ARE PLEASED to announce that we have viewed your LinkedIn profile and would like to offer you an IMMEDIATE position in our international company!\n\nOffer:\n- Position: Senior management role\n- Salary: 15,000 € monthly + bonuses\n- Work location: Remote / Your choice\n- Requirements: NO previous experience needed, training provided on the job\n\nTo get started, we need the following:\n- Complete CV\n- Copy of ID card or passport\n- Bank account details for salary payment\n\nCLICK HERE TO CONFIRM YOUR INTEREST AND START IMMEDIATELY!\n\nDON'T DELAY YOUR RESPONSE, these positions fill quickly!\n\nBest regards,\nHR Department"
+        },
+        "tech-newsletter": {
+          "sender-tech-newsletter": "newsletter@tech-news.net",
+          "subject-tech-newsletter": "Tech News weekly newsletter: Latest innovations",
+          "content-tech-newsletter": "Hello Alexander,\n\nThank you for being a Tech News newsletter subscriber. Here are this week's most interesting technology news:\n\n1. Apple updated their MacBook series - read the overview\n2. New AI tools make image processing easier\n3. Top 5 cybersecurity trends in 2023\n\nWe also recommend our newest article titled \"How to protect your digital identity\" - read it here.\n\nFor subscription-related questions, please contact us at support@tech-news.net\n\nHappy reading!\nTech-News.net Editorial Team\n\n[Click here to unsubscribe]"
+        },
+        "password-reset": {
+          "sender-password-reset": "security@microsft-support.com",
+          "subject-password-reset": "YOUR ACCOUNT ACCESS EXPIRING - Password update required",
+          "content-password-reset": "Dear user,\n\nOur automated system monitoring has detected that your Microsoft account password will expire within 24 hours.\n\nWE MAY TERMINATE YOUR ACCESS to all Microsoft platforms if the password is not updated promptly.\n\nClick the button below to verify your identity and set a new secure password:\n\n[UPDATE YOUR PASSWORD NOW]\n\nSome of our associated services, such as OneDrive, Outlook, and Teams may already become inaccessible.\n\nMicrosoft Security Team\nSupport-ID: MS29781"
+        },
+        "calendar-invite": {
+          "sender-calendar-invite": "christine.roberts@yourcompany.com",
+          "subject-calendar-invite": "Meeting Invitation: Quarterly Sales Review - Mon, June 12",
+          "content-calendar-invite": "Hello Alexander,\n\nHope you're doing well. I would like to invite you to our quarterly sales review meeting, which will take place on Monday, June 12 from 2:00-3:30 PM.\n\nLocation: Conference Room A or via Teams\n\nAgenda:\n1. Q2 results overview\n2. Analysis of top three client cases\n3. Setting Q3 goals\n\nPlease let me know if you can attend so I can update the participant list.\n\nBest wishes,\nChristine Roberts\nSales Manager\nPhone: 555-123-4567"
+        },
+        "tax-refund": {
+          "sender-tax-refund": "refunds@tax-revenue.gov",
+          "subject-tax-refund": "NOTICE: Your tax refund has been approved",
+          "content-tax-refund": "Internal Revenue Service Notice\n\nDear Taxpayer,\n\nWe inform you that you are entitled to receive a tax refund of €847.23 based on your previous year's tax return.\n\nTo process your refund payment, you must confirm your bank account details within 48 hours to avoid delays.\n\n[CONFIRM YOUR REFUND HERE]\n\nClick the link above and enter your:\n- Social Security Number\n- Bank account number\n- Online banking password (for verification only)\n\nThank you for your cooperation.\n\nInternal Revenue Service\nCustomer Service"
+        },
+        "social-connection": {
+          "sender-social-connection": "notifications@linkedin.com",
+          "subject-social-connection": "Martin Kent wants to connect on LinkedIn",
+          "content-social-connection": "Hello Alexander,\n\nMartin Kent (Sales Manager at TechSolutions Ltd) wants to add you to their professional network on LinkedIn.\n\nMessage from Martin:\n\"Hello Alexander! I noticed we work in similar fields and think we might have interesting collaboration opportunities. It would be great to connect.\"\n\n[CONFIRM CONNECTION]   [VIEW PROFILE]\n\nUsing LinkedIn is easier when your network is larger. Similar interests and contacts can open new opportunities.\n\nRegards,\nYour LinkedIn Team"
+        },
+        "security-alert": {
+          "sender-security-alert": "security@google.com",
+          "subject-security-alert": "Google Security Alert: New sign-in to your account",
+          "content-security-alert": "Google Security Alert\n\nHello Alexander,\n\nWe recently detected a new sign-in to your Google account.\n\nNew sign-in:\nDate: June 5, 2023, 3:47 PM\nDevice: Windows PC\nLocation: London, UK (your usual location)\nBrowser: Chrome\n\nIf this was you, no action is needed.\n\nIf this was NOT you, someone else may have access to your account. To protect yourself:\n\n[CHECK ACTIVITY]\n\nThank you for keeping your account secure.\n\nGoogle Security Team"
+        }
+      },
+      "results": {
+        "title": "Phishing Detection Results",
+        "final-score": "Final Score",
+        "points": "points",
+        "feedback-low": "You need more practice to spot phishing attempts safely.",
+        "feedback-medium": "Your phishing detection skills are improving!",
+        "feedback-high": "Excellent work! You're a phishing detection expert!",
+        "email-performance": "Email Identification",
+        "emails-identified": "Emails Correctly Identified",
+        "identification-accuracy": "Accuracy",
+        "quiz-performance": "Security Knowledge",
+        "questions-correct": "Questions Answered Correctly",
+        "quiz-accuracy": "Quiz Accuracy",
+        "key-takeaways": "Remember these key takeaways:",
+        "takeaway-1": "Always verify suspicious requests through official channels.",
+        "takeaway-2": "Check sender email addresses carefully - they may look similar to legitimate ones but contain slight differences.",
+        "takeaway-3": "Be wary of urgent requests or unexpected rewards - these are common phishing tactics.",
+        "play-again": "Play Again"
+      }
+    }
+  },
+  "MALWARE_MAYHEM": {
+    "slide-1": {
+      "title": "Welcome to the Malware Mayhem scenario!",
+      "description": "Learn how to identify and protect yourself from malware.",
+      "bulletPoints": {}
+    },
+    "slide-2": {
+      "title": "What is Malware?",
+      "description": "Malware, short for malicious software, is any software intentionally designed to cause damage to a computer, server, or network.",
+      "bulletPoints": {}
+    },
+    "slide-3": {
+      "title": "Types of Malware",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Viruses: Programs that replicate themselves and spread to other files.",
+        "point-2": "Worms: Similar to viruses, but can spread without the computer user interacting with the system.",
+        "point-3": "Trojan Horses: Disguised as legitimate software to trick users into running them.",
+        "point-4": "Ransomware: Locks or encrypts files and demands a ransom for getting back access."
+      }
+    },
+    "slide-4": {
+      "title": "Signs Your Device May Be Infected",
+      "description": "Look for these indicators of malware infection:",
+      "bulletPoints": {
+        "point-1": "Slow Performance: Computer or device becoming increasingly slow.",
+        "point-2": "Pop-up Ads: Increased number of ads appearing unexpectedly.",
+        "point-3": "Unauthorized Activities: Unexplained purchases or account changes."
+      }
+    },
+    "slide-5": {
+      "title": "How to Protect Yourself from Malware",
+      "description": "",
+      "bulletPoints": {
+        "point-1": "Keep Software Updated: Regularly update your operating system and applications.",
+        "point-2": "Be Cautious with Downloads: Only download software from trusted sources.",
+        "point-3": "While built-in antivirus is usually enough, you still need to be smart, careful, and aware by:",
+        "point-4": "not visiting shady websites",
+        "point-5": "not downloading unsolicited files",
+        "point-6": "not clicking links in emails or social media messages"
+      }
+    },
+    "slide-6": {
+      "title": "What to Do if You Suspect Malware?",
+      "description": "Take these immediate actions:",
+      "bulletPoints": {
+        "point-1": "Disconnect from the Internet: Prevent further damage and data theft.",
+        "point-2": "Run a Full System Scan: Use your operating system or another antivirus to check for malware.",
+        "point-3": "Change Passwords: Update passwords for your accounts as a precaution.",
+        "point-4": "Seek Professional Help: Consult with an expert if needed."
+      }
+    },
+    "slide-7": {
+      "title": "Final Thoughts on Malware",
+      "description": "Stay informed and vigilant to protect your devices and personal information.",
+      "bulletPoints": {}
+    },
+    "game": {
+      "computer-title": "My Computer",
+      "current-time": "Time",
+      "score": "Score",
+      "scenario": "Completed actions",
+      "instructions": "Make safe decisions and protect your computer from malware",
+      "complete-scenario": "Complete Scenario",
+      "desktop": {
+        "email": "Email",
+        "browser": "Browser",
+        "antivirus": "Antivirus",
+        "files": "Files",
+        "notifications": "Notifications"
+      },
+      "email": {
+        "title": "Email Application",
+        "from": "From",
+        "subject": "Subject",
+        "no-emails": "No unread emails"
+      },
+      "browser": {
+        "title": "Web Browser",
+        "address": "Address",
+        "no-activity": "No current browser activity"
+      },
+      "antivirus": {
+        "title": "Antivirus Protection",
+        "name": "SecureShield Antivirus",
+        "status": "Status",
+        "status-updated": "Up to date",
+        "status-outdated": "Update required",
+        "last-scan": "Last scan",
+        "never": "Never",
+        "recently": "Recently",
+        "quick-scan": "Run Quick Scan",
+        "already-updated": "Already up to date",
+        "update": "Update Antivirus",
+        "settings": "Antivirus Settings",
+        "threat-trojan": "Trojan detected and removed",
+        "threat-adware": "Adware detected and removed",
+        "threat-ransomware": "Ransomware detected and removed"
+      },
+      "notifications": {
+        "title": "Notifications",
+        "no-notifications": "No new notifications"
+      },
+      "files": {
+        "title": "File Explorer",
+        "description": "Select a folder to explore",
+        "documents": "Documents",
+        "downloads": "Downloads",
+        "pictures": "Pictures",
+        "work-files": "Work Files"
+      },
+      "popup": {
+        "time-left": "Time left",
+        "seconds": "seconds"
+      },
+      "common": {
+        "close": "Close",
+        "settings": "Settings"
+      },
+      "feedback": {
+        "correct-title": "Good Choice!",
+        "incorrect-title": "Not the best choice",
+        "scan-complete": "Scan complete! No threats detected.",
+        "correct-phishing-report": "Excellent! You correctly identified and reported an attempt to spread malware. This helps protect yourself and others.",
+        "clicked-dangerous-link": "You clicked on a suspicious link which could have led to malware being installed on your system.",
+        "ignored-threat": "You ignored a potential security threat. Always report suspicious emails to your IT department.",
+        "antivirus-updated": "Good job! Keeping your antivirus up to date is essential for protecting against the latest threats.",
+        "update-postponed": "Postponing updates leaves your system vulnerable to known security threats that could have been patched.",
+        "scan-started": "Smart move! Running a security scan can help detect and remove malware from your system.",
+        "ignored-warning": "Ignoring security warnings can leave your system vulnerable to active threats.",
+        "usb-scanned": "Excellent! Always scan external devices before accessing their files to prevent malware infections.",
+        "opened-unsafe-usb": "Opening files from an unscanned USB drive is risky. Malware can spread this way without warning signs.",
+        "download-cancelled": "Good decision! The file could have contained malware disguised as legitimate software.",
+        "downloaded-unsafe-file": "You downloaded a file from an untrusted source which could contain malware.",
+        "patches-installed": "Great job! Installing security patches protects your system from known vulnerabilities.",
+        "patches-postponed": "Delaying security patches leaves your system vulnerable to exploits that could have been prevented.",
+        "popup-timeout": "You didn't respond to the security alert in time. When security warnings appear, it's important to address them promptly to prevent potential threats.",
+        "file-deleted": "You've safely removed the potentially malicious file!",
+        "opened-malicious-file": "You've executed a malicious file that contained ransomware!",
+        "good-backup-strategy": "Excellent choice! Creating redundant backups ensures your data is protected against various threats.",
+        "poor-backup-strategy": "Storing files only locally puts them at risk of loss due to hardware failure and malware attacks.",
+        "scan-threat-found": "{threat}! Threat has been quarantined."
+      },
+      "actions": {
+        "delete-email": "Delete email",
+        "open-link": "Open the file to see if it is important",
+        "ignore-email": "Ignore email",
+        "update-now": "Update now",
+        "remind-later": "Remind me later",
+        "scan-computer": "Run security scan",
+        "close-popup": "Close warning",
+        "scan-before-use": "Scan USB drive",
+        "open-directly": "Open files directly",
+        "cancel-download": "Cancel download",
+        "continue-anyway": "Continue anyway",
+        "install-patches": "Install patches",
+        "schedule-later": "Schedule for later",
+        "delete-file": "Delete the file",
+        "open-file": "Open the file to see what it contains",
+        "multiple-backups": "Create multiple backups (saved on your computer and the internet)",
+        "only-local-storage": "Save only on your computer"
+      },
+      "consequences": {
+        "malware-installed": "Malware was installed on your system.",
+        "system-vulnerable": "Your system remains vulnerable to this threat.",
+        "malware-from-usb": "Malware from the USB drive could have infected your system.",
+        "possible-infection": "Your system could have been compromised with malware.",
+        "ransomware-executed": "Your files could have been encrypted by ransomware.",
+        "data-loss-risk": "Your data could now be vulnerable to loss."
+      },
+      "scenarios": {
+        "suspicious-email": {
+          "title": "Unknown Email Attachment",
+          "content": "You've received an email with the subject 'Important Invoice' containing a file attachment named 'invoice_details.zip'. You don't recognize the sender's address and weren't expecting any invoices."
+        },
+        "antivirus-update": {
+          "title": "Antivirus Update Available",
+          "content": "Your antivirus software is notifying you that a new security update is available. The update includes protection against recently discovered threats."
+        },
+        "system-popup": {
+          "title": "Security Warning",
+          "content": "Your system has detected unusual activity that may indicate a malware infection. It's recommended to run a security scan immediately."
+        },
+        "usb-device": {
+          "title": "USB Device Detected",
+          "content": "You've plugged in a USB drive that a colleague shared with you containing work files. Your computer is asking what you want to do with the device."
+        },
+        "suspicious-download": {
+          "title": "Warning: Suspicious Download",
+          "content": "You attempted to download software and your browser has flagged it as potentially harmful. The file is from an unknown publisher."
+        },
+        "security-patches": {
+          "title": "Security Updates Available",
+          "content": "Your operating system has important security updates ready to install. These patches fix critical vulnerabilities that could be exploited by malware."
+        },
+        "suspicious-file": {
+          "title": "Suspicious File Found",
+          "content": "You've discovered a suspicious file named 'INVOICE_urgent.exe' in your downloads folder. The file appears to have been downloaded recently but you don't remember downloading it."
+        },
+        "work-files-backup": {
+          "title": "Work Files Backup",
+          "content": "You need to save an important project. Where should you store your critical work files for maximum security?"
+        }
+      },
+      "results": {
+        "title": "Security Performance Results",
+        "final-score": "Final Score",
+        "points": "points",
+        "feedback-high": "Good work! You have great security awareness skills.",
+        "feedback-medium": "Practice some more! You handled some threats well, but there's room for improvement.",
+        "feedback-low": "You need to improve your security practices to better protect yourself from malware.",
+        "decisions-title": "Decision Performance",
+        "correct-decisions": "Correct Decisions",
+        "system-status": "System Security Status",
+        "antivirus": "Antivirus",
+        "security-patches": "Security Patches",
+        "scan-status": "Security Scan",
+        "scan-penalty-title": "Antivirus Scan Penalty",
+        "scan-penalty-description": "You didn't run an antivirus scan. This is a critical security practice. Penalty: {points} points.",
+        "status-good": "Protected",
+        "status-vulnerable": "Vulnerable",
+        "decision-breakdown": "Decision Breakdown",
+        "key-takeaways": "Key Takeaways",
+        "takeaway-1": "Keep your software and antivirus updated to protect against the latest threats.",
+        "takeaway-2": "Always scan external devices and downloaded files before accessing them.",
+        "takeaway-3": "Be cautious with unexpected emails and links, even if they appear to be from trusted sources.",
+        "play-again": "Play Again"
+      }
+    }
   }
 }
