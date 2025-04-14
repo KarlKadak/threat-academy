@@ -7,14 +7,13 @@ import { currentUser } from "@clerk/nextjs/server";
 
 export const handleProgressChangeAction = async (
   game: Game,
-  progress: number,
-  introSlidesCount?: number
+  progress: number
 ): Promise<void> => {
   const user = await currentUser();
   if (!user) {
     throw new Error("User not found");
   }
-  await handleProgressChangeCmd(game, progress, introSlidesCount);
+  await handleProgressChangeCmd(game, progress);
 };
 
 export const updateGameStateAction = async (

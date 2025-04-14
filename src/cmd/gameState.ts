@@ -16,6 +16,7 @@ import { UpdateGameStateActionResponse } from "@/types/game";
 import { currentUser } from "@clerk/nextjs/server";
 import { addBadgeCmd } from "./badge";
 import { getGameAssets } from "@/gameAssets/getGameAssets";
+import { validateGameStateUpdate } from "./validation";
 
 export const getGameStateCmd = async (
   game: Game
@@ -37,11 +38,15 @@ export const getGameStateCmd = async (
 
 export const handleProgressChangeCmd = async (
   game: Game,
-  progress: number,
-  introSlidesCount?: number
+  progress: number
 ): Promise<void> => {
+  validateGameStateUpdate(game, progress);
+  const { introSlides } = getGameAssets(game);
   const savedProgress = await getGameStateCmd(game);
-  if (introSlidesCount && savedProgress.currentProgress >= introSlidesCount) {
+  if (
+    introSlides.length !== 0 &&
+    savedProgress.currentProgress >= introSlides.length
+  ) {
     return;
   }
   await updateProgressDb(savedProgress.userId, game, progress);
@@ -57,6 +62,7 @@ export const updateGameStateCmd = async (
   if (!user) {
     throw new Error("User not found");
   }
+  validateGameStateUpdate(game, progress, score);
   const results: UpdateGameStateActionResponse = {};
   const highScore = (
     await updateGameStateDb(user.id, game, gameState, progress)
