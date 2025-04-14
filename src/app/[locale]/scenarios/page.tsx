@@ -23,7 +23,7 @@ type Scenario = {
   title: string;
   description: string;
   icon: React.ReactNode;
-  difficulty: "easy" | "medium" | "hard";
+  lengthMinutes: number;
   progress: number;
 };
 
@@ -37,7 +37,7 @@ const getScenarios = async (
       title: t("scenarios.PHISHING_FRENZY.title"),
       description: t("scenarios.PHISHING_FRENZY.description"),
       icon: <Mail className="w-8 h-8" />,
-      difficulty: "easy",
+      lengthMinutes: 10,
       progress:
         gameStates.find((gameState) => gameState.game === "PHISHING_FRENZY")
           ?.currentProgress ?? 0,
@@ -47,7 +47,7 @@ const getScenarios = async (
       title: t("scenarios.malware-mayhem.title"),
       description: t("scenarios.malware-mayhem.description"),
       icon: <WormIcon className="w-8 h-8" />,
-      difficulty: "medium",
+      lengthMinutes: 10,
       progress:
         gameStates.find((gameState) => gameState.game === "MALWARE_MAYHEM")
           ?.currentProgress ?? 0,
@@ -57,7 +57,7 @@ const getScenarios = async (
       title: t("scenarios.PASSWORD_PERILS.title"),
       description: t("scenarios.PASSWORD_PERILS.description"),
       icon: <Lock className="w-8 h-8" />,
-      difficulty: "easy",
+      lengthMinutes: 5,
       progress:
         gameStates.find((gameState) => gameState.game === "PASSWORD_PERILS")
           ?.currentProgress ?? 0,
@@ -137,14 +137,14 @@ const ScenarioCard: FC<ScenarioCardProps> = async ({
             </div>
             <Badge
               className={`${
-                scenario.difficulty === "easy"
+                scenario.lengthMinutes <= 5
                   ? "bg-yellow-500/80 text-white"
-                  : scenario.difficulty === "medium"
+                  : scenario.lengthMinutes <= 10
                   ? "bg-orange-500/80 text-white"
                   : "bg-red-500/80 text-white"
               } text-shadow-black text-sm text-shadow-xs/50`}
             >
-              {t(`difficulty.${scenario.difficulty}`)}
+              {scenario.lengthMinutes} min
             </Badge>
           </div>
           <CardDescription>{scenario.description}</CardDescription>

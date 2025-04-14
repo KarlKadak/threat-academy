@@ -18,11 +18,6 @@
   },
   "scenarios-page": {
     "title": "Situatsioonid",
-    "difficulty": {
-      "easy": "Lihtne",
-      "medium": "Keskmine",
-      "hard": "Raske"
-    },
     "progress": "Läbitud:",
     "scenario-actions": {
       "start": "Alusta",
