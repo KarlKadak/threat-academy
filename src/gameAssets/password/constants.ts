@@ -1,6 +1,7 @@
 import { IntroSlide } from "@/types/game";
 
 export const passwordPerilsGameProgressMax = 5;
+export const passwordPerilsScoreMax = 240;
 
 export const passwordPerilsIntroSlides: IntroSlide[] = [
   {

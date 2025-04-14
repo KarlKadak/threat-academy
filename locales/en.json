@@ -18,11 +18,6 @@
   },
   "scenarios-page": {
     "title": "Scenarios",
-    "difficulty": {
-      "easy": "Easy",
-      "medium": "Medium",
-      "hard": "Hard"
-    },
     "progress": "Progress",
     "scenario-actions": {
       "start": "Start Scenario",

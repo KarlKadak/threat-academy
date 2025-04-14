@@ -1,4 +1,5 @@
-import { JSX } from "react";
+import { Game } from "@/db/schema";
+import { FC, JSX } from "react";
 
 export type IntroSlideData = {
   translationNamespace: string;
@@ -15,4 +16,18 @@ export type IntroSlide = IntroSlideData | IntroSlideContent;
 export type UpdateGameStateActionResponse = {
   achievedHighScore?: boolean;
   achievedBadge?: boolean;
+};
+
+export type GameEnginePropsBase<T> = {
+  initialGameState?: T;
+};
+
+export type GameAssets = {
+  game: Game;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  engine: FC<GameEnginePropsBase<any>>;
+  introSlides: IntroSlide[];
+  gameProgressMax: number;
+  scoreMax: number;
+  customProgressBadgeThreshold?: number;
 };

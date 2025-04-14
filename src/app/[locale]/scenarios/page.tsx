@@ -16,27 +16,15 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FC } from "react";
 import { getUserWithGameStatesCmd } from "@/cmd/user";
 import { GameStateSelectResult } from "@/db/schema";
-import {
-  passwordPerilsGameProgressMax,
-  passwordPerilsIntroSlides,
-} from "@/gameContent/passwordPerils/passwordPerilsConstants";
-import {
-  phishingFrenzyGameProgressMax,
-  phishingFrenzyIntroSlides,
-} from "@/gameContent/phishingFrenzy/phishingFrenzyConstants";
-import {
-  malwareMayhemGameProgressMax,
-  malwareMayhemIntroSlides,
-} from "@/gameContent/malwareMayhem/malwareMayhemConstants";
+import { getGameAssetsFromRouteSlug } from "@/gameAssets/getGameAssets";
 
 type Scenario = {
   id: string;
   title: string;
   description: string;
   icon: React.ReactNode;
-  difficulty: "easy" | "medium" | "hard";
+  lengthMinutes: number;
   progress: number;
-  maxProgress: number;
 };
 
 const getScenarios = async (
@@ -49,36 +37,30 @@ const getScenarios = async (
       title: t("scenarios.PHISHING_FRENZY.title"),
       description: t("scenarios.PHISHING_FRENZY.description"),
       icon: <Mail className="w-8 h-8" />,
-      difficulty: "easy",
+      lengthMinutes: 10,
       progress:
         gameStates.find((gameState) => gameState.game === "PHISHING_FRENZY")
           ?.currentProgress ?? 0,
-      maxProgress:
-        phishingFrenzyIntroSlides.length + phishingFrenzyGameProgressMax - 1,
     },
     {
       id: "malware-mayhem",
       title: t("scenarios.malware-mayhem.title"),
       description: t("scenarios.malware-mayhem.description"),
       icon: <WormIcon className="w-8 h-8" />,
-      difficulty: "medium",
+      lengthMinutes: 10,
       progress:
         gameStates.find((gameState) => gameState.game === "MALWARE_MAYHEM")
           ?.currentProgress ?? 0,
-      maxProgress:
-        malwareMayhemIntroSlides.length + malwareMayhemGameProgressMax,
     },
     {
       id: "password-perils",
       title: t("scenarios.PASSWORD_PERILS.title"),
       description: t("scenarios.PASSWORD_PERILS.description"),
       icon: <Lock className="w-8 h-8" />,
-      difficulty: "easy",
+      lengthMinutes: 5,
       progress:
         gameStates.find((gameState) => gameState.game === "PASSWORD_PERILS")
           ?.currentProgress ?? 0,
-      maxProgress:
-        passwordPerilsIntroSlides.length + passwordPerilsGameProgressMax - 1,
     },
   ];
 };
@@ -137,8 +119,12 @@ const ScenarioCard: FC<ScenarioCardProps> = async ({
   className,
 }) => {
   const t = await getTranslations("scenarios-page");
+  const gameAssets = getGameAssetsFromRouteSlug(scenario.id);
   const progressPercent = Math.round(
-    (scenario.progress / scenario.maxProgress) * 100
+    (scenario.progress /
+      (gameAssets.customProgressBadgeThreshold ??
+        gameAssets.gameProgressMax + gameAssets.introSlides.length - 1)) *
+      100
   );
   return (
     <Card className={`flex flex-col justify-between ${className}`}>
@@ -151,14 +137,14 @@ const ScenarioCard: FC<ScenarioCardProps> = async ({
             </div>
             <Badge
               className={`${
-                scenario.difficulty === "easy"
+                scenario.lengthMinutes <= 5
                   ? "bg-yellow-500/80 text-white"
-                  : scenario.difficulty === "medium"
+                  : scenario.lengthMinutes <= 10
                   ? "bg-orange-500/80 text-white"
                   : "bg-red-500/80 text-white"
               } text-shadow-black text-sm text-shadow-xs/50`}
             >
-              {t(`difficulty.${scenario.difficulty}`)}
+              {scenario.lengthMinutes} min
             </Badge>
           </div>
           <CardDescription>{scenario.description}</CardDescription>
@@ -169,12 +155,7 @@ const ScenarioCard: FC<ScenarioCardProps> = async ({
               <span className="text-sm font-medium">{t("progress")}</span>
               <span className="text-sm font-medium">{progressPercent}%</span>
             </div>
-            <Progress
-              value={Math.round(
-                (scenario.progress / scenario.maxProgress) * 100
-              )}
-              className="w-full"
-            />
+            <Progress value={progressPercent} className="w-full" />
           </CardContent>
         )}
       </div>

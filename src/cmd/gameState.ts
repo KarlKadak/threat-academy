@@ -12,21 +12,10 @@ import {
   GameStateInsertFields,
   GameStateSelectResult,
 } from "@/db/schema";
-import {
-  passwordPerilsGameProgressMax,
-  passwordPerilsIntroSlides,
-} from "@/gameContent/passwordPerils/passwordPerilsConstants";
 import { UpdateGameStateActionResponse } from "@/types/game";
 import { currentUser } from "@clerk/nextjs/server";
 import { addBadgeCmd } from "./badge";
-import {
-  phishingFrenzyGameProgressMax,
-  phishingFrenzyIntroSlides,
-} from "@/gameContent/phishingFrenzy/phishingFrenzyConstants";
-import {
-  malwareMayhemGameProgressMax,
-  malwareMayhemIntroSlides,
-} from "@/gameContent/malwareMayhem/malwareMayhemConstants";
+import { getGameAssets } from "@/gameAssets/getGameAssets";
 
 export const getGameStateCmd = async (
   game: Game
@@ -76,74 +65,33 @@ export const updateGameStateCmd = async (
     await updateHighScoreDb(user.id, game, score);
     results.achievedHighScore = true;
   }
-  results.achievedBadge = await checkNewBadge(
-    user.id,
-    game,
-    gameState,
-    progress,
-    score
-  );
+  results.achievedBadge = await checkNewBadge(user.id, game, progress, score);
   return results;
 };
 
 const checkNewBadge = async (
   userId: string,
   game: Game,
-  gameState: GameStateInsertFields["gameState"],
   progress: number,
   score?: number
 ): Promise<boolean> => {
   const existingBadges = await getBadgesDb(userId);
   let badgeAwarded = false;
-  if (game === "PASSWORD_PERILS") {
-    if (
-      progress >=
-      passwordPerilsGameProgressMax + passwordPerilsIntroSlides.length - 1
-    ) {
-      if (!checkIfBadgeInArray(existingBadges, "PROGRESS", game)) {
-        badgeAwarded = true;
-        await addBadgeCmd("PROGRESS", game);
-      }
-    }
-    if (score && score >= 240) {
-      if (!checkIfBadgeInArray(existingBadges, "SCORE", game)) {
-        badgeAwarded = true;
-        await addBadgeCmd("SCORE", game);
-      }
+  const gameAssets = getGameAssets(game);
+  if (
+    progress >=
+    (gameAssets.customProgressBadgeThreshold ??
+      gameAssets.gameProgressMax + gameAssets.introSlides.length - 1)
+  ) {
+    if (!checkIfBadgeInArray(existingBadges, "PROGRESS", game)) {
+      badgeAwarded = true;
+      await addBadgeCmd("PROGRESS", game);
     }
   }
-  if (game === "PHISHING_FRENZY") {
-    if (
-      progress >=
-      phishingFrenzyGameProgressMax + phishingFrenzyIntroSlides.length - 1
-    ) {
-      if (!checkIfBadgeInArray(existingBadges, "PROGRESS", game)) {
-        badgeAwarded = true;
-        await addBadgeCmd("PROGRESS", game);
-      }
-    }
-    if (score && score >= 150) {
-      if (!checkIfBadgeInArray(existingBadges, "SCORE", game)) {
-        badgeAwarded = true;
-        await addBadgeCmd("SCORE", game);
-      }
-    }
-  }
-  if (game === "MALWARE_MAYHEM") {
-    if (
-      progress >=
-      malwareMayhemGameProgressMax + malwareMayhemIntroSlides.length
-    ) {
-      if (!checkIfBadgeInArray(existingBadges, "PROGRESS", game)) {
-        badgeAwarded = true;
-        await addBadgeCmd("PROGRESS", game);
-      }
-    }
-    if (score && score >= 190) {
-      if (!checkIfBadgeInArray(existingBadges, "SCORE", game)) {
-        badgeAwarded = true;
-        await addBadgeCmd("SCORE", game);
-      }
+  if (score && score >= gameAssets.scoreMax) {
+    if (!checkIfBadgeInArray(existingBadges, "SCORE", game)) {
+      badgeAwarded = true;
+      await addBadgeCmd("SCORE", game);
     }
   }
   return badgeAwarded;
