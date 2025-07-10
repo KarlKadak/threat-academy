@@ -39,7 +39,6 @@ jobs:
             ${{ runner.os }}-pnpm-
 
       - name: Install pnpm
-        if: steps.cache.outputs.cache-hit != 'true'
         run: npm install -g pnpm
 
       - name: Install dependencies
