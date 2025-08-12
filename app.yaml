@@ -6,4 +6,5 @@ env_variables:
 entrypoint: pnpm start
 
 automatic_scaling:
+  min_instances: 1
   max_instances: 1
