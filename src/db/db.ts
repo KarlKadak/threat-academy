@@ -11,6 +11,10 @@ const connectionString = process.env.DATABASE_URL!;
 
 const config: PoolConfig = {
   connectionString,
+  ssl:
+    process.env.NODE_ENV === "production"
+      ? { rejectUnauthorized: false }
+      : false,
 };
 
 export const pool = new Pool(config);
