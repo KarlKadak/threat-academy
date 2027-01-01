@@ -1,6 +1,8 @@
 # Threat Academy
 
-Next.js 15 application with Tailwind CSS, Clerk and a PostgreSQL database (Drizzle ORM), deployed to Google App Engine. Three security awareness games with progress, high scores, badges and leaderboards.
+**This project is discontinued.** The repository now deploys only the static farewell page in `site/`. The application code is kept for reference.
+
+Next.js 15 application with Tailwind CSS, Clerk and a PostgreSQL database (Drizzle ORM), formerly deployed to Google App Engine. Three security awareness games with progress, high scores, badges and leaderboards.
 
 ## Local development
 
@@ -30,12 +32,19 @@ production runs, so nothing has to be installed on the host machine besides Dock
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`: it installs, lints and deploys to App
-Engine with `gcloud app deploy` (`app.yaml`). The workflow needs these repository settings:
+Every push to `main` that changes `site/` runs `.github/workflows/pages.yml`, which publishes that
+folder to GitHub Pages. It can also be started by hand from the Actions tab. There is no build step
+and it needs no secrets or variables. In the repository settings, the Pages source has to be
+"GitHub Actions".
 
-- variables: `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `NEXT_PUBLIC_CLERK_SIGN_IN_URL`,
-  `NEXT_PUBLIC_CLERK_SIGN_UP_URL`, `NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL`
-- secrets: `DATABASE_URL`, `CLERK_SECRET_KEY`, `GCP_SA_KEY`, `GCP_PROJECT_ID`
+The application is no longer deployed anywhere. `app.yaml`, `.gcloudignore` and the `gcp-build`
+script are left over from App Engine.
+
+## Farewell page
+
+`site/index.html` is edited by hand and holds both languages, English and Estonian, along with
+browser-only versions of the three games. A text change has to be made in both languages. The
+workflow creates `404.html` from it, so old addresses show the same page.
 
 ## Working with coding agents
 

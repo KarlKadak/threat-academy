@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Threat Academy has closed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Threat Academy has been discontinued. Its three security awareness games remain playable here. / Threat Academy on suletud, kuid kolm küberturvalisuse mängu on siin endiselt mängitavad.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#09090b);--ink:light-dark(#18181b,#fafafa);--soft:light-dark(#52525b,#b4b4bd);--tint:light-dark(#fff0f3,#2a0d16);--card:light-dark(#fff,#18181b);--line:light-dark(#e4e4e7,#3f3f46);--rose:#ff2056;--link:light-dark(#d4003c,#ff7a99)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ul{margin:0}
+h1{font-size:clamp(2.4rem,5.4vw,3.25rem);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.6vw,2.5rem);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+p{max-width:62ch}
+img{display:block;width:100%;height:auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1200px;margin:auto}
+.hero{background:var(--rose);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:1.35rem}
+.brand img{width:38px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:center}
+.hero .in.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.lede{font-size:1.25rem;font-weight:600;line-height:1.5;margin-top:22px}
+.mail{border:0;margin:0;padding:clamp(18px,2.6vw,28px);background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 24px 50px -18px #6b001e99}
+.msg{border:1px solid var(--line);border-radius:8px;padding:18px;font-size:1rem}
+.head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.head b{font-weight:600}
+.msg p+p{margin-top:12px}.head p+p{margin-top:0}
+.ask{font-weight:600;font-size:1.1rem;margin:20px 0 10px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.picks input{position:absolute;opacity:0}
+.picks label{display:grid;place-items:center;min-height:46px;border-radius:8px;font-weight:600;cursor:pointer;border:2px solid transparent}
+.ok{background:light-dark(#dcfce7,#0d3b20);color:light-dark(#166534,#dcfce7)}
+.no{background:light-dark(#ffe2e2,#55131a);color:light-dark(#9f0712,#ffe2e2)}
+.picks label:has(:checked){border-color:currentColor}
+.picks label:has(:focus-visible){outline:3px solid var(--rose);outline-offset:2px}
+.say{display:none;border-radius:8px;padding:14px 16px;margin-top:14px;font-size:1rem}
+.say b{display:block}.say ul{padding-left:20px}
+.q:has(.right:checked) .good,.q:has(.wrong:checked) .bad{display:block}
+.what{background:var(--tint)}
+.what p+p{margin-top:16px}
+.game h2+p,.game p+p,.rest h2+p{margin-top:16px}
+.facts{list-style:none;padding:0;margin-top:26px;border-top:1px solid var(--line)}
+.facts li{display:flex;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts b{font-size:1.7rem;line-height:1.1;color:var(--link);width:3.2ch;flex:none;font-variant-numeric:tabular-nums}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 18px 40px -24px #0006}
+figcaption{font-size:.9rem;color:var(--soft);margin-top:12px}
+.flip>:first-child{order:2}
+.stack{display:grid;gap:16px}
+.rest{background:var(--tint)}
+.rest .two{margin-top:36px;align-items:start}
+.keep{background:#18181b;color:#fff}
+.keep ol{margin:30px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.keep li{border-top:3px solid var(--rose);padding-top:16px}
+.keep h3{font-size:1.2rem;margin-bottom:6px}
+.keep li p{color:#d4d4d8}
+footer{background:#18181b;color:#b4b4bd;padding:0 max(5vw,16px) 40px;font-size:.95rem}
+footer .in{border-top:1px solid #3f3f46;padding-top:22px}
+
+body:has(#l-en:checked) .et,body:has(#l-et:checked) .en{display:none}
+.top{background:var(--rose);color:#fff;padding:20px max(5vw,16px) 0}.top .in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lang{display:flex;gap:4px;border:0;padding:0;margin:0}.lang input{position:absolute;opacity:0}.lang label{padding:0 14px;min-height:44px;display:grid;place-items:center;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer}
+.lang label:has(:checked){background:#fff;color:#c4003a}.lang label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.good{background:light-dark(#dcfce7,#0d3b20);color:light-dark(#166534,#dcfce7)}.bad{background:light-dark(#ffe2e2,#55131a);color:light-dark(#9f0712,#ffe2e2)}
+.what p+p{margin-top:16px}.alt{border-block:1px solid var(--line)}
+.play{margin-top:clamp(36px,5vw,64px)}.play>p:first-child{font-size:1.1rem;font-weight:600}.play h3{font-size:1.3rem;margin:32px 0 0}
+.list,.theory{margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.row+.row{border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:48px;padding:11px 44px 11px 16px;position:relative;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:9px;font-size:1.25rem;font-weight:600;color:var(--soft)}[open]>summary::after{content:"−"}
+.row:has(.right:checked)>summary::after{content:"✓";color:light-dark(#15803d,#4ade80)}.row:has(.wrong:checked)>summary::after{content:"✗";color:var(--link)}
+summary:focus-visible,button:focus-visible,.pw input:focus-visible{outline:3px solid var(--rose);outline-offset:-3px}
+.row summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2px 20px}.row summary span{color:var(--soft);overflow-wrap:anywhere}.row summary b{font-weight:600}.row summary b:only-child{grid-column:1/-1}
+.row[open]>summary,.row summary:hover{background:var(--tint)}.theory summary{font-weight:600}
+.open{padding:18px 16px 22px;max-width:860px}.text{white-space:pre-line;max-width:70ch;overflow-wrap:anywhere}
+.lure{position:relative;font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 16px;background:#d9003f;color:#fff;cursor:pointer;white-space:normal}
+.lure[data-u]:is(:hover,:focus)::after{content:attr(data-u);position:absolute;left:0;bottom:calc(100% + 6px);background:#18181b;color:#fff;border:1px solid #71717a;border-radius:6px;padding:5px 10px;font-weight:500;font-size:.9rem;width:max-content;max-width:min(70vw,420px);overflow-wrap:anywhere;z-index:2}
+.opts{display:grid;gap:8px;margin-top:14px}.opts label{display:flex;gap:12px;align-items:center;min-height:46px;padding:9px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.opts input{accent-color:var(--rose);width:18px;height:18px;flex:none;margin:0}.opts label:has(:checked){border-color:var(--ink)}.opts label:has(:focus-visible){outline:3px solid var(--rose)}
+.say p+p{margin-top:6px}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 36px;padding:8px 16px 22px}.slides h4{margin:0 0 6px;font-size:1.05rem}.slides ul{padding-left:20px;margin-top:6px}.slides section{font-size:1rem}
+.bar{margin-top:18px;padding:18px;border-radius:10px;background:var(--tint)}.bar b{font-size:1.5rem}.bar progress{width:100%;height:10px;accent-color:var(--rose);display:block;margin:8px 0}.end:empty{display:none}.note{margin-top:14px;color:var(--soft)}
+.again,.go{font:inherit;font-weight:600;min-height:46px;padding:0 22px;border-radius:8px;cursor:pointer;margin-top:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.go{background:#d9003f;color:#fff;border:0;margin-top:20px}
+.pws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.pw{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--card)}.pw label{font-weight:700;font-size:1.1rem}.pw p{font-size:1rem;color:var(--soft)}
+.pw input{width:100%;min-height:46px;margin-top:12px;padding:0 12px;font:16px/1 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.res ul{padding-left:20px;margin-top:8px;font-size:1rem}.res b{display:block;margin-top:12px}.res .ng{color:var(--link)}
+@media(max-width:860px){.two,.hero .two,.hero .in.two,.keep ol,.pws{grid-template-columns:minmax(0,1fr)}.flip>:first-child{order:0}}
+@media(max-width:600px){.row summary{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><div class="brand"><img src="logo-white.svg" alt="" width="38" height="38">Threat Academy</div>
+<fieldset class="lang" aria-label="Language / Keel"><label lang="en"><input type="radio" name="lang" id="l-en" checked>English</label><label lang="et"><input type="radio" name="lang" id="l-et">Eesti</label></fieldset></div></div>
+<div class="en" lang="en">
+<header class="band hero"><div class="in two">
+<div><h1>Threat Academy has closed</h1><p class="lede">Accounts and leaderboards are gone for good. The games stayed: you can play all three below, and nothing is saved. We know how a message like this looks, so check it the way the games taught you.</p></div>
+<div class="mail q"><div class="msg"><div class="head"><p><b>From: Threat Academy</b></p><p>Subject: We are shutting down</p></div><p>Hi, and thank you for playing.</p><p>Threat Academy has been discontinued. You can no longer sign in, and your scores and badges can't be viewed.</p><p>There is nothing you need to do. No link to click, no form to fill in, no deadline.</p><p>Stay suspicious,<br>Threat Academy</p></div>
+<p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-hero" class="right" data-p="0">Legitimate</label><label class="no"><input type="radio" name="en-hero" class="wrong" data-p="0">Phishing</label></div>
+<div class="say good"><b>Correct! Good job identifying this email.</b><p>Legitimacy indicators:</p><ul><li>No urgent or unusual requests</li><li>Doesn't ask for sensitive information</li><li>Nothing to click</li></ul></div><div class="say bad"><b>Good instinct, but this one is real.</b><p>It wants nothing from you. If a later message asks you to sign in to Threat Academy again, pick this button.</p></div></div>
+</div></header>
+<main>
+<section class="band what"><div class="in two"><h2>A safe place to click the wrong thing</h2><div><p>Most people meet their first convincing scam on an ordinary Tuesday, with real money behind it. Threat Academy moved that first meeting into a browser game, where the worst outcome was a red box and a lower score.</p><p>It had three short scenarios. Each opened with a few slides of theory, then handed you an inbox, a computer or an empty password field and watched what you did.</p></div></div></section>
+<section class="band"><div class="in"><article class="two game"><div><h2>Phishing Frenzy</h2><p>An inbox where half the mail was lying. There was a suspended bank account, a five million dollar lottery win and a CEO who needed gift cards right now. Between them sat a real parcel update and a colleague's meeting notes.</p><p>Hovering over a button showed where it really led. After each verdict the game listed the clues you caught or missed.</p><ul class="facts"><li><b>16</b>emails in the pool, 8 drawn for each run</li><li><b>3</b>quiz questions at the halfway mark</li><li><b>150</b>points for a flawless run</li></ul></div><figure class="stack"><div class="shot"><img src="img/en/phishing.webp" alt="The sender is bankupdates.com. The button goes to bankupdate.com." loading="lazy"></div><figcaption>The sender is bankupdates.com. The button goes to bankupdate.com.</figcaption></figure></article>
+<div class="play" data-game="phishing"><p>Open an email and decide. This is the whole pool of 16, followed by all six quiz questions. Hover over or tap a button to see where it leads.</p><details class="theory"><summary>Read the theory slides</summary><div class="slides"><section><h4>What is Phishing?</h4><p>Phishing is a fraudulent attempt to obtain sensitive information by disguising as a trustworthy entity in electronic communications.</p></section><section><h4>Why is Phishing a Threat?</h4><ul><li>Financial Loss: Victims can lose money directly or unknowingly give access to their accounts.</li><li>Identity Theft: Personal information can be stolen and used for fraud.</li><li>Company Reputation: Phishing attacks can damage the trust customers have in a company.</li></ul></section><section><h4>Common Signs of Phishing Emails</h4><p>Look out for these indicators of a phishing attempt:</p><ul><li>Generic Greetings: Emails that start with &quot;Dear Customer&quot; instead of your name.</li><li>Urgent Requests: Messages urging immediate action, often with threats.</li><li>Suspicious Links: Hover over links to see if they lead to legitimate websites.</li><li>Poor Grammar: Many phishing emails contain misspellings or grammatical errors.</li></ul></section><section><h4>What to Do if You Receive a Phishing Email?</h4><ul><li>Do Not Click Links: Avoid clicking any links or downloading attachments.</li><li>Verify the Sender: Contact the entity directly through official channels.</li><li>Report the Email: Use your email service's tools to report phishing.</li></ul></section><section><h4>Phishing Prevention Tips</h4><p>Implement these techniques to stay safe:</p><ul><li>Use Email Filters: Set up spam filters to catch potential phishing attempts.</li><li>Educate Yourself and Others: Stay informed about new phishing tactics.</li><li>Keep Software Updated: Regular updates can close vulnerabilities.</li><li>Use Two-Factor Authentication (2FA): Add an extra layer of security to your accounts.</li></ul></section><section><h4>Final Thoughts on Phishing</h4><p>Always remain vigilant and critically assess emails before taking action.</p></section></div></details><div class="list"><details class="row q"><summary><span>security-alerts@bankupdates.com</span><b>URGENT: Your Bank Account Has Been Suspended</b></summary><div class="open"><div class="text">Dear Valued Customer,
+
+Our security team has detected unusual activity on your bank account. Your account has been SUSPENDED to prevent unauthorized transactions.
+
+To reactivate your account, please click the link below and verify your details within 24 HOURS or your account will be permanently closed:
+
+<button type="button" class="lure" data-u="bankupdate.com/verify?id=24531">VERIFY ACCOUNT NOW</button>
+
+Failing to verify will result in permanent account termination.
+
+Sincerely,
+Account Security Team</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m0" class="wrong" data-p="0">Legitimate</label><label class="no"><input type="radio" name="en-m0" class="right" data-p="15">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Generic greeting instead of your name</li><li>Creates false urgency</li><li>Contains suspicious links</li><li>Uses threatening language</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Generic greeting instead of your name</li><li>Creates false urgency</li><li>Contains suspicious links</li><li>Uses threatening language</li></ul></div></div></details><details class="row q"><summary><span>mark.johnson@yourcompany.com</span><b>Minutes from Yesterday's Meeting</b></summary><div class="open"><div class="text">Hi Alex,
+
+Here are the meeting minutes from yesterday's team discussion as I promised. Please review them and let me know if you'd like to add anything before I send them to the whole team.
+
+The presentation went really well - nice job on those sales figures!
+
+Talk to you later,
+Mark</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m1" class="right" data-p="15">Legitimate</label><label class="no"><input type="radio" name="en-m1" class="wrong" data-p="0">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>Personal greeting with your name</li><li>References expected business context</li><li>Email comes from a known contact</li><li>No urgent or unusual requests</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>Personal greeting with your name</li><li>References expected business context</li><li>Email comes from a known contact</li><li>No urgent or unusual requests</li></ul></div></div></details><details class="row q"><summary><span>claims@winnerlottery.net</span><b>CONGRATULATIONS! You've WON $5,000,000.00!</b></summary><div class="open"><div class="text">CONGRATULATIONS LUCKY WINNER!!!
+
+Your email has been randomly selected as the winner of our INTERNATIONAL LOTTERY with a grand prize of $5,000,000.00 (FIVE MILLION DOLLARS)!!!
+
+To claim your prize, please reply with the following information:
+- Full name
+- Home address
+- Phone number
+- Copy of ID/passport
+- Bank account details for transfer
+
+REPLY IMMEDIATELY as unclaimed prizes expire in 48 HOURS!!!
+
+Lottery Commission International</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m2" class="wrong" data-p="0">Legitimate</label><label class="no"><input type="radio" name="en-m2" class="right" data-p="15">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Offers an unexpected reward</li><li>The offer seems too good to be true</li><li>Email address doesn't match company domain</li><li>Requests sensitive personal information</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Offers an unexpected reward</li><li>The offer seems too good to be true</li><li>Email address doesn't match company domain</li><li>Requests sensitive personal information</li></ul></div></div></details><details class="row q"><summary><span>it-help@techsupport-dept.com</span><b>Action Required: Your Password Will Expire Today</b></summary><div class="open"><div class="text">Dear User,
+
+This is an automated message from IT Support. Your system password will expire today.
+
+To avoid losing access to company resources, please update your password immediately by clicking the link below:
+
+<button type="button" class="lure" data-u="password.xyz/reset">UPDATE PASSWORD</button>
+
+You will need to enter your current username and password, then create a new password.
+
+Thanks,
+IT Support Desk</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m3" class="wrong" data-p="0">Legitimate</label><label class="no"><input type="radio" name="en-m3" class="right" data-p="15">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Asks for your username and password</li><li>Email address doesn't match company domain</li><li>Generic greeting instead of your name</li><li>Creates false urgency</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Asks for your username and password</li><li>Email address doesn't match company domain</li><li>Generic greeting instead of your name</li><li>Creates false urgency</li></ul></div></div></details><details class="row q"><summary><span>orders@amazon.com</span><b>Your Order #A28752 Has Shipped</b></summary><div class="open"><div class="text">Hello Alex,
+
+Good news! Your recent Amazon order #A28752 has shipped and is on its way.
+
+Estimated delivery: June 10, 2023
+
+Order Summary:
+- Bluetooth Headphones
+- Phone Charger
+
+Track your package: <button type="button" class="lure" data-u="amazon.com/track?id=41432">Track Package</button>
+
+If you have questions about your order, please visit our Help Center at amazon.com/help.
+
+Thank you for shopping with us!
+
+The Amazon Team</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m4" class="right" data-p="15">Legitimate</label><label class="no"><input type="radio" name="en-m4" class="wrong" data-p="0">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>Contains correct order information</li><li>References expected business context</li><li>Doesn't ask for sensitive information</li><li>Provides legitimate contact information</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>Contains correct order information</li><li>References expected business context</li><li>Doesn't ask for sensitive information</li><li>Provides legitimate contact information</li></ul></div></div></details><details class="row q"><summary><span>ceo.james.smith@company-mgmt.net</span><b>Urgent Request - Need Assistance Now</b></summary><div class="open"><div class="text">Hi,
+
+I'm in a confidential meeting and need you to help me urgently. I need to send gift cards to some important clients as a surprise, but can't do it from my phone.
+
+Could you purchase 5 x $100 Apple gift cards and email me the codes ASAP? I'll reimburse you today.
+
+This is time-sensitive, please keep this confidential and confirm you can help right away.
+
+James Smith
+CEO</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m5" class="wrong" data-p="0">Legitimate</label><label class="no"><input type="radio" name="en-m5" class="right" data-p="15">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Makes an unusual request</li><li>Creates false urgency</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Makes an unusual request</li><li>Creates false urgency</li></ul></div></div></details><details class="row q"><summary><span>billing@netflix.com</span><b>Netflix: Your Monthly Subscription Renewal</b></summary><div class="open"><div class="text">Hi Alex,
+
+Your Netflix monthly subscription will renew automatically on June 15, 2023.
+
+Subscription details:
+- Plan: Standard HD
+- Monthly charge: $13.99
+- Payment method: Visa ending in 4321
+
+If you'd like to review or make changes to your account, please sign in at netflix.com.
+
+Thank you for being a Netflix member!
+
+The Netflix Team
+customerservice@netflix.com</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m6" class="right" data-p="15">Legitimate</label><label class="no"><input type="radio" name="en-m6" class="wrong" data-p="0">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>Personal greeting with your name</li><li>Contains accurate account details</li><li>References expected business context</li><li>Provides clear, non-urgent next steps</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>Personal greeting with your name</li><li>Contains accurate account details</li><li>References expected business context</li><li>Provides clear, non-urgent next steps</li></ul></div></div></details><details class="row q"><summary><span>file-share@googledrive.service-alert.com</span><b>New Shared Document Requires Urgent Review</b></summary><div class="open"><div class="text">Hello,
+
+A document titled &quot;Company_Financial_Report_2023.docx&quot; has been shared with you on Google Drive.
+
+The document requires your urgent review and approval within 2 hours.
+
+To access the document, please download the attachment or click here:
+
+<button type="button" class="lure" data-u="googledrive.service-alert.com/download/file?id=45">REVIEW DOCUMENT</button>
+
+Please login with your corporate Google account to view this secure document.
+
+Google Drive Team</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m7" class="wrong" data-p="0">Legitimate</label><label class="no"><input type="radio" name="en-m7" class="right" data-p="15">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Contains suspicious attachment</li><li>Generic greeting instead of your name</li><li>Contains multiple grammar or spelling errors</li><li>Email address doesn't match company domain</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Contains suspicious attachment</li><li>Generic greeting instead of your name</li><li>Contains multiple grammar or spelling errors</li><li>Email address doesn't match company domain</li></ul></div></div></details><details class="row q"><summary><span>payments@finance-invoices.com</span><b>URGENT: Your invoice requires immediate payment!</b></summary><div class="open"><div class="text">Dear company accountant,
+
+This notification is being sent to inform you of an unpaid invoice #INV-29875. Your payment due date is PAST DUE and your account has been marked as DELINQUENT.
+
+Pay now to avoid additional late fees and legal issues:
+
+Invoice amount: 1,289.99 €
+Due date: 3 days ago
+
+To make a payment, open the attached invoice or click here:
+
+<button type="button" class="lure" data-u="invoicepayment.com/verify">PAY INVOICE</button>
+
+Notice: Your services will be suspended within 24 hours if payment is not received.
+
+Finance Department</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m8" class="wrong" data-p="0">Legitimate</label><label class="no"><input type="radio" name="en-m8" class="right" data-p="15">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Contains suspicious attachment</li><li>Creates false urgency</li><li>Uses threatening language</li><li>Email address doesn't match company domain</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Contains suspicious attachment</li><li>Creates false urgency</li><li>Uses threatening language</li><li>Email address doesn't match company domain</li></ul></div></div></details><details class="row q"><summary><span>recruitment@career-opportunity.net</span><b>URGENT: Exclusive job offer with high salary!</b></summary><div class="open"><div class="text">Hello future colleague,
+
+We ARE PLEASED to announce that we have viewed your LinkedIn profile and would like to offer you an IMMEDIATE position in our international company!
+
+Offer:
+- Position: Senior management role
+- Salary: 15,000 € monthly + bonuses
+- Work location: Remote / Your choice
+- Requirements: NO previous experience needed, training provided on the job
+
+To get started, we need the following:
+- Complete CV
+- Copy of ID card or passport
+- Bank account details for salary payment
+
+CLICK HERE TO CONFIRM YOUR INTEREST AND START IMMEDIATELY!
+
+DON'T DELAY YOUR RESPONSE, these positions fill quickly!
+
+Best regards,
+HR Department</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m9" class="wrong" data-p="0">Legitimate</label><label class="no"><input type="radio" name="en-m9" class="right" data-p="15">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>The offer seems too good to be true</li><li>Requests sensitive personal information</li><li>Email address doesn't match company domain</li><li>Contains multiple grammar or spelling errors</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>The offer seems too good to be true</li><li>Requests sensitive personal information</li><li>Email address doesn't match company domain</li><li>Contains multiple grammar or spelling errors</li></ul></div></div></details><details class="row q"><summary><span>newsletter@tech-news.net</span><b>Tech News weekly newsletter: Latest innovations</b></summary><div class="open"><div class="text">Hello Alexander,
+
+Thank you for being a Tech News newsletter subscriber. Here are this week's most interesting technology news:
+
+1. Apple updated their MacBook series - read the overview
+2. New AI tools make image processing easier
+3. Top 5 cybersecurity trends in 2023
+
+We also recommend our newest article titled &quot;How to protect your digital identity&quot; - read it here.
+
+For subscription-related questions, please contact us at support@tech-news.net
+
+Happy reading!
+Tech-News.net Editorial Team
+
+<button type="button" class="lure" data-u="tech-news.net/unsubscribe?ref=9854">Click here to unsubscribe</button></div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m10" class="right" data-p="15">Legitimate</label><label class="no"><input type="radio" name="en-m10" class="wrong" data-p="0">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>References expected business context</li><li>No urgent or unusual requests</li><li>Doesn't ask for sensitive information</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>References expected business context</li><li>No urgent or unusual requests</li><li>Doesn't ask for sensitive information</li></ul></div></div></details><details class="row q"><summary><span>security@microsft-support.com</span><b>YOUR ACCOUNT ACCESS EXPIRING - Password update required</b></summary><div class="open"><div class="text">Dear user,
+
+Our automated system monitoring has detected that your Microsoft account password will expire within 24 hours.
+
+WE MAY TERMINATE YOUR ACCESS to all Microsoft platforms if the password is not updated promptly.
+
+Click the button below to verify your identity and set a new secure password:
+
+<button type="button" class="lure" data-u="microsoft-support.com/download">UPDATE YOUR PASSWORD NOW</button>
+
+Some of our associated services, such as OneDrive, Outlook, and Teams may already become inaccessible.
+
+Microsoft Security Team
+Support-ID: MS29781</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m11" class="wrong" data-p="0">Legitimate</label><label class="no"><input type="radio" name="en-m11" class="right" data-p="15">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Email address doesn't match company domain</li><li>Generic greeting instead of your name</li><li>Creates false urgency</li><li>Contains suspicious links</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Email address doesn't match company domain</li><li>Generic greeting instead of your name</li><li>Creates false urgency</li><li>Contains suspicious links</li></ul></div></div></details><details class="row q"><summary><span>christine.roberts@yourcompany.com</span><b>Meeting Invitation: Quarterly Sales Review - Mon, June 12</b></summary><div class="open"><div class="text">Hello Alexander,
+
+Hope you're doing well. I would like to invite you to our quarterly sales review meeting, which will take place on Monday, June 12 from 2:00-3:30 PM.
+
+Location: Conference Room A or via Teams
+
+Agenda:
+1. Q2 results overview
+2. Analysis of top three client cases
+3. Setting Q3 goals
+
+Please let me know if you can attend so I can update the participant list.
+
+Best wishes,
+Christine Roberts
+Sales Manager
+Phone: 555-123-4567</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m12" class="right" data-p="15">Legitimate</label><label class="no"><input type="radio" name="en-m12" class="wrong" data-p="0">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>References expected business context</li><li>Personal greeting with your name</li><li>Email comes from a known contact</li><li>Provides clear, non-urgent next steps</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>References expected business context</li><li>Personal greeting with your name</li><li>Email comes from a known contact</li><li>Provides clear, non-urgent next steps</li></ul></div></div></details><details class="row q"><summary><span>refunds@tax-revenue.gov</span><b>NOTICE: Your tax refund has been approved</b></summary><div class="open"><div class="text">Internal Revenue Service Notice
+
+Dear Taxpayer,
+
+We inform you that you are entitled to receive a tax refund of €847.23 based on your previous year's tax return.
+
+To process your refund payment, you must confirm your bank account details within 48 hours to avoid delays.
+
+<button type="button" class="lure" data-u="tax-refund.com/verify">CONFIRM YOUR REFUND HERE</button>
+
+Click the link above and enter your:
+- Social Security Number
+- Bank account number
+- Online banking password (for verification only)
+
+Thank you for your cooperation.
+
+Internal Revenue Service
+Customer Service</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m13" class="wrong" data-p="0">Legitimate</label><label class="no"><input type="radio" name="en-m13" class="right" data-p="15">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Email address doesn't match company domain</li><li>Creates false urgency</li><li>Requests sensitive personal information</li><li>Contains suspicious links</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was a phishing attempt.</p><p>Phishing indicators:</p><ul><li>Email address doesn't match company domain</li><li>Creates false urgency</li><li>Requests sensitive personal information</li><li>Contains suspicious links</li></ul></div></div></details><details class="row q"><summary><span>notifications@linkedin.com</span><b>Martin Kent wants to connect on LinkedIn</b></summary><div class="open"><div class="text">Hello Alexander,
+
+Martin Kent (Sales Manager at TechSolutions Ltd) wants to add you to their professional network on LinkedIn.
+
+Message from Martin:
+&quot;Hello Alexander! I noticed we work in similar fields and think we might have interesting collaboration opportunities. It would be great to connect.&quot;
+
+<button type="button" class="lure" data-u="linkedin.com/invitations?id=563&amp;action=confirm">CONFIRM CONNECTION</button>   <button type="button" class="lure" data-u="linkedin.com/profiles?id=85913">VIEW PROFILE</button>
+
+Using LinkedIn is easier when your network is larger. Similar interests and contacts can open new opportunities.
+
+Regards,
+Your LinkedIn Team</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m14" class="right" data-p="15">Legitimate</label><label class="no"><input type="radio" name="en-m14" class="wrong" data-p="0">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>References expected business context</li><li>Email comes from a known contact</li><li>No urgent or unusual requests</li><li>Doesn't ask for sensitive information</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>References expected business context</li><li>Email comes from a known contact</li><li>No urgent or unusual requests</li><li>Doesn't ask for sensitive information</li></ul></div></div></details><details class="row q"><summary><span>security@google.com</span><b>Google Security Alert: New sign-in to your account</b></summary><div class="open"><div class="text">Google Security Alert
+
+Hello Alexander,
+
+We recently detected a new sign-in to your Google account.
+
+New sign-in:
+Date: June 5, 2023, 3:47 PM
+Device: Windows PC
+Location: London, UK (your usual location)
+Browser: Chrome
+
+If this was you, no action is needed.
+
+If this was NOT you, someone else may have access to your account. To protect yourself:
+
+<button type="button" class="lure" data-u="google.com/account/security">CHECK ACTIVITY</button>
+
+Thank you for keeping your account secure.
+
+Google Security Team</div><p class="ask">Is this email legitimate or phishing?</p><div class="picks"><label class="ok"><input type="radio" name="en-m15" class="right" data-p="15">Legitimate</label><label class="no"><input type="radio" name="en-m15" class="wrong" data-p="0">Phishing</label></div><div class="say good"><b>Correct! Good job identifying this email.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>References expected business context</li><li>Email comes from a known contact</li><li>Provides clear, non-urgent next steps</li><li>Provides legitimate contact information</li></ul></div><div class="say bad"><b>Incorrect. Let's learn why this was wrong.</b><p>This email was legitimate.</p><p>Legitimacy indicators:</p><ul><li>References expected business context</li><li>Email comes from a known contact</li><li>Provides clear, non-urgent next steps</li><li>Provides legitimate contact information</li></ul></div></div></details></div><h3>All six quiz questions</h3><div class="list"><details class="row q"><summary><b>What should you do if you're unsure whether an email is phishing?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="en-q1" class="wrong" data-p="0">Open any links to check if they're safe</label><label class=""><input type="radio" name="en-q1" class="wrong" data-p="0">Reply directly to ask if it's legitimate</label><label class=""><input type="radio" name="en-q1" class="right" data-p="10">Contact the supposed sender through a known, official channel</label><label class=""><input type="radio" name="en-q1" class="wrong" data-p="0">Download and scan any attachments with antivirus</label></div><div class="say good"><b>Correct answer!</b><p>Always verify through official channels (company website, phone number you know is legitimate). Never click suspicious links or download attachments from emails you're unsure about.</p></div><div class="say bad"><b>Not quite right.</b><p>Always verify through official channels (company website, phone number you know is legitimate). Never click suspicious links or download attachments from emails you're unsure about.</p></div></div></details><details class="row q"><summary><b>Which of these is NOT typically a sign of a phishing email?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="en-q2" class="wrong" data-p="0">Urgent call to action</label><label class=""><input type="radio" name="en-q2" class="right" data-p="10">Personal greeting with your correct name</label><label class=""><input type="radio" name="en-q2" class="wrong" data-p="0">Misspelled company name</label><label class=""><input type="radio" name="en-q2" class="wrong" data-p="0">Request for password or personal information</label></div><div class="say good"><b>Correct answer!</b><p>Personalized greetings (using your correct name) are typically a sign of legitimate emails, although sophisticated phishing can include this too. Always check multiple indicators.</p></div><div class="say bad"><b>Not quite right.</b><p>Personalized greetings (using your correct name) are typically a sign of legitimate emails, although sophisticated phishing can include this too. Always check multiple indicators.</p></div></div></details><details class="row q"><summary><b>What should you check when receiving an unexpected email with a link?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="en-q3" class="right" data-p="10">Hover over the link to see the actual destination URL before clicking</label><label class=""><input type="radio" name="en-q3" class="wrong" data-p="0">Click the link in incognito mode</label><label class=""><input type="radio" name="en-q3" class="wrong" data-p="0">Reply to the email asking if it's legitimate</label><label class=""><input type="radio" name="en-q3" class="wrong" data-p="0">Open the link on your phone instead of your computer</label></div><div class="say good"><b>Correct answer!</b><p>Always hover over links to see their actual destination before clicking. This helps you identify if the link leads to a suspicious or unexpected website.</p></div><div class="say bad"><b>Not quite right.</b><p>Always hover over links to see their actual destination before clicking. This helps you identify if the link leads to a suspicious or unexpected website.</p></div></div></details><details class="row q"><summary><b>Which of these is considered a sign of a legitimate email?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="en-q4" class="wrong" data-p="0">Email requesting immediate action to prevent account closure</label><label class=""><input type="radio" name="en-q4" class="wrong" data-p="0">Sender's email address from a free provider like gmail.com</label><label class=""><input type="radio" name="en-q4" class="right" data-p="10">Consistent branding and accurate contact information</label><label class=""><input type="radio" name="en-q4" class="wrong" data-p="0">Multiple recipients in the CC field you don't recognize</label></div><div class="say good"><b>Correct answer!</b><p>Legitimate emails typically maintain consistent branding with the company they claim to be from and include accurate contact information.</p></div><div class="say bad"><b>Not quite right.</b><p>Legitimate emails typically maintain consistent branding with the company they claim to be from and include accurate contact information.</p></div></div></details><details class="row q"><summary><b>Which security practice provides the best protection against phishing attempts?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="en-q5" class="wrong" data-p="0">Only using your personal computer for email</label><label class=""><input type="radio" name="en-q5" class="right" data-p="10">Implementing multiple security layers including email filtering, collecting additional information, and using multifactor authentication</label><label class=""><input type="radio" name="en-q5" class="wrong" data-p="0">Changing passwords every week</label><label class=""><input type="radio" name="en-q5" class="wrong" data-p="0">Never clicking on any links in emails</label><label class=""><input type="radio" name="en-q5" class="wrong" data-p="0">Only checking email on secure networks</label></div><div class="say good"><b>Correct answer!</b><p>A layered security approach combining technical solutions with regular user education provides the most effective protection against phishing attacks.</p></div><div class="say bad"><b>Not quite right.</b><p>A layered security approach combining technical solutions with regular user education provides the most effective protection against phishing attacks.</p></div></div></details><details class="row q"><summary><b>What should you do if you suspect you've fallen for a phishing attack?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="en-q6" class="right" data-p="10">Immediately change passwords and notify your IT security team</label><label class=""><input type="radio" name="en-q6" class="wrong" data-p="0">Delete the email to remove the threat</label><label class=""><input type="radio" name="en-q6" class="wrong" data-p="0">Ignore it if no immediate problems occur</label><label class=""><input type="radio" name="en-q6" class="wrong" data-p="0">Reply to the sender to confirm if it was legitimate</label><label class=""><input type="radio" name="en-q6" class="wrong" data-p="0">Only worry if financial information was shared</label></div><div class="say good"><b>Correct answer!</b><p>If you suspect you've fallen for a phishing attack, immediately change compromised passwords and notify your IT security team so they can monitor for suspicious activity and take appropriate actions.</p></div><div class="say bad"><b>Not quite right.</b><p>If you suspect you've fallen for a phishing attack, immediately change compromised passwords and notify your IT security team so they can monitor for suspicious activity and take appropriate actions.</p></div></div></details></div><div class="bar" hidden><p>Score: <b class="pts">0</b> of 300</p><progress max="300" value="0"></progress><p class="end" role="status"></p><button type="button" class="again">Play again</button></div><noscript><p class="note">Scoring needs JavaScript. The answers and explanations work without it.</p></noscript></div></div></section>
+<section class="band alt"><div class="in"><article class="two game flip"><div><h2>Malware Mayhem</h2><p>A small pretend computer with a lot going wrong at once: a strange attachment, a USB stick from a colleague, a download the browser didn't trust, and updates that could always wait until tomorrow.</p><p>Opening INVOICE_urgent.exe out of curiosity cost 35 points. Forgetting to run a virus scan cost you at the end, when you thought you were done.</p><ul class="facts"><li><b>7</b>decisions spread over five desktop apps</li><li><b>190</b>points for a clean machine</li></ul></div><figure class="stack"><div class="shot"><img src="img/en/malware-desktop.webp" alt="The desktop, and what was waiting in Downloads." loading="lazy"></div><div class="shot"><img src="img/en/malware-file.webp" alt="The desktop, and what was waiting in Downloads." loading="lazy"></div><figcaption>The desktop, and what was waiting in Downloads.</figcaption></figure></article>
+<div class="play" data-game="malware"><p>Open each alert and choose. Don't forget the virus scan.</p><details class="theory"><summary>Read the theory slides</summary><div class="slides"><section><h4>What is Malware?</h4><p>Malware, short for malicious software, is any software intentionally designed to cause damage to a computer, server, or network.</p></section><section><h4>Types of Malware</h4><ul><li>Viruses: Programs that replicate themselves and spread to other files.</li><li>Worms: Similar to viruses, but can spread without the computer user interacting with the system.</li><li>Trojan Horses: Disguised as legitimate software to trick users into running them.</li><li>Ransomware: Locks or encrypts files and demands a ransom for getting back access.</li></ul></section><section><h4>Signs Your Device May Be Infected</h4><p>Look for these indicators of malware infection:</p><ul><li>Slow Performance: Computer or device becoming increasingly slow.</li><li>Pop-up Ads: Increased number of ads appearing unexpectedly.</li><li>Unauthorized Activities: Unexplained purchases or account changes.</li></ul></section><section><h4>How to Protect Yourself from Malware</h4><ul><li>Keep Software Updated: Regularly update your operating system and applications.</li><li>Be Cautious with Downloads: Only download software from trusted sources.</li><li>While built-in antivirus is usually enough, you still need to be smart, careful, and aware by:</li><li>not visiting shady websites</li><li>not downloading unsolicited files</li><li>not clicking links in emails or social media messages</li></ul></section><section><h4>What to Do if You Suspect Malware?</h4><p>Take these immediate actions:</p><ul><li>Disconnect from the Internet: Prevent further damage and data theft.</li><li>Run a Full System Scan: Use your operating system or another antivirus to check for malware.</li><li>Change Passwords: Update passwords for your accounts as a precaution.</li><li>Seek Professional Help: Consult with an expert if needed.</li></ul></section><section><h4>Final Thoughts on Malware</h4><p>Stay informed and vigilant to protect your devices and personal information.</p></section></div></details><div class="list"><details class="row q"><summary><span>Email</span><b>Unknown Email Attachment</b></summary><div class="open"><p class="text">You've received an email with the subject 'Important Invoice' containing a file attachment named 'invoice_details.zip'. You don't recognize the sender's address and weren't expecting any invoices.</p><div class="opts"><label class=""><input type="radio" name="en-a0" class="right" data-p="25">Delete email</label><label class=""><input type="radio" name="en-a0" class="wrong" data-p="-30">Open the file to see if it is important</label></div><div class="say good"><b>Good Choice! (+25)</b><p>Excellent! You correctly identified and reported an attempt to spread malware. This helps protect yourself and others.</p></div><div class="say bad"><b>Not the best choice (−30)</b><p>You clicked on a suspicious link which could have led to malware being installed on your system.</p><p>Malware was installed on your system.</p></div></div></details><details class="row q"><summary><span>Notifications</span><b>Antivirus Update Available</b></summary><div class="open"><p class="text">Your antivirus software is notifying you that a new security update is available. The update includes protection against recently discovered threats.</p><div class="opts"><label class=""><input type="radio" name="en-a1" class="wrong" data-p="-15">Remind me later</label><label class=""><input type="radio" name="en-a1" class="right" data-p="20">Update now</label></div><div class="say good"><b>Good Choice! (+20)</b><p>Good job! Keeping your antivirus up to date is essential for protecting against the latest threats.</p></div><div class="say bad"><b>Not the best choice (−15)</b><p>Postponing updates leaves your system vulnerable to known security threats that could have been patched.</p></div></div></details><details class="row q"><summary><span>Notifications</span><b>USB Device Detected</b></summary><div class="open"><p class="text">You've plugged in a USB drive that a colleague shared with you containing work files. Your computer is asking what you want to do with the device.</p><div class="opts"><label class=""><input type="radio" name="en-a2" class="right" data-p="30">Scan USB drive</label><label class=""><input type="radio" name="en-a2" class="wrong" data-p="-30">Open files directly</label></div><div class="say good"><b>Good Choice! (+30)</b><p>Excellent! Always scan external devices before accessing their files to prevent malware infections.</p></div><div class="say bad"><b>Not the best choice (−30)</b><p>Opening files from an unscanned USB drive is risky. Malware can spread this way without warning signs.</p><p>Malware from the USB drive could have infected your system.</p></div></div></details><details class="row q"><summary><span>Browser</span><b>Warning: Suspicious Download</b></summary><div class="open"><p class="text">You attempted to download software and your browser has flagged it as potentially harmful. The file is from an unknown publisher.</p><div class="opts"><label class=""><input type="radio" name="en-a3" class="wrong" data-p="-25">Continue anyway</label><label class=""><input type="radio" name="en-a3" class="right" data-p="20">Cancel download</label></div><div class="say good"><b>Good Choice! (+20)</b><p>Good decision! The file could have contained malware disguised as legitimate software.</p></div><div class="say bad"><b>Not the best choice (−25)</b><p>You downloaded a file from an untrusted source which could contain malware.</p><p>Your system could have been compromised with malware.</p></div></div></details><details class="row q"><summary><span>Notifications</span><b>Security Updates Available</b></summary><div class="open"><p class="text">Your operating system has important security updates ready to install. These patches fix critical vulnerabilities that could be exploited by malware.</p><div class="opts"><label class=""><input type="radio" name="en-a4" class="right" data-p="25">Install patches</label><label class=""><input type="radio" name="en-a4" class="wrong" data-p="-15">Schedule for later</label></div><div class="say good"><b>Good Choice! (+25)</b><p>Great job! Installing security patches protects your system from known vulnerabilities.</p></div><div class="say bad"><b>Not the best choice (−15)</b><p>Delaying security patches leaves your system vulnerable to exploits that could have been prevented.</p></div></div></details><details class="row q"><summary><span>Files</span><b>Suspicious File Found</b></summary><div class="open"><p class="text">You've discovered a suspicious file named 'INVOICE_urgent.exe' in your downloads folder. The file appears to have been downloaded recently but you don't remember downloading it.</p><div class="opts"><label class=""><input type="radio" name="en-a5" class="wrong" data-p="-35">Open the file to see what it contains</label><label class=""><input type="radio" name="en-a5" class="right" data-p="25">Delete the file</label></div><div class="say good"><b>Good Choice! (+25)</b><p>You've safely removed the potentially malicious file!</p></div><div class="say bad"><b>Not the best choice (−35)</b><p>You've executed a malicious file that contained ransomware!</p><p>Your files could have been encrypted by ransomware.</p></div></div></details><details class="row q"><summary><span>Files</span><b>Work Files Backup</b></summary><div class="open"><p class="text">You need to save an important project. Where should you store your critical work files for maximum security?</p><div class="opts"><label class=""><input type="radio" name="en-a6" class="right" data-p="30">Create multiple backups (saved on your computer and the internet)</label><label class=""><input type="radio" name="en-a6" class="wrong" data-p="-15">Save only on your computer</label></div><div class="say good"><b>Good Choice! (+30)</b><p>Excellent choice! Creating redundant backups ensures your data is protected against various threats.</p></div><div class="say bad"><b>Not the best choice (−15)</b><p>Storing files only locally puts them at risk of loss due to hardware failure and malware attacks.</p><p>Your data could now be vulnerable to loss.</p></div></div></details><details class="row q"><summary><span>Antivirus</span><b>SecureShield Antivirus</b></summary><div class="open"><div class="opts"><label><input type="checkbox" class="right scan" data-p="15">Run Quick Scan</label></div><div class="say good"><b>Trojan detected and removed! Threat has been quarantined. (+15)</b></div></div></details></div><div class="bar" hidden><p>Score: <b class="pts">0</b> of 190</p><progress max="190" value="0"></progress><p class="end" role="status"></p><button type="button" class="again">Play again</button></div><noscript><p class="note">Scoring needs JavaScript. The answers and explanations work without it.</p></noscript></div></div></section>
+<section class="band"><div class="in"><article class="two game"><div><h2>Password Perils</h2><p>Four accounts needed four passwords: bank, email, social media and work. The game stayed polite until the last one, then marked them all together.</p><p>It knew about keyboard runs, month names, football and, for the home crowd, &quot;tere&quot;, &quot;parool&quot; and &quot;tallinn&quot;. Using one password twice took 30 points off both accounts.</p><ul class="facts"><li><b>12</b>characters was the minimum</li><li><b>240</b>points for four strong, different passwords</li></ul></div><figure class="stack"><div class="shot"><img src="img/en/password.webp" alt="Two good passwords, then Summer2024 twice." loading="lazy"></div><figcaption>Two good passwords, then Summer2024 twice.</figcaption></figure></article>
+<form class="play" data-game="password"><p>Invent four passwords and have them marked. They are checked in your browser and sent nowhere, but don't type one you really use.</p><details class="theory"><summary>Read the theory slides</summary><div class="slides"><section><h4>What is Password Security?</h4><p>Password security is the practice of protecting your online accounts by using strong, unique passwords. Passwords are often the first line of defense against unauthorized access.</p></section><section><h4>Why is Password Security Important?</h4><ul><li>Data Breaches: Accounts with common passwords are easy targets for hackers.</li><li>Identity Theft: Weak passwords can lead to personal information and your identity being stolen.</li><li>Peace of Mind: Protect your privacy and enjoy a safer online experience.</li></ul></section><section><h4>Characteristics of Strong Passwords</h4><p>A strong password should:</p><ul><li>Compose of least 12 characters, but the longer, the safer</li><li>Contain a mix of uppercase and lowercase letters</li><li>Contain numbers and special symbols</li><li>Avoid commonly used words and phrases</li></ul></section><section><h4>Introducing Password Managers</h4><p>What are Password Managers? Password managers store and encrypt your passwords securely, helping you manage them easily.</p></section><section><h4>Popular Password Managers</h4><ul><li>LastPass: Offers strong security features and a user-friendly interface.</li><li>1Password: Great for families and teams with robust sharing options.</li><li>Dashlane: Includes a password health report.</li><li>Bitwarden: An open-source option.</li></ul></section><section><h4>Best Practices for Password Management</h4><ul><li>Enable two-factor authentication (2FA).</li><li>Regularly update passwords.</li><li>Use a unique password for each account, or:</li><li>Use a password manager to create and manage secure passwords.</li></ul></section></div></details><div class="pws"><div class="pw"><label for="en-banking">Banking Account</label><p>Create a highly secure password for your online banking account. This password protects your financial information and should be very strong.</p><input id="en-banking" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter password here"><div class="res" aria-live="polite"></div></div><div class="pw"><label for="en-email">Email Account</label><p>Create a password for your email account. This is a critical account as it's often used for password recovery of other accounts.</p><input id="en-email" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter password here"><div class="res" aria-live="polite"></div></div><div class="pw"><label for="en-social">Social Media Account</label><p>Create a password for your social media accounts. While these might seem less important, compromised social media can lead to identity theft or embarrassment.</p><input id="en-social" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter password here"><div class="res" aria-live="polite"></div></div><div class="pw"><label for="en-work">Work Email Account</label><p>Create a password for your work account. This password protects sensitive company information and should be very secure.</p><input id="en-work" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter password here"><div class="res" aria-live="polite"></div></div></div><button class="go">Mark all four</button><div class="bar" hidden><p>Score: <b class="pts">0</b> of 240</p><progress max="240" value="0"></progress><p class="end" role="status"></p><button type="button" class="again">Play again</button></div><noscript><p class="note">Scoring needs JavaScript. The answers and explanations work without it.</p></noscript></form></div></section>
+<section class="band rest"><div class="in"><h2>Everyone played as an animal</h2><p>New players were given a name made of an adjective, a colour and an animal, so the leaderboards read like a zoo inventory. Finishing a scenario earned a badge, and a perfect score earned another.</p><div class="two"><figure class="stack"><div class="shot"><img src="img/en/leaderboards.webp" alt="Top three per game. Ties shared a place." loading="lazy"></div><figcaption>Top three per game. Ties shared a place.</figcaption></figure><figure class="stack"><div class="shot"><img src="img/en/account.webp" alt="A profile, with one scenario still unfinished." loading="lazy"></div><figcaption>A profile, with one scenario still unfinished.</figcaption></figure><figure class="stack"><div class="shot"><img src="img/en/scenarios.webp" alt="The scenario list. Five to ten minutes each." loading="lazy"></div><figcaption>The scenario list. Five to ten minutes each.</figcaption></figure><figure class="stack"><div class="shot"><img src="img/en/home.webp" alt="The home page in Estonian, with the dark theme on." loading="lazy"></div><figcaption>The home page in Estonian, with the dark theme on.</figcaption></figure></div></div></section>
+<section class="band keep"><div class="in"><h2>Three habits to keep</h2><ol><li><h3>Ask through another door</h3><p>If a message worries you, contact the sender through an address or number you already had.</p></li><li><h3>Distrust the countdown</h3><p>Scams need you to hurry. Anything that expires in 24 hours can survive a phone call first.</p></li><li><h3>One account, one password</h3><p>Let a password manager remember them, and turn on two-factor authentication.</p></li></ol></div></section>
+</main>
+<footer><div class="in">Threat Academy, first built in April 2025. The screenshots show the real interface, filled with made-up players and scores. The emails in the game are training examples and have no connection to the companies named in them.</div></footer>
+</div>
+<div class="et" lang="et">
+<header class="band hero"><div class="in two">
+<div><h1>Threat Academy on suletud</h1><p class="lede">Kontod ja edetabelid on jäädavalt kadunud. Mängud jäid alles: kõiki kolme saab allpool mängida, aga midagi ei salvestata. Teame, millise mulje selline teade jätab, seega kontrolli seda nii, nagu mängud õpetasid.</p></div>
+<div class="mail q"><div class="msg"><div class="head"><p><b>Saatja: Threat Academy</b></p><p>Teema: Paneme uksed kinni</p></div><p>Tere, ja aitäh, et mängisid!</p><p>Threat Academy on tegevuse lõpetanud. Sisse logida enam ei saa ning sinu tulemusi ja saavutusmärke ei ole võimalik vaadata.</p><p>Sa ei pea midagi tegema. Pole linki, millele klõpsata, vormi, mida täita, ega tähtaega.</p><p>Jää umbusklikuks!<br>Threat Academy</p></div>
+<p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-hero" class="right" data-p="0">Päris info</label><label class="no"><input type="radio" name="et-hero" class="wrong" data-p="0">Õngitsuskiri</label></div>
+<div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>Tõese e-kirja tunnused:</p><ul><li>Ei sisalda kiireloomulisi või ebatavalisi palveid</li><li>Ei küsi tundlikku teavet</li><li>Pole midagi, millele klõpsata</li></ul></div><div class="say bad"><b>Hea vaist, aga see kiri on päris.</b><p>See ei taha sinult midagi. Kui mõni hilisem kiri palub sul uuesti Threat Academysse sisse logida, vali just see nupp.</p></div></div>
+</div></header>
+<main>
+<section class="band what"><div class="in two"><h2>Turvaline koht, kus valesti klõpsata</h2><div><p>Enamik inimesi kohtub oma esimese usutava pettusega tavalisel teisipäeval ja mängus on päris raha. Threat Academy tõi selle esimese kohtumise brauserimängu, kus halvim tagajärg oli punane kast ja kehvem tulemus.</p><p>Mängus oli kolm lühikest situatsiooni. Iga situatsioon algas mõne teooriaslaidiga, seejärel said enda ette postkasti, arvuti või tühja paroolivälja ja mäng vaatas, mida sa teed.</p></div></div></section>
+<section class="band"><div class="in"><article class="two game"><div><h2>Õngitsuskirjad</h2><p>Postkast, kus pooled kirjad valetasid. Seal oli peatatud pangakonto, viie miljoni eurone loteriivõit ja tegevjuht, kellel oli kohe vaja kinkekaarte. Nende vahel olid päris pakiteade ja kolleegi saadetud koosoleku protokoll.</p><p>Hiirega nupu kohal peatudes nägid, kuhu see tegelikult viib. Pärast iga otsust loetles mäng tunnused, mida märkasid või mis jäid märkamata.</p><ul class="facts"><li><b>16</b>kirja kogumis, igasse mängu loositi 8</li><li><b>3</b>viktoriiniküsimust poole mängu peal</li><li><b>150</b>punkti veatu mängu eest</li></ul></div><figure class="stack"><div class="shot"><img src="img/et/phishing.webp" alt="Saatja on pangauuendused.ee. Nupp viib aadressile bankupdate.com." loading="lazy"></div><figcaption>Saatja on pangauuendused.ee. Nupp viib aadressile bankupdate.com.</figcaption></figure></article>
+<div class="play" data-game="phishing"><p>Ava kiri ja otsusta. Siin on kõik 16 kirja ja nende järel kõik kuus viktoriiniküsimust. Liigu hiirega nupule või puuduta seda, et näha, kuhu see viib.</p><details class="theory"><summary>Loe teooriaslaide</summary><div class="slides"><section><h4>Mis on õngitsemine?</h4><p>Õngitsemine on petturlik katse saada olulist teavet, maskeerides end usaldusväärseks allikaks.</p></section><section><h4>Miks on õngitsemine ohuks ohvrile?</h4><ul><li>Rahaline kahju: ohvrid kaotavad tihti raha või annavad enesele teadmata juurdepääsu erinevatele kontodele.</li><li>Isikuandmete vargus: isiklikku teavet saab varastada ja kasutada petmiseks.</li><li>Ettevõtte maine: õngitsemise ohvriks sattumine võib kahjustada klientide usaldust ettevõtte vastu.</li></ul></section><section><h4>Õngitsuskirjade tunnused</h4><p>Jälgi järgmist õngitsuskatse tuvastamiseks:</p><ul><li>Üldistatud tervitused: e-kirjad, mis algavad näiteks fraasiga &quot;Austatud Klient&quot; sinu nime asemel.</li><li>Kiireloomulised palved: sõnumid, mis nõuavad kohest tegutsemist.</li><li>Kahtlased lingid: uuri linkide peal hiirega hõljudes, kas need viivad legitiimsetele veebilehtedele.</li><li>Halb grammatika ja kirjavead: paljudes õngitsuskirjades on õigekirja- või grammatikavigu.</li></ul></section><section><h4>Mida teha, kui kahtlustad et said õngitsuskirja?</h4><ul><li>Ära kliki linkidel: väldi linkide avamist ja manuste allalaadimist.</li><li>Kinnita saatja: võta ühendust otse saatjaga ametlike kanalite kaudu.</li><li>Teata e-kirjast: kasuta oma e-posti teenusepakkuja tööriistu, et teatada õngitsuskatsest.</li></ul></section><section><h4>Õngitsuskirja ohvriks langemise vältimine</h4><p>Rakenda järgmiseid tehnikaid, et jääda turvaliseks:</p><ul><li>Kasuta e-kirja filtreid: seadista rämpsposti filtrid nii, et need peataksid potentsiaalsed õngitsuskirjad.</li><li>Hari end ja teisi: hoia end kursis trendidega õngitsus- ja mõjutustaktikates.</li><li>Uuenda regulaarselt tarkvara: regulaarne uuendamine aitab kaasa sinu üldisele turvahoiakule.</li><li>Kasuta mitmeastmelist autentimist (2FA): lisa oma kontodele täiendav turvakiht.</li></ul></section><section><h4>Lõppsõnad õngitsemise kohta</h4><p>Ole alati ettevaatlik ja hinda e-kirju kriitilise pilguga enne tegutsemist.</p></section></div></details><div class="list"><details class="row q"><summary><span>turvahoiatused@pangauuendused.ee</span><b>KIIRE: Sinu pangakonto on peatatud</b></summary><div class="open"><div class="text">Lugupeetud klient,
+
+Meie turvaküsimuste tiim on tuvastanud ebatavalise tegevuse teie pangakontol. Teie konto on PEATATUD, et vältida volitamata tehinguid.
+
+Konto uuesti aktiveerimiseks klõpsake alloleval lingil ja kinnitage oma andmed 24 TUNNI jooksul või teie konto suletakse püsivalt:
+
+<button type="button" class="lure" data-u="bankupdate.com/verify?id=24531">KINNITA KONTO KOHE</button>
+
+Kinnitamata jätmisel konto sulgetakse püsivalt.
+
+Lugupidamisega,
+Panga turvatiim</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m0" class="wrong" data-p="0">Päris info</label><label class="no"><input type="radio" name="et-m0" class="right" data-p="15">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Üldine tervitus sinu nime asemel</li><li>Kajastab kiireloomulist tegevust</li><li>Sisaldab kahtlaseid linke</li><li>Kasutab ähvardavat keelt</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Üldine tervitus sinu nime asemel</li><li>Kajastab kiireloomulist tegevust</li><li>Sisaldab kahtlaseid linke</li><li>Kasutab ähvardavat keelt</li></ul></div></div></details><details class="row q"><summary><span>marko.tamm@sinufirma.ee</span><b>Eilse koosoleku protokoll</b></summary><div class="open"><div class="text">Tere Aleksander,
+
+Siin on eilse meeskonna arutelu koosoleku protokoll, nagu lubasin. Palun vaata see üle ja anna teada, kui soovid midagi lisada, enne kui saadan need kogu meeskonnale.
+
+Esitlus läks väga hästi - tubli töö!
+
+Räägime hiljem,
+Marko</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m1" class="right" data-p="15">Päris info</label><label class="no"><input type="radio" name="et-m1" class="wrong" data-p="0">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Isiklik tervitus sinu nimega</li><li>Viitab oodatavale ärilisele tegevusele</li><li>E-kiri tuleb teadaolevalt kontaktilt</li><li>Ei sisalda kiireloomulisi või ebatavalisi palveid</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Isiklik tervitus sinu nimega</li><li>Viitab oodatavale ärilisele tegevusele</li><li>E-kiri tuleb teadaolevalt kontaktilt</li><li>Ei sisalda kiireloomulisi või ebatavalisi palveid</li></ul></div></div></details><details class="row q"><summary><span>claims@winnerlottery.net</span><b>ÕNNITLEME! Oled võitnud 5 000 000,00 €!</b></summary><div class="open"><div class="text">ÕNNITLEME ÕNNELIKKU VÕITJAT!!!
+
+Teie e-posti aadress on juhuslikult valitud RAHVUSVAHELISE LOTERII võitjaks, mille peaauhind on 5 000 000,00 € (VIIS MILJONIT EUROT)!!!
+
+Auhinna lunastamiseks saatke vastus koos järgmise teabega:
+- Täisnimi
+- Kodune aadress
+- Telefoninumber
+- ID/passi koopia
+- Pangakonto andmed ülekandeks
+
+VASTA KOHE, kuna lunastamata auhinnad aeguvad 48 TUNNI jooksul!!!
+
+Rahvusvaheline Loterii Komisjon</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m2" class="wrong" data-p="0">Päris info</label><label class="no"><input type="radio" name="et-m2" class="right" data-p="15">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Pakub ootamatut auhinda</li><li>Pakkumine tundub liiga hea, et tõsi olla</li><li>E-posti aadress ei vasta ettevõtte domeenile</li><li>Küsib tundlikku isiklikku teavet</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Pakub ootamatut auhinda</li><li>Pakkumine tundub liiga hea, et tõsi olla</li><li>E-posti aadress ei vasta ettevõtte domeenile</li><li>Küsib tundlikku isiklikku teavet</li></ul></div></div></details><details class="row q"><summary><span>it-help@techsupport-dept.com</span><b>Vajalik tegevus: Teie parool aegub täna</b></summary><div class="open"><div class="text">Lugupeetud kasutaja,
+
+See on automaatne teade IT-toelt. Teie süsteemi parool aegub täna.
+
+Et vältida juurdepääsu kaotamist ettevõtte ressurssidele, uuendage oma parool kohe, klõpsates alloleval lingil:
+
+<button type="button" class="lure" data-u="password.xyz/reset">UUENDA PAROOL</button>
+
+Peate sisestama oma praeguse kasutajanime ja parooli, seejärel looma uue parooli.
+
+Täname,
+IT-tugi</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m3" class="wrong" data-p="0">Päris info</label><label class="no"><input type="radio" name="et-m3" class="right" data-p="15">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Küsib sinu kasutajanime ja parooli</li><li>E-posti aadress ei vasta ettevõtte domeenile</li><li>Üldine tervitus sinu nime asemel</li><li>Kajastab kiireloomulist tegevust</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Küsib sinu kasutajanime ja parooli</li><li>E-posti aadress ei vasta ettevõtte domeenile</li><li>Üldine tervitus sinu nime asemel</li><li>Kajastab kiireloomulist tegevust</li></ul></div></div></details><details class="row q"><summary><span>orders@amazon.com</span><b>Teie tellimus #A28752 on välja saadetud</b></summary><div class="open"><div class="text">Tere Alex,
+
+Hea uudis! Teie hiljutine Amazoni tellimus #A28752 on teele pandud.
+
+Eeldatav kohaletoimetamise aeg: 10. september 2025
+
+Tellimuse kokkuvõte:
+- Bluetooth-kõrvaklapid
+- Telefonilaadija
+
+Jälgi oma pakki: <button type="button" class="lure" data-u="amazon.com/track?id=41432">Jälgi pakki</button>
+
+Kui teil on küsimusi oma tellimuse kohta, külastage meie abikeskust aadressil amazon.com/help.
+
+Täname teid meiega ostlemise eest!
+
+Amazoni tiim</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m4" class="right" data-p="15">Päris info</label><label class="no"><input type="radio" name="et-m4" class="wrong" data-p="0">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Sisaldab infot tellimuse kohta</li><li>Viitab oodatavale ärilisele tegevusele</li><li>Ei küsi tundlikku teavet</li><li>Pakub õiget kontaktteavet</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Sisaldab infot tellimuse kohta</li><li>Viitab oodatavale ärilisele tegevusele</li><li>Ei küsi tundlikku teavet</li><li>Pakub õiget kontaktteavet</li></ul></div></div></details><details class="row q"><summary><span>jaan.tamm@company-mgmt.net</span><b>Kiire palve - Vajan abi kohe</b></summary><div class="open"><div class="text">Tere,
+
+Olen konfidentsiaalsel koosolekul ja vajan kiiresti teie abi. Pean saatma kingituskaarte mõnele olulisele kliendile üllatusena, kuid ei saa seda teha oma telefonist.
+
+Kas saaksite osta 5 x 100 € Apple'i kingituskaarti ja saata mulle koodid ASAP? Ma hüvitan summa teile täna.
+
+See on ajakriitiline, palun hoidke seda konfidentsiaalsena ja kinnitage kohe, et saate aidata.
+
+Jaan Tamm
+Tegevjuht</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m5" class="wrong" data-p="0">Päris info</label><label class="no"><input type="radio" name="et-m5" class="right" data-p="15">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Teeb ebatavalise palve</li><li>Kajastab kiireloomulist tegevust</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Teeb ebatavalise palve</li><li>Kajastab kiireloomulist tegevust</li></ul></div></div></details><details class="row q"><summary><span>billing@netflix.com</span><b>Netflix: Sinu igakuine tellimuse pikendamine</b></summary><div class="open"><div class="text">Tere Alex,
+
+Teie Netflixi igakuine tellimus uueneb automaatselt 15. septembril 2025.
+
+Tellimuse üksikasjad:
+- Pakett: Standard HD
+- Igakuine tasu: 13.99 €
+- Makseviis: Visa, lõpp 4321
+
+Kui soovite oma kontot vaadata või tellimust muuta, logige sisse aadressil netflix.com.
+
+Täname, et olete Netflixi liige!
+
+Netflixi meeskond
+customerservice@netflix.com</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m6" class="right" data-p="15">Päris info</label><label class="no"><input type="radio" name="et-m6" class="wrong" data-p="0">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Isiklik tervitus sinu nimega</li><li>Sisaldab täpseid konto andmeid</li><li>Viitab oodatavale ärilisele tegevusele</li><li>Pakub selgeid, mittekiireloomulisi järgmisi samme</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Isiklik tervitus sinu nimega</li><li>Sisaldab täpseid konto andmeid</li><li>Viitab oodatavale ärilisele tegevusele</li><li>Pakub selgeid, mittekiireloomulisi järgmisi samme</li></ul></div></div></details><details class="row q"><summary><span>file-share@googledrive.service-alert.com</span><b>Uus jagatud dokument vajab kiiret läbivaatamist</b></summary><div class="open"><div class="text">Tere,
+
+Dokument pealkirjaga &quot;Finantsaruanne_2023.docx&quot; on sinuga jagatud Google Drive'is.
+
+Dokument vajab teie kiiret läbivaatamist ja heakskiitu 2 tunni jooksul.
+
+Juurdepääsuks laadige alla manus või klõpsake siin:
+
+<button type="button" class="lure" data-u="googledrive.service-alert.com/download/file?id=45">VAATA DOKUMENTI</button>
+
+Selle turvalise dokumendi vaatamiseks logige sisse oma ettevõtte Google'i kontoga.
+
+Google Drive'i meeskond</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m7" class="wrong" data-p="0">Päris info</label><label class="no"><input type="radio" name="et-m7" class="right" data-p="15">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Sisaldab kahtlast manust</li><li>Üldine tervitus sinu nime asemel</li><li>Sisaldab mitmeid grammatika- või kirjavigu</li><li>E-posti aadress ei vasta ettevõtte domeenile</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Sisaldab kahtlast manust</li><li>Üldine tervitus sinu nime asemel</li><li>Sisaldab mitmeid grammatika- või kirjavigu</li><li>E-posti aadress ei vasta ettevõtte domeenile</li></ul></div></div></details><details class="row q"><summary><span>maksmised@finants-arved.ee</span><b>KIIRE: Teie arve vajab kohest tasumist!</b></summary><div class="open"><div class="text">Tere ettevõtte raamatupidaja,
+
+Teile saadetakse see teade, et informeerida teid maksmata arvest #INV-29875. Teie maksetähtaeg on MÖÖDUNUD ja teie konto on määratud VIIVITUSES olevaks.
+
+Tasu kohe, et vältida täiendavaid hilistasusid ja juriidilisi probleeme:
+
+Arve summa: 1,289.99 €
+Maksetähtaeg: 3 päeva tagasi
+
+Maksmiseks avage manustatud arve või klõpsake siin:
+
+<button type="button" class="lure" data-u="invoicepayment.com/verify">MAKSA ARVE</button>
+
+Tähelepanu: Teie teenused peatatakse 24 tunni jooksul, kui makse ei laeku.
+
+Finantsosakond</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m8" class="wrong" data-p="0">Päris info</label><label class="no"><input type="radio" name="et-m8" class="right" data-p="15">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Sisaldab kahtlast manust</li><li>Kajastab kiireloomulist tegevust</li><li>Kasutab ähvardavat keelt</li><li>E-posti aadress ei vasta ettevõtte domeenile</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Sisaldab kahtlast manust</li><li>Kajastab kiireloomulist tegevust</li><li>Kasutab ähvardavat keelt</li><li>E-posti aadress ei vasta ettevõtte domeenile</li></ul></div></div></details><details class="row q"><summary><span>recruitment@career-oportunity.net</span><b>KIIRE: Eksklusiivne tööpakkumine kõrge palgaga!</b></summary><div class="open"><div class="text">Tere tulevane kolleeg,
+
+Meil ON HEA MEEL teatada, et oleme teie LinkedIn profiili vaadanud ja soovime pakkuda teile KOHEST tööd meie rahvusvahelises ettevõttes!
+
+Pakkumine:
+- Positsioon: Kõrgem juhtimiskoht
+- Palk: 15,000 € kuus + boonused
+- Töö asukoht: Kaugtöö / Teie valikul
+- Nõudmised: PUUDUB eelnev kogemus, koolitus toimub töö käigus
+
+Alustamiseks vajame järgmist:
+- Täielik CV
+- Isikukoodi või passi koopia
+- Pangakonto andmed töötasu maksmiseks
+
+KLÕPSAKE SIIA, ET KINNITADA OMA HUVI JA ALUSTADA KOHE!
+
+ÄRA JÄTA VASTAMATA, need positsioonid täituvad kiiresti!
+
+Parimad soovid,
+HR osakond</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m9" class="wrong" data-p="0">Päris info</label><label class="no"><input type="radio" name="et-m9" class="right" data-p="15">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Pakkumine tundub liiga hea, et tõsi olla</li><li>Küsib tundlikku isiklikku teavet</li><li>E-posti aadress ei vasta ettevõtte domeenile</li><li>Sisaldab mitmeid grammatika- või kirjavigu</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>Pakkumine tundub liiga hea, et tõsi olla</li><li>Küsib tundlikku isiklikku teavet</li><li>E-posti aadress ei vasta ettevõtte domeenile</li><li>Sisaldab mitmeid grammatika- või kirjavigu</li></ul></div></div></details><details class="row q"><summary><span>uudiskiri@tech-news.net</span><b>Tehnikauudised nädalane uudiskiri: Uusimad innovatsioonid</b></summary><div class="open"><div class="text">Tere Aleksander,
+
+Täname, et olete Tehnikauudised uudiskirja tellija. Siin on nädala kõige huvitavamad tehnoloogiauudised:
+
+1. Apple uuendas MacBookide seeriat - lugege ülevaadet
+2. Uued tehisintellekti tööriistad muudavad pilditöötluse lihtsamaks
+3. Top 5 küberturvalisuse trendi 2023. aastal
+
+Soovitame ka meie uusimat artiklit pealkirjaga &quot;Kuidas kaitsta oma digitaalset identiteeti&quot; - lugege siin.
+
+Tellimusega seotud küsimustes võtke meiega ühendust aadressil klienditugi@tech-news.net
+
+Head lugemist!
+Tech-News.net toimetus
+
+<button type="button" class="lure" data-u="tech-news.net/unsubscribe?ref=9854">Uudiskirjast loobumiseks kliki siia</button></div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m10" class="right" data-p="15">Päris info</label><label class="no"><input type="radio" name="et-m10" class="wrong" data-p="0">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Viitab oodatavale ärilisele tegevusele</li><li>Ei sisalda kiireloomulisi või ebatavalisi palveid</li><li>Ei küsi tundlikku teavet</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Viitab oodatavale ärilisele tegevusele</li><li>Ei sisalda kiireloomulisi või ebatavalisi palveid</li><li>Ei küsi tundlikku teavet</li></ul></div></div></details><details class="row q"><summary><span>turvalisus@microsft-support.com</span><b>TEIE KONTO LIGIPÄÄS AEGUB - Parooli uuendamine on vajalik</b></summary><div class="open"><div class="text">Lugupeetud kasutaja,
+
+Meie automaatne süsteemi jälgimine tuvastas, et teie Microsoft konto parool aegub 24 tunni jooksul.
+
+VÕIME LÕPETADA TEIE JUURDEPÄÄSU kõigile Microsoft platvormidele, kui parooli ei uuendata kiiresti.
+
+Vajutage allpool olevat nuppu, et kinnitada oma isik ja määrata uus turvaline parool:
+
+<button type="button" class="lure" data-u="microsoft-support.com/download">UUENDA OMA PAROOL KOHE</button>
+
+Mõned meiega seotud teenused, nagu OneDrive, Outlook ja Teams võivad juba kättesaamatuks muutuda.
+
+Microsoft turvalisuse meeskond
+Support-ID: MS29781</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m11" class="wrong" data-p="0">Päris info</label><label class="no"><input type="radio" name="et-m11" class="right" data-p="15">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>E-posti aadress ei vasta ettevõtte domeenile</li><li>Üldine tervitus sinu nime asemel</li><li>Kajastab kiireloomulist tegevust</li><li>Sisaldab kahtlaseid linke</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>E-posti aadress ei vasta ettevõtte domeenile</li><li>Üldine tervitus sinu nime asemel</li><li>Kajastab kiireloomulist tegevust</li><li>Sisaldab kahtlaseid linke</li></ul></div></div></details><details class="row q"><summary><span>kristiina.saar@sinufirma.ee</span><b>Koosoleku kutse: Kvartali müügiülevaade - E, 12. juuni</b></summary><div class="open"><div class="text">Tere Aleksander,
+
+Loodan, et sul läheb hästi. Soovin kutsuda sind meie kvartaalsele müügiülevaate koosolekule, mis toimub esmaspäeval, 12. juunil kell 14:00-15:30.
+
+Asukoht: Konverentsiruum A või Teams'i kaudu
+
+Päevakord:
+1. Q2 tulemuste ülevaade
+2. Kolme parima kliendijuhtumi analüüs
+3. Q3 eesmärkide seadmine
+
+Palun anna mulle teada, kas saad osaleda, et saaksin osalejate nimekirja uuendada.
+
+Parimad soovid,
+Kristiina Saar
+Müügijuht
+Tel: 555 0123</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m12" class="right" data-p="15">Päris info</label><label class="no"><input type="radio" name="et-m12" class="wrong" data-p="0">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Viitab oodatavale ärilisele tegevusele</li><li>Isiklik tervitus sinu nimega</li><li>E-kiri tuleb teadaolevalt kontaktilt</li><li>Pakub selgeid, mittekiireloomulisi järgmisi samme</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Viitab oodatavale ärilisele tegevusele</li><li>Isiklik tervitus sinu nimega</li><li>E-kiri tuleb teadaolevalt kontaktilt</li><li>Pakub selgeid, mittekiireloomulisi järgmisi samme</li></ul></div></div></details><details class="row q"><summary><span>tagasimaksed@maksu-amnet.ee</span><b>TEATIS: Teie maksutulu tagasimakse on kinnitatud</b></summary><div class="open"><div class="text">Maksu- ja Tolliameti teatis
+
+Lugupeetud maksumaksja,
+
+Teavitame Teid, et olete õigustatud saama 847,23 € suurust maksutagastust eelmise aasta deklaratsiooni alusel.
+
+Tagasimakse väljamaksmiseks peate kinnitama oma pangakonto andmed 48 tunni jooksul, et vältida viivitusi.
+
+<button type="button" class="lure" data-u="tax-refund.com/verify">KINNITAGE OMA TAGASIMAKSE SIIT</button>
+
+Klõpsake ülaltoodud lingil ja sisestage oma:
+- Isikukood
+- Pangakonto number
+- Online pangakonto parool (ainult verifitseerimiseks)
+
+Täname koostöö eest.
+
+Maksu- ja Tolliamet
+Klienditeenindus</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m13" class="wrong" data-p="0">Päris info</label><label class="no"><input type="radio" name="et-m13" class="right" data-p="15">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>E-posti aadress ei vasta ettevõtte domeenile</li><li>Kajastab kiireloomulist tegevust</li><li>Küsib tundlikku isiklikku teavet</li><li>Sisaldab kahtlaseid linke</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri oli õngitsuskatse.</p><p>Õngitsuse tunnused:</p><ul><li>E-posti aadress ei vasta ettevõtte domeenile</li><li>Kajastab kiireloomulist tegevust</li><li>Küsib tundlikku isiklikku teavet</li><li>Sisaldab kahtlaseid linke</li></ul></div></div></details><details class="row q"><summary><span>notifications@linkedin.com</span><b>Märten Kask soovib ühenduda LinkedInis</b></summary><div class="open"><div class="text">Tere Aleksander,
+
+Märten Kask (Müügijuht ettevõttes TechSolutions OÜ) soovib lisada teid oma võrgustikku LinkedInis.
+
+Sõnum Märtenilt:
+&quot;Tere Aleksander! Märkasin, et töötame sarnases valdkonnas ja arvan, et meil võiks olla huvitavaid koostöövõimalusi. Oleks tore ühendust võtta.&quot;
+
+<button type="button" class="lure" data-u="linkedin.com/invitations?id=563&amp;action=confirm">KINNITA ÜHENDUS</button>   <button type="button" class="lure" data-u="linkedin.com/profiles?id=85913">VAATA PROFIILI</button>
+
+LinkedIni kasutamine on lihtsam, kui teie võrgustik on suurem. Sarnased huvid ja kontaktid võivad avada uusi võimalusi.
+
+Tervitustega,
+Teie LinkedIn meeskond</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m14" class="right" data-p="15">Päris info</label><label class="no"><input type="radio" name="et-m14" class="wrong" data-p="0">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Viitab oodatavale ärilisele tegevusele</li><li>E-kiri tuleb teadaolevalt kontaktilt</li><li>Ei sisalda kiireloomulisi või ebatavalisi palveid</li><li>Ei küsi tundlikku teavet</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Viitab oodatavale ärilisele tegevusele</li><li>E-kiri tuleb teadaolevalt kontaktilt</li><li>Ei sisalda kiireloomulisi või ebatavalisi palveid</li><li>Ei küsi tundlikku teavet</li></ul></div></div></details><details class="row q"><summary><span>security@google.com</span><b>Google turvateade: Uus sisselogimine teie kontole</b></summary><div class="open"><div class="text">Google turvateade
+
+Tere Aleksander,
+
+Tuvastasime äsja uue sisselogimise teie Google'i kontole.
+
+Uus sisselogimine:
+Kuupäev: 18. aprill 2025, 15:47
+Seade: Windows PC
+Asukoht: Tallinn, Eesti (teie tavaline asukoht)
+Brauser: Chrome
+
+Kui see olite teie, pole vaja midagi teha.
+
+Kui see POLNUD teie, siis keegi teine võib teie kontole ligi pääseda. Kaitsmiseks:
+
+<button type="button" class="lure" data-u="google.com/account/security">KONTROLLI TEGEVUST</button>
+
+Täname, et hoiate oma konto turvalisust.
+
+Google turvalisuse meeskond</div><p class="ask">Kas see e-kiri sisaldab päris infot või on see õngitsuskiri?</p><div class="picks"><label class="ok"><input type="radio" name="et-m15" class="right" data-p="15">Päris info</label><label class="no"><input type="radio" name="et-m15" class="wrong" data-p="0">Õngitsuskiri</label></div><div class="say good"><b>Õige! Tubli töö selle kirja tuvastamisel.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Viitab oodatavale ärilisele tegevusele</li><li>E-kiri tuleb teadaolevalt kontaktilt</li><li>Pakub selgeid, mittekiireloomulisi järgmisi samme</li><li>Pakub õiget kontaktteavet</li></ul></div><div class="say bad"><b>Vale. Vaatame, miks see oli vale.</b><p>See e-kiri sisaldas päris infot.</p><p>Tõese e-kirja tunnused:</p><ul><li>Viitab oodatavale ärilisele tegevusele</li><li>E-kiri tuleb teadaolevalt kontaktilt</li><li>Pakub selgeid, mittekiireloomulisi järgmisi samme</li><li>Pakub õiget kontaktteavet</li></ul></div></div></details></div><h3>Kõik kuus viktoriiniküsimust</h3><div class="list"><details class="row q"><summary><b>Mida peaksid tegema, kui sa pole kindel, kas e-kiri on õngitsuskatse?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="et-q1" class="wrong" data-p="0">Avama lingid, et kontrollida, kas need on turvalised</label><label class=""><input type="radio" name="et-q1" class="wrong" data-p="0">Vastama otse ja küsima, kas see on õige</label><label class=""><input type="radio" name="et-q1" class="right" data-p="10">Võtma ühendust oletatava saatjaga läbi teadaoleva ametliku kanali</label><label class=""><input type="radio" name="et-q1" class="wrong" data-p="0">Laadima alla ja skannima kõik manused viirusetõrjega</label></div><div class="say good"><b>Õige vastus!</b><p>Kontrolli alati ametlike kanalite kaudu (ettevõtte veebileht või telefoninumber, mida saad kindlasti usaldada). Ära kunagi kliki kahtlastel linkidel ega laadi alla manuseid e-kirjadest, mille sisus sa pole kindel.</p></div><div class="say bad"><b>Mitte päris õige.</b><p>Kontrolli alati ametlike kanalite kaudu (ettevõtte veebileht või telefoninumber, mida saad kindlasti usaldada). Ära kunagi kliki kahtlastel linkidel ega laadi alla manuseid e-kirjadest, mille sisus sa pole kindel.</p></div></div></details><details class="row q"><summary><b>Milline neist EI OLE tavaliselt õngitsuskirja tunnus?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="et-q2" class="wrong" data-p="0">Kiireloomuline üleskutse tegutsemisele</label><label class=""><input type="radio" name="et-q2" class="right" data-p="10">Isiklik tervitus sinu õige nimega</label><label class=""><input type="radio" name="et-q2" class="wrong" data-p="0">Valesti kirjutatud ettevõtte nimi</label><label class=""><input type="radio" name="et-q2" class="wrong" data-p="0">Parooli või isikliku teabe küsimine</label></div><div class="say good"><b>Õige vastus!</b><p>Isikustatud tervitused (kasutades sinu õiget nime) on tavaliselt õigete e-kirjade tunnus, kuigi ka keerukamad õngitsuskirjad võivad seda kasutada. Kontrolli alati mitut tunnust.</p></div><div class="say bad"><b>Mitte päris õige.</b><p>Isikustatud tervitused (kasutades sinu õiget nime) on tavaliselt õigete e-kirjade tunnus, kuigi ka keerukamad õngitsuskirjad võivad seda kasutada. Kontrolli alati mitut tunnust.</p></div></div></details><details class="row q"><summary><b>Mida peaksid kontrollima, kui saad ootamatu e-kirja koos lingiga?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="et-q3" class="right" data-p="10">Hoia kursorit lingi kohal, et näha tegelikku sihtkoha URL-i enne klikkimist</label><label class=""><input type="radio" name="et-q3" class="wrong" data-p="0">Kliki lingil inkognito režiimis</label><label class=""><input type="radio" name="et-q3" class="wrong" data-p="0">Vasta e-kirjale ja küsi, kas see on õige</label><label class=""><input type="radio" name="et-q3" class="wrong" data-p="0">Ava link telefonis, mitte arvutis</label></div><div class="say good"><b>Õige vastus!</b><p>Hoia alati enne klikkimist kursorit linkide kohal, et näha nende tegelikku sihtkohta. See aitab sul tuvastada, kas link viib kahtlasele või ootamatule veebilehele.</p></div><div class="say bad"><b>Mitte päris õige.</b><p>Hoia alati enne klikkimist kursorit linkide kohal, et näha nende tegelikku sihtkohta. See aitab sul tuvastada, kas link viib kahtlasele või ootamatule veebilehele.</p></div></div></details><details class="row q"><summary><b>Milline neist on õige e-kirja tunnus?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="et-q4" class="wrong" data-p="0">E-kiri, mis nõuab kohest tegutsemist, et vältida konto sulgemist</label><label class=""><input type="radio" name="et-q4" class="wrong" data-p="0">Saatja e-posti aadress tasuta teenusepakkujalt nagu gmail.com</label><label class=""><input type="radio" name="et-q4" class="right" data-p="10">Järjepidev kaubamärgi kasutus ja täpsed kontaktandmed</label><label class=""><input type="radio" name="et-q4" class="wrong" data-p="0">Mitu vastuvõtjat CC-väljal, keda sa ei tunne</label></div><div class="say good"><b>Õige vastus!</b><p>Õiged e-kirjad säilitavad tavaliselt järjepideva kaubamärgi kasutuse ettevõttega, kelle nimel nad väidavad end olevat, ja sisaldavad täpseid kontaktandmeid.</p></div><div class="say bad"><b>Mitte päris õige.</b><p>Õiged e-kirjad säilitavad tavaliselt järjepideva kaubamärgi kasutuse ettevõttega, kelle nimel nad väidavad end olevat, ja sisaldavad täpseid kontaktandmeid.</p></div></div></details><details class="row q"><summary><b>Milline tava pakub parimat kaitset õngitsuskatsete vastu?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="et-q5" class="wrong" data-p="0">Ainult isikliku arvuti kasutamine e-posti jaoks</label><label class=""><input type="radio" name="et-q5" class="right" data-p="10">Mitme kaitsetaseme rakendamine, sealhulgas e-posti filtreerimine, täiendava info kogumine ja mitmeastmeline autentimine</label><label class=""><input type="radio" name="et-q5" class="wrong" data-p="0">Paroolide muutmine igal nädalal</label><label class=""><input type="radio" name="et-q5" class="wrong" data-p="0">Mitte kunagi e-kirjades olevatele linkidele klõpsamine</label><label class=""><input type="radio" name="et-q5" class="wrong" data-p="0">E-posti kontrollimine ainult turvalistes võrkudes</label></div><div class="say good"><b>Õige vastus!</b><p>Mitmekihiline turbelähenemine, mis ühendab tehnilisi lahendusi regulaarse kasutajakoolitusega, pakub kõige tõhusamat kaitset õngitsusrünnakute vastu.</p></div><div class="say bad"><b>Mitte päris õige.</b><p>Mitmekihiline turbelähenemine, mis ühendab tehnilisi lahendusi regulaarse kasutajakoolitusega, pakub kõige tõhusamat kaitset õngitsusrünnakute vastu.</p></div></div></details><details class="row q"><summary><b>Mida peaksid tegema, kui kahtlustad, et oled langenud õngitsusrünnaku ohvriks?</b></summary><div class="open"><div class="opts"><label class=""><input type="radio" name="et-q6" class="right" data-p="10">Muutma kohe paroole ja teavitama IT-turvatiimi</label><label class=""><input type="radio" name="et-q6" class="wrong" data-p="0">Kustutama e-kirja, et oht eemaldada</label><label class=""><input type="radio" name="et-q6" class="wrong" data-p="0">Ignoreerima seda, kui kohe probleeme ei teki</label><label class=""><input type="radio" name="et-q6" class="wrong" data-p="0">Vastama saatjale, et kinnitada, kas see oli õige</label><label class=""><input type="radio" name="et-q6" class="wrong" data-p="0">Muretsema ainult siis, kui jagasid finantsteavet</label></div><div class="say good"><b>Õige vastus!</b><p>Kui kahtlustad, et oled langenud õngitsusrünnaku ohvriks, muuda kohe ohustatud paroole ja teavita oma IT-turvatiimi, et nad saaksid jälgida kahtlast tegevust ja võtta asjakohaseid meetmeid.</p></div><div class="say bad"><b>Mitte päris õige.</b><p>Kui kahtlustad, et oled langenud õngitsusrünnaku ohvriks, muuda kohe ohustatud paroole ja teavita oma IT-turvatiimi, et nad saaksid jälgida kahtlast tegevust ja võtta asjakohaseid meetmeid.</p></div></div></details></div><div class="bar" hidden><p>Punktid: <b class="pts">0</b> / 300</p><progress max="300" value="0"></progress><p class="end" role="status"></p><button type="button" class="again">Mängi uuesti</button></div><noscript><p class="note">Punktide lugemiseks on vaja JavaScripti. Vastused ja selgitused töötavad ka ilma selleta.</p></noscript></div></div></section>
+<section class="band alt"><div class="in"><article class="two game flip"><div><h2>Pahavara</h2><p>Väike mänguarvuti, kus läks korraga palju valesti: kahtlane manus, kolleegi USB-pulk, allalaadimine, mida brauser ei usaldanud, ja uuendused, mis võisid alati homseni oodata.</p><p>Faili ARVE_kiire.exe avamine uudishimust maksis 35 punkti. Kui viirusekontroll jäi tegemata, kaotasid punkte päris lõpus, kui arvasid, et kõik on juba tehtud.</p><ul class="facts"><li><b>7</b>otsust viies töölauarakenduses</li><li><b>190</b>punkti puhta arvuti eest</li></ul></div><figure class="stack"><div class="shot"><img src="img/et/malware-desktop.webp" alt="Töölaud ja see, mis ootas allalaadimiste kaustas." loading="lazy"></div><div class="shot"><img src="img/et/malware-file.webp" alt="Töölaud ja see, mis ootas allalaadimiste kaustas." loading="lazy"></div><figcaption>Töölaud ja see, mis ootas allalaadimiste kaustas.</figcaption></figure></article>
+<div class="play" data-game="malware"><p>Ava iga teade ja tee valik. Ära unusta viirusekontrolli.</p><details class="theory"><summary>Loe teooriaslaide</summary><div class="slides"><section><h4>Mis on pahavara?</h4><p>Pahavara (inglise keeles malware, lühend sõnadest malicious software) on mis tahes tarkvara, mis on teadlikult loodud kahjustama arvutit, serverit või arvutivõrku.</p></section><section><h4>Pahavara tüübid</h4><ul><li>Viirused: programmid, mis paljunevad ja levivad teistele failidele.</li><li>Ussid: sarnased viirustele, kuid võivad levida ilma, et arvutikasutaja süsteemiga suhtleks.</li><li>Trooja hobused: maskeeritud legitiimseks tarkvaraks, et kasutajaid nende käivitamiseks petta.</li><li>Lunavara: lukustab või krüpteerib failid ja nõuab juurdepääsu tagasi saamiseks lunaraha.</li></ul></section><section><h4>Märgid, et su seade võib olla nakatunud</h4><p>Otsi neid pahavaraga nakatumise tunnuseid:</p><ul><li>Süsteemi aeglustumine: seade muutub järjest aeglasemaks.</li><li>Hüpikreklaamid: ootamatult ilmub üha rohkem reklaame.</li><li>Volitamata tegevused: seletamatud ostud või muudatused kontodel.</li></ul></section><section><h4>Kuidas end pahavara eest kaitsta</h4><ul><li>Hoia tarkvara uuendatuna: uuenda regulaarselt oma operatsioonisüsteemi ja rakendusi.</li><li>Ole allalaadimistega ettevaatlik: laadi tarkvara alla ainult usaldusväärsetest allikatest.</li><li>Kuigi sisseehitatud viirusetõrje on tavaliselt piisav, pead siiski olema nutikas, ettevaatlik ja teadlik:</li><li>ära külasta kahtlaseid veebisaite</li><li>ära laadi alla soovimatuid faile</li><li>ära klõpsa linke e-kirjades või sotsiaalmeedia sõnumites</li></ul></section><section><h4>Mida teha, kui kahtlustad pahavaraga nakatumist?</h4><p>Rakenda kohe järgmisi meetmeid:</p><ul><li>Ühenda internetist lahti: vältid edasist kahju ja andmevargust.</li><li>Tee täielik süsteemi skaneering: kasuta oma operatsioonisüsteemi või muud viirusetõrjet pahavara kontrollimiseks.</li><li>Muuda paroole: värskenda oma kontode paroole ettevaatusabinõuna.</li><li>Pöördu professionaali poole: vajadusel konsulteeri eksperdiga.</li></ul></section><section><h4>Lõppmärkused pahavara kohta</h4><p>Ole teadlik ja valvas, et kaitsta oma seadmeid ja isiklikku teavet.</p></section></div></details><div class="list"><details class="row q"><summary><span>E-post</span><b>Tundmatu e-kirja manus</b></summary><div class="open"><p class="text">Oled saanud e-kirja teemaga 'Tähtis arve', mis sisaldab failimanust nimega 'arve_andmed.zip'. Sa ei tunne saatja aadressi ega oodanud ühtegi arvet.</p><div class="opts"><label class=""><input type="radio" name="et-a0" class="right" data-p="25">Kustuta e-kiri</label><label class=""><input type="radio" name="et-a0" class="wrong" data-p="-30">Ava link</label></div><div class="say good"><b>Hea valik! (+25)</b><p>Suurepärane! Tuvastasid ja teatasid õigesti katse levitada pahavara. See aitab kaitsta nii sind kui ka teisi.</p></div><div class="say bad"><b>Halb otsus! (−30)</b><p>Klõpsasid kahtlasel lingil, mis oleks võinud põhjustada pahavara installimise sinu arvutisse.</p><p>Sinu arvuti võis nakatuda pahavaraga.</p></div></div></details><details class="row q"><summary><span>Teavitused</span><b>Viirusetõrje uuendus saadaval</b></summary><div class="open"><p class="text">Sinu viirusetõrje tarkvara teavitab, et saadaval on turvauuendus. Uuendus sisaldab kaitset hiljuti avastatud ohtude eest.</p><div class="opts"><label class=""><input type="radio" name="et-a1" class="wrong" data-p="-15">Tuleta hiljem meelde</label><label class=""><input type="radio" name="et-a1" class="right" data-p="20">Uuenda kohe</label></div><div class="say good"><b>Hea valik! (+20)</b><p>Tubli töö! Viirusetõrje ajakohasena hoidmine on ülioluline uute ohtude eest kaitsmisel.</p></div><div class="say bad"><b>Halb otsus! (−15)</b><p>Uuenduste edasilükkamine jätab sinu süsteemi haavatavaks teadaolevate turvariskide suhtes, mida oleks saanud parandada.</p></div></div></details><details class="row q"><summary><span>Teavitused</span><b>USB-seade tuvastatud</b></summary><div class="open"><p class="text">Oled ühendanud USB-seadme, mida kolleeg sinuga jagas ja mis peaks sisaldama tööfaile. Su arvuti küsib, mida soovid selle seadmega teha.</p><div class="opts"><label class=""><input type="radio" name="et-a2" class="right" data-p="30">Skaneeri USB-seade</label><label class=""><input type="radio" name="et-a2" class="wrong" data-p="-30">Ava failid kohe</label></div><div class="say good"><b>Hea valik! (+30)</b><p>Suurepärane! Enne väliste seadmete failide avamist kontrolli neid alati, et vältida pahavaraga nakatumist.</p></div><div class="say bad"><b>Halb otsus! (−30)</b><p>Kontrollimata USB-seadmelt failide avamine on riskantne. Pahavara võib sel viisil levida ilma hoiatusmärkideta.</p><p>USB-seadmel olev pahavara võis nakatada sinu arvutit.</p></div></div></details><details class="row q"><summary><span>Veebilehitseja</span><b>Hoiatus: Kahtlane allalaadimine</b></summary><div class="open"><p class="text">Üritasid tarkvara alla laadida ja sinu brauser on selle märkinud potentsiaalselt ohtlikuks. Fail pärineb tundmatust allikast.</p><div class="opts"><label class=""><input type="radio" name="et-a3" class="wrong" data-p="-25">Jätka sellegipoolest</label><label class=""><input type="radio" name="et-a3" class="right" data-p="20">Tühista allalaadimine</label></div><div class="say good"><b>Hea valik! (+20)</b><p>Hea otsus! Fail oleks võinud sisaldada päris tarkvaraks maskeeritud pahavara.</p></div><div class="say bad"><b>Halb otsus! (−25)</b><p>Laadisid alla faili ebausaldusväärsest allikast, mis võib sisaldada pahavara.</p><p>Sinu arvuti võib nüüd olla pahavarast ohustatud.</p></div></div></details><details class="row q"><summary><span>Teavitused</span><b>Turvauuendused saadaval</b></summary><div class="open"><p class="text">Sinu operatsioonisüsteemil on olulised turvauuendused valmis installimiseks. Need uuendused parandavad kriitilisi haavatavusi, mida pahavara võiks ära kasutada.</p><div class="opts"><label class=""><input type="radio" name="et-a4" class="right" data-p="25">Paigalda uuendused</label><label class=""><input type="radio" name="et-a4" class="wrong" data-p="-15">Ajasta hilisemaks</label></div><div class="say good"><b>Hea valik! (+25)</b><p>Suurepärane töö! Turvauuendused kaitsevad sinu süsteemi teadaolevate haavatavuste eest.</p></div><div class="say bad"><b>Halb otsus! (−15)</b><p>Turvauuenduste edasilükkamine jätab sinu süsteemi haavatavaks rünnakutele, mida oleks saanud ära hoida.</p></div></div></details><details class="row q"><summary><span>Failid</span><b>Kahtlane fail leitud</b></summary><div class="open"><p class="text">Oled avastanud kahtlase faili nimega 'ARVE_kiire.exe' oma allalaadimiste kaustas. Fail näib olevat hiljuti alla laaditud, kuid sa ei mäleta selle allalaadimist.</p><div class="opts"><label class=""><input type="radio" name="et-a5" class="wrong" data-p="-35">Ava fail, et näha, mida see sisaldab</label><label class=""><input type="radio" name="et-a5" class="right" data-p="25">Kustuta fail</label></div><div class="say good"><b>Hea valik! (+25)</b><p>Oled turvaliselt eemaldanud potentsiaalselt pahatahtliku faili!</p></div><div class="say bad"><b>Halb otsus! (−35)</b><p>Käivitasid tundmatu faili, mis oleks võinud sisaldada lunavara!</p><p>Sinu failid oleksid võinud saada krüpteeritud lunavara poolt.</p></div></div></details><details class="row q"><summary><span>Failid</span><b>Tööfailide varundamine</b></summary><div class="open"><p class="text">Sul on vaja salvestada oluline projekt. Kuhu peaksid oma olulised tööfailid turvalisuse tagamiseks salvestama?</p><div class="opts"><label class=""><input type="radio" name="et-a6" class="right" data-p="30">Loo mitu varukoopiat (arvutis ja pilves)</label><label class=""><input type="radio" name="et-a6" class="wrong" data-p="-15">Salvesta ainult oma arvutisse</label></div><div class="say good"><b>Hea valik! (+30)</b><p>Suurepärane valik! Mitme varukoopia loomine tagab, et sinu andmed on kaitstud erinevate ohtude eest.</p></div><div class="say bad"><b>Halb otsus! (−15)</b><p>Failide salvestamine ainult enda arvutisse seab need ohtu riistvararikete ja pahavararünnakute korral.</p><p>Sinu andmed on nüüd haavatavad nende ohtude suhtes.</p></div></div></details><details class="row q"><summary><span>Viirusetõrje</span><b>SecureShield Viirusetõrje</b></summary><div class="open"><div class="opts"><label><input type="checkbox" class="right scan" data-p="15">Kiirskaneering</label></div><div class="say good"><b>Trooja hobune tuvastatud ja eemaldatud! Oht on kõrvaldatud. (+15)</b></div></div></details></div><div class="bar" hidden><p>Punktid: <b class="pts">0</b> / 190</p><progress max="190" value="0"></progress><p class="end" role="status"></p><button type="button" class="again">Mängi uuesti</button></div><noscript><p class="note">Punktide lugemiseks on vaja JavaScripti. Vastused ja selgitused töötavad ka ilma selleta.</p></noscript></div></div></section>
+<section class="band"><div class="in"><article class="two game"><div><h2>Turvalised paroolid</h2><p>Neli kontot vajasid nelja parooli: pank, e-post, sotsiaalmeedia ja töö. Mäng püsis viisakas kuni viimase paroolini ja hindas siis kõiki korraga.</p><p>See tundis ära klaviatuurijadad, kuude nimed, jalgpalli ja kodupubliku rõõmuks ka sõnad &quot;tere&quot;, &quot;parool&quot; ja &quot;tallinn&quot;. Sama parooli kahekordne kasutamine võttis mõlemalt kontolt 30 punkti.</p><ul class="facts"><li><b>12</b>tähemärki oli miinimum</li><li><b>240</b>punkti nelja tugeva ja erineva parooli eest</li></ul></div><figure class="stack"><div class="shot"><img src="img/et/password.webp" alt="Kaks head parooli ja siis kaks korda Summer2024." loading="lazy"></div><figcaption>Kaks head parooli ja siis kaks korda Summer2024.</figcaption></figure></article>
+<form class="play" data-game="password"><p>Mõtle välja neli parooli ja lase neid hinnata. Kontroll toimub sinu brauseris ja paroole ei saadeta kuhugi, kuid ära sisesta parooli, mida päriselt kasutad.</p><details class="theory"><summary>Loe teooriaslaide</summary><div class="slides"><section><h4>Mis on paroolide turvalisus?</h4><p>Paroolide turvalisus on meetod, millega kaitstakse oma veebikontosid tugevate, ainulaadsete paroolidega. Paroolid on sageli esimeseks kaitseliiniks autoriseerimata ligipääsu vastu.</p></section><section><h4>Miks on turvaliste paroolide kasutamine oluline?</h4><ul><li>lihtsamate paroolidega kontod on häkkerite jaoks lihtsad sihtmärgid</li><li>nõrgad paroolid võivad viia isikuandmete ja identiteedi varastamiseni</li><li>kaitsed oma privaatsust ja naudid turvalisemat veebikogemust</li></ul></section><section><h4>Tugeva parooli omadused</h4><p>Tugev parool peaks:</p><ul><li>koosnema vähemalt 12 tähemärgist, kuid mida pikem, seda turvalisem see on</li><li>sisaldama suuri ja väikeseid tähti</li><li>sisaldama numbreid ja erimärke</li><li>vältima tavalisi sõnu ja fraase</li></ul></section><section><h4>Paroolihaldurid</h4><p>Mis on paroolihaldurid? Paroolihaldurid salvestavad ja krüpteerivad su paroole turvaliselt, aidates sul neid hõlpsasti hallata.</p></section><section><h4>Populaarsed paroolihaldurid</h4><ul><li>LastPass: kasutajasõbralik</li><li>1Password: hea valik peredele ja meeskondadele, paroolide jagamise võimalused</li><li>Dashlane: koostab automaatselt paroolide turvaaruandeid</li><li>Bitwarden: avatud lähtekoodiga valik</li></ul></section><section><h4>Paroolihalduse parimad tavad</h4><ul><li>lülita sisse kaheastmeline autentimine (2FA)</li><li>uuenda paroole regulaarselt</li><li>kasuta iga konto jaoks unikaalset parooli, või</li><li>kasuta paroolihaldurit, et luua ja hallata tugevaid paroole</li></ul></section></div></details><div class="pws"><div class="pw"><label for="et-banking">Pangakonto</label><p>Loo tugev parool oma internetipanga konto jaoks. See parool kaitseb sinu rahalisi andmeid ja peaks seetõttu olema väga tugev.</p><input id="et-banking" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sisesta parool siia"><div class="res" aria-live="polite"></div></div><div class="pw"><label for="et-email">E-posti konto</label><p>Loo parool oma e-posti kontole. See on oluline konto, kuna seda kasutatakse sageli teiste kontode paroolide taastamiseks.</p><input id="et-email" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sisesta parool siia"><div class="res" aria-live="polite"></div></div><div class="pw"><label for="et-social">Sotsiaalmeedia konto</label><p>Loo parool oma sotsiaalmeedia kontole. Kuigi see võib tunduda vähem oluline, võib kompromiteeritud sotsiaalmeedia viia identiteedivarguseni.</p><input id="et-social" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sisesta parool siia"><div class="res" aria-live="polite"></div></div><div class="pw"><label for="et-work">Tööalane e-posti konto</label><p>Loo parool oma töö meilikontole. See parool kaitseb tundlikku teavet sinu ettevõtte kohta ja peaks olema väga turvaline.</p><input id="et-work" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sisesta parool siia"><div class="res" aria-live="polite"></div></div></div><button class="go">Hinda kõiki nelja</button><div class="bar" hidden><p>Punktid: <b class="pts">0</b> / 240</p><progress max="240" value="0"></progress><p class="end" role="status"></p><button type="button" class="again">Mängi uuesti</button></div><noscript><p class="note">Punktide lugemiseks on vaja JavaScripti. Vastused ja selgitused töötavad ka ilma selleta.</p></noscript></form></div></section>
+<section class="band rest"><div class="in"><h2>Igaüks mängis loomana</h2><p>Uus mängija sai ingliskeelse nime, mis koosnes omadussõnast, värvist ja loomast, nii et edetabel meenutas loomaaia nimekirja. Situatsiooni läbimine andis saavutusmärgi ja täiuslik tulemus veel ühe.</p><div class="two"><figure class="stack"><div class="shot"><img src="img/et/leaderboards.webp" alt="Iga mängu kolm parimat. Viigi korral jagati kohta." loading="lazy"></div><figcaption>Iga mängu kolm parimat. Viigi korral jagati kohta.</figcaption></figure><figure class="stack"><div class="shot"><img src="img/et/account.webp" alt="Profiil, üks situatsioon veel pooleli." loading="lazy"></div><figcaption>Profiil, üks situatsioon veel pooleli.</figcaption></figure><figure class="stack"><div class="shot"><img src="img/et/scenarios.webp" alt="Situatsioonide loend. Igaüks võttis viis kuni kümme minutit." loading="lazy"></div><figcaption>Situatsioonide loend. Igaüks võttis viis kuni kümme minutit.</figcaption></figure><figure class="stack"><div class="shot"><img src="img/et/home.webp" alt="Avaleht inglise keeles ja heleda teemaga." loading="lazy"></div><figcaption>Avaleht inglise keeles ja heleda teemaga.</figcaption></figure></div></div></section>
+<section class="band keep"><div class="in"><h2>Kolm harjumust, mis tasub alles jätta</h2><ol><li><h3>Küsi teise ukse kaudu</h3><p>Kui kiri teeb murelikuks, võta saatjaga ühendust aadressil või numbril, mis sul juba varem olemas oli.</p></li><li><h3>Ära usalda taimerit</h3><p>Petturil on vaja, et sa kiirustaksid. Kui miski aegub 24 tunni pärast, jõuad enne helistada ja üle küsida.</p></li><li><h3>Igale kontole oma parool</h3><p>Lase paroolihalduril need meeles pidada ja lülita sisse kaheastmeline autentimine.</p></li></ol></div></section>
+</main>
+<footer><div class="in">Threat Academy, esimene versioon valmis 2025. aasta aprillis. Ekraanipildid näitavad päris kasutajaliidest väljamõeldud mängijate ja tulemustega. Mängu kirjad on õppenäited ega ole seotud neis nimetatud ettevõtetega.</div></footer>
+</div>
+<script>{
+const T={"en":{"title":"Threat Academy has closed","phishing":["You need more practice to spot phishing attempts safely.","Your phishing detection skills are improving!","Excellent work! You're a phishing detection expert!"],"malware":["You need to improve your security practices to better protect yourself from malware.","Practice some more! You handled some threats well, but there's room for improvement.","Good work! You have great security awareness skills."],"password":["Try harder next time!","Average result.","Good work!"],"fine":"You didn't run an antivirus scan. This is a critical security practice. Penalty: 20 points.","fb":{"length-short":"Password is too short. Needs at least {minLength} characters.","length-met":"✓ Length requirement met ({minLength}+ characters)","length-requirement":"Length: {length} characters (min: {minLength})","needs-numbers":"Password should contain at least one number.","has-numbers":"✓ Contains numbers","contains-numbers":"Contains numbers","needs-special":"Password should contain at least one special character.","has-special":"✓ Contains special characters","contains-special":"Contains special characters","needs-uppercase":"Password should contain at least one uppercase letter.","has-uppercase":"✓ Contains uppercase letters","contains-uppercase":"Contains uppercase letters","needs-lowercase":"Password should contain at least one lowercase letter.","has-lowercase":"✓ Contains lowercase letters","contains-lowercase":"Contains lowercase letters","extra-length":"Extra length bonus: +{extra} characters","common-pattern":"Password contains common patterns that are easy to guess.","reuse-warning":"SECURITY RISK: Password reused: {accounts} ({points} points)","unknown-account":"Unknown Account"},"st":["Very Weak","Weak","Moderate","Strong","Very Strong"],"acc":{"banking":"Banking Account","email":"Email Account","social":"Social Media Account","work":"Work Email Account"},"pts":"points","strength":"Strength:"},"et":{"title":"Threat Academy on suletud","phishing":["Pead rohkem harjutama õngitsuskatsete turvaliseks tuvastamiseks.","Sinu õngitsuse tuvastamise oskused arenevad!","Hea töö! Oled õngitsuse tuvastamises osav!"],"malware":["Peaksid parandama oma turvatavasid, et end pahavara eest paremini kaitsta.","Proovi paremini! Lahendasid mõned ohud hästi, kuid on veel arenguruumi.","Tubli töö! Sul on head turvateadlikkuse oskused."],"password":["Pinguta rohkem!","Kesine tulemus.","Hea tulemus!"],"fine":"Sa ei käivitanud viirusetõrje skaneeringut. See on oluline turvatava. Trahv: 20 punkti.","fb":{"length-short":"Parool on liiga lühike. Vajab vähemalt {minLength} tähemärki.","length-met":"✓ Pikkuse nõue täidetud ({minLength}+ tähemärki)","length-requirement":"Pikkus: {length} tähemärki (min: {minLength})","needs-numbers":"Parool peaks sisaldama vähemalt ühte numbrit.","has-numbers":"✓ Sisaldab numbreid","contains-numbers":"Sisaldab numbreid","needs-special":"Parool peaks sisaldama vähemalt ühte erimärki.","has-special":"✓ Sisaldab erimärke","contains-special":"Sisaldab erimärke","needs-uppercase":"Parool peaks sisaldama vähemalt ühte suurt tähte.","has-uppercase":"✓ Sisaldab suuri tähti","contains-uppercase":"Sisaldab suurtähti","needs-lowercase":"Parool peaks sisaldama vähemalt ühte väikest tähte.","has-lowercase":"✓ Sisaldab väikeseid tähti","contains-lowercase":"Sisaldab väiketähti","extra-length":"Lisapikkuse boonus: +{extra} tähemärki","common-pattern":"Parool sisaldab levinud mustreid, mis on kergesti ära arvatavad.","reuse-warning":"TURVAOHT: Parool on sama: {accounts} ({points} punkti)","unknown-account":"Tundmatu konto"},"st":["Väga nõrk","Nõrk","Keskmine","Tugev","Väga tugev"],"acc":{"banking":"Pangakonto","email":"E-posti konto","social":"Sotsiaalmeedia konto","work":"Tööalane e-posti konto"},"pts":"punkti","strength":"Tugevus:"}};
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+// language: #et or #en in the address, then an old /et link, then the browser setting
+const now=()=>document.getElementById('l-et').checked?'et':'en';
+const show=()=>{const l=now();document.documentElement.lang=l;document.title=T[l].title};
+const want=()=>{const h=location.hash.slice(1);return h==='et'||h==='en'?h:/\/et(\/|$)/.test(location.pathname)?'et':/^et\b/.test(navigator.language)?'et':'en'};
+const set=()=>{document.getElementById('l-'+want()).checked=true;show()};
+set();addEventListener('hashchange',set);
+$$('.lang input').forEach(i=>i.addEventListener('change',()=>{show();try{location.replace('#'+now())}catch{}}));
+
+const tell=(g,score,done,extra)=>{const t=T[g.closest('[lang]').lang],b=g.querySelector('.bar'),max=b.querySelector('progress').max,k=g.dataset.game,pc=score/max*100;
+  b.hidden=false;b.querySelector('.pts').textContent=score;b.querySelector('progress').value=score;
+  const lim=k==='malware'?[50,80]:[40,70];
+  b.querySelector('.end').textContent=done?t[k][pc<lim[0]?0:pc<lim[1]?1:2]+(extra?' '+extra:''):''};
+
+$$('.play:not(form)').forEach(g=>{
+  const sum=()=>{const on=$$(':checked',g);let s=on.reduce((a,i)=>a+ +i.dataset.p,0);
+    const scan=g.querySelector('.scan'),rows=$$('.q',g).length-(scan?1:0),done=on.filter(i=>i.type==='radio').length===rows;
+    const fine=scan&&done&&!scan.checked;if(fine)s-=20;
+    tell(g,Math.max(0,s),done,fine?T[g.closest('[lang]').lang].fine:'')};
+  g.addEventListener('change',e=>{$$('input',e.target.closest('.q')).forEach(i=>i.disabled=true);sum()});
+  g.querySelector('.again').addEventListener('click',()=>{$$('input',g).forEach(i=>{i.checked=i.disabled=false});$$('.row',g).forEach(d=>d.open=false);sum()});
+  sum()});
+
+// same rules and points as the original game
+const common=password=>// Common numeric sequences and keyboard patterns
+    /123|321|1234|12345|654321|0123|9876|abc|xyz|qwerty|asdf|zxcv|wasd/i.test(
+      password
+    ) ||
+    // Common English passwords
+    /password|passw0rd|p@ssw0rd|admin|root|login|welcome|letmein|trustno1|monkey|dragon|master|football|baseball|princess|superman|batman|test|guest|default|admin123|123admin|1q2w3e/i.test(
+      password
+    ) ||
+    // Estonian-specific common words and patterns
+    /parool|kasutaja|tere|tervist|teretulemast|eesti|tallinn|tartu|kool|töö/i.test(
+      password
+    ) ||
+    // Estonian national ID patterns (avoiding actual format but catching simple variations)
+    /isikukood|[34][0-9]{10}$|id[0-9]{6,}/i.test(password) ||
+    // Common months, seasons, and years
+    /january|february|march|april|may|june|july|august|september|october|november|december/i.test(
+      password
+    ) ||
+    /jaanuar|veebruar|märts|aprill|mai|juuni|juuli|august|september|oktoober|november|detsember/i.test(
+      password
+    ) ||
+    /spring|summer|autumn|winter|fall|christmas|kevad|suvi|sügis|talv|jõulud/i.test(
+      password
+    ) ||
+    /[12][0-9]{3}$/i.test(password) // Years like 1990, 2023, etc.;
+const mark=(pw,f)=>{const ok=[],bad=[];let s=0;const n=pw.length,put=(k,v)=>k.replace(/\{(\w+)\}/g,(_,x)=>v[x]);
+  if(n<12)bad.push(put(f['length-short'],{minLength:12}));else{s+=10;ok.push(put(f['length-requirement'],{length:n,minLength:12}))}
+  for(const[re,p,k]of[[/\d/,10,'numbers'],[/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+/,15,'special'],[/[A-Z]/,10,'uppercase'],[/[a-z]/,5,'lowercase']])if(re.test(pw)){s+=p;ok.push(f['contains-'+k])}else bad.push(f['needs-'+k]);
+  if(n>16){s+=10;ok.push(put(f['extra-length'],{extra:n-12}))}
+  if(common(pw)){s-=15;bad.push(f['common-pattern'])}
+  return{ok,bad,s:Math.max(0,s),put}};
+$$('form.play').forEach(g=>{
+  const t=T[g.closest('[lang]').lang],ins=$$('.pw input',g),ids=Object.keys(t.acc);
+  g.addEventListener('submit',e=>{e.preventDefault();const gap=ins.find(i=>!i.value);if(gap){gap.focus();return}
+    let all=0;ins.forEach((inp,i)=>{const r=mark(inp.value,t.fb),same=ids.filter((_,j)=>j!==i&&ins[j].value===inp.value);
+      if(same.length){r.s-=30;r.bad.push(r.put(t.fb['reuse-warning'],{accounts:same.map(a=>t.acc[a]).join(', '),points:-30}))}
+      all+=r.s;const pc=Math.max(0,Math.min(100,r.s/60*100)),b=document.createElement('b'),u=document.createElement('ul');
+      b.textContent=r.s+' '+t.pts+'. '+t.strength+' '+t.st[pc<=25?0:pc<=50?1:pc<=75?2:pc<=90?3:4];
+      for(const[c,a]of[['',r.ok],['ng',r.bad]])for(const x of a){const li=document.createElement('li');li.className=c;li.textContent=x;u.append(li)}
+      inp.parentNode.querySelector('.res').replaceChildren(b,u)});
+    tell(g,Math.max(0,all),true)});
+  g.querySelector('.again').addEventListener('click',()=>{g.reset();$$('.res',g).forEach(r=>r.replaceChildren());g.querySelector('.bar').hidden=true;ins[0].focus()});
+});
+}</script>
+</body>
+</html>

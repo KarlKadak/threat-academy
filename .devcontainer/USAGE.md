@@ -47,7 +47,7 @@ docker compose -f .devcontainer/docker-compose.yml down
 
 ## Versions
 
-The images are pinned to what production runs on Google Cloud: Node.js 22 (the App Engine runtime in `app.yaml`) and PostgreSQL 17. `psql` and `pg_dump` in the container are version 17, matching the `db` service. When production moves to a newer version, change the image tags and the client package in `docker-compose.yml`, `runtime` in `app.yaml` and `node-version` in `.github/workflows/deploy.yml` together.
+The images are pinned to what production ran on Google Cloud: Node.js 22 (the App Engine runtime in `app.yaml`) and PostgreSQL 17. `psql` and `pg_dump` in the container are version 17, matching the `db` service. To move to a newer version, change the image tags and the client package in `docker-compose.yml` and `runtime` in `app.yaml` together.
 
 The `db` service has no volume, so its data lives as long as the `threat-academy-db` container does. Removing or recreating that container gives an empty database, and `pnpm pushDb` creates the tables again.
 
@@ -55,7 +55,7 @@ The `db` service has no volume, so its data lives as long as the `threat-academy
 
 `node_modules` and `.next` are Docker named volumes (`threat-academy-node-modules`, `threat-academy-next`), not part of the workspace bind mount, because file access on the bind mount is several times slower. They start empty, so run `pnpm install` inside the container after the first start of a new container and whenever the volumes are removed. A `node_modules` folder on the host is hidden inside the container and unused. The pnpm store is kept in `.devcontainer/.pnpm-store` (ignored by Git), so it survives container rebuilds and a reinstall does not download everything again.
 
-`pnpm dev` uses Turbopack and starts without type checking or linting. Those are `pnpm checkAll`. `pnpm build` uses webpack, the bundler the production build on App Engine uses. Schema changes are applied with `pnpm pushDb`, which is never chained in front of `pnpm dev`.
+`pnpm dev` uses Turbopack and starts without type checking or linting. Those are `pnpm checkAll`. `pnpm build` uses webpack, the bundler the production build on App Engine used. Schema changes are applied with `pnpm pushDb`, which is never chained in front of `pnpm dev`.
 
 ## Ports
 

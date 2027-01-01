@@ -1,8 +1,11 @@
 # Threat Academy
 
+The project is discontinued. Only the static farewell page in `site/` is deployed, to GitHub Pages.
+The application below is kept for reference and is not deployed.
+
 Next.js 15 (App Router) / React 19 application with Tailwind CSS 4, shadcn/ui components, Clerk
 for sign-in, next-intl for English and Estonian, and a PostgreSQL database through Drizzle ORM.
-Deployed to Google App Engine by a GitHub Actions workflow. Signed-in players go through three
+Formerly deployed to Google App Engine. Signed-in players go through three
 security awareness games (phishing, malware, passwords), and the app keeps their progress, high
 scores, badges and leaderboards.
 
@@ -47,7 +50,8 @@ src/types/          shared types
 src/middleware.ts   Clerk and next-intl middleware
 locales/            en.json and et.json, the texts
 public/             static files
-.github/workflows/  deploy.yml, the App Engine deployment
+.github/workflows/  pages.yml, the GitHub Pages deployment of site/
+site/               the farewell page, plain HTML with English and Estonian in one file
 .devcontainer/      dev container (see USAGE.md there)
 ```
 
@@ -59,7 +63,7 @@ Imports use the `@/` alias for `src/`.
 - Every text a user sees comes from `locales/`, in both languages.
 - A call from the browser goes through `src/actions/` to `src/cmd/` to `src/db/`. Progress and
   scores sent by the browser are validated on the server (`src/cmd/validation.ts`).
-- Node.js 22 and PostgreSQL 17, the versions production runs. Do not use features of newer
+- Node.js 22 and PostgreSQL 17, the versions production ran. Do not use features of newer
   versions. The `env-and-deploy` skill lists every place the versions are pinned.
 - For external libraries (React, Next.js, Clerk and others) check current documentation instead of
   relying on memory.
@@ -75,8 +79,8 @@ Imports use the `@/` alias for `src/`.
 
 - `dev-container` - host port (`THREAT_ACADEMY_PORT_3000`, never assume the default), database,
   volumes, what to run after a rebuild
-- `env-and-deploy` - environment variables, pinned runtime versions, `app.yaml`, the deploy
-  workflow and what `.gcloudignore` leaves out of the upload
+- `env-and-deploy` - environment variables, pinned runtime versions, the farewell page and its
+  GitHub Pages workflow
 - `agent-setup` - how to write skills and where new knowledge goes
 
 `.claude/rules/` holds path-scoped rules that load when a matching file is read or edited: `schema`

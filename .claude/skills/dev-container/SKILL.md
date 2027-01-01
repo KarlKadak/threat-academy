@@ -66,7 +66,7 @@ tunnels, so the Docker mapping does not appear there.
   Packages allowed to run install scripts are listed under `onlyBuiltDependencies` in
   `pnpm-workspace.yaml`.
 - Bash history is kept in `.devcontainer/.bash_history` (git-ignored).
-- The images are pinned to the versions production runs (App Engine Node.js 22, PostgreSQL 17). Do
+- The images are pinned to the versions production ran (App Engine Node.js 22, PostgreSQL 17). Do
   not switch them to `latest`. Changes to `docker-compose.yml` or `devcontainer.json` need a
   container rebuild, which the user does from the host machine.
 - The variables from `devcontainer.json` exist only in VS Code's terminals. A plain `docker exec`
