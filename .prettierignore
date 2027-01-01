@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+
+# Not project code: the agent's config folder and the pnpm store live here.
+# Ignored by .devcontainer/.gitignore, which Prettier does not read.
+.devcontainer/.claude/
+.devcontainer/.pnpm-store/

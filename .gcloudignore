@@ -1,3 +1,37 @@
+# Files left out of `gcloud app deploy`.
+#
+# .env is uploaded on purpose: the deploy workflow writes the runtime
+# configuration into it, and App Engine needs it both for `next build` and for
+# `next start`. Without this file gcloud would fall back to .gitignore, which
+# excludes .env.
+
+# Version control and CI
+.git/
+.gitignore
+.gcloudignore
+.github/
+
+# Development and agent tooling
+.devcontainer/
+.claude/
+.vscode/
+AGENTS.md
+README.md
+DEV_CONTAINER_GUIDE.md
+DEV_CONTAINER_PERSONAL_GUIDE.md
+docs/
+
+# Dependencies and build output, App Engine installs and builds itself
 node_modules/
 .pnpm-store/
-.git/
+.next/
+out/
+build/
+
+# Local files
+.env*.local
+.env.example
+.DS_Store
+*.pem
+.pnpm-debug.log*
+*.tsbuildinfo

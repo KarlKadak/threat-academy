@@ -7,6 +7,8 @@
     "build": "NODE_ENV=production next build",
     "start": "next start",
     "lint": "next lint",
+    "tsc:check": "tsc --noEmit",
+    "checkAll": "pnpm tsc:check && pnpm lint",
     "pushDb": "pnpm exec drizzle-kit push",
     "gcp-build": "npm install -g pnpm && pnpm install && pnpm build && pnpm install --prod"
   },

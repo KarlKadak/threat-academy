@@ -1,14 +1,24 @@
 {
+  "name": "Threat Academy",
   "dockerComposeFile": "docker-compose.yml",
   "service": "node",
-  "remoteUser": "node",
   "mounts": [
-    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
     "source=~/.gitconfig,target=/home/node/.gitconfig,type=bind,consistency=cached"
   ],
   "workspaceFolder": "/workspace",
+  "remoteUser": "node",
   "remoteEnv": {
-    "EDITOR": "/usr/bin/nano"
+    "CLAUDE_CONFIG_DIR": "/workspace/.devcontainer/.claude",
+    "DATABASE_URL": "postgres://postgres:postgres@db:5432/threat_academy",
+    "EDITOR": "/usr/bin/nano",
+    "NPM_CONFIG_STORE_DIR": "/workspace/.devcontainer/.pnpm-store"
+  },
+  // Published by Docker on the host machine at the port named in
+  // THREAT_ACADEMY_PORT_3000 (see docker-compose.yml). VS Code would otherwise
+  // auto-forward the same container port to localhost:3000 as well, so it is
+  // told to leave it alone.
+  "portsAttributes": {
+    "3000": { "onAutoForward": "ignore" }
   },
   "customizations": {
     "vscode": {
@@ -20,7 +30,6 @@
       "settings": {
         "files.eol": "\n",
         "git.path": "/usr/bin/git",
-        "terminal.integrated.shell.linux": "/bin/bash",
         "terminal.integrated.defaultProfile.linux": "bash",
         "[javascript]": {
           "editor.defaultFormatter": "esbenp.prettier-vscode"

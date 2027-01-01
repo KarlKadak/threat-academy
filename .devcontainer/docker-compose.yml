@@ -1,17 +1,92 @@
 name: threat-academy-dev
 services:
   node:
-    image: node:22.14-alpine3.21
+    image: node:22.14-bookworm
     container_name: threat-academy-node
-    command: /bin/sh -c "apk add --no-cache bash bash-completion git openssh nano curl && npm install -g pnpm@latest-10 && tail -f /dev/null"
+    environment:
+      - LANG=C.UTF-8
+      - TZ=Europe/Tallinn
+      # Interactive bash history lives in the workspace mount so it survives a
+      # container rebuild. history -a appends after every command, since a
+      # rebuild kills the shell before it would write the file on exit.
+      - HISTFILE=/workspace/.devcontainer/.bash_history
+      - PROMPT_COMMAND=history -a
+      # The host-side port number, mirrored into the container so anything in
+      # here can tell you which address actually works on the host machine. It
+      # does not affect what the server binds to; the container side is always
+      # the number on the right of the mapping in `ports:` below.
+      - THREAT_ACADEMY_PORT_3000=${THREAT_ACADEMY_PORT_3000:-3000}
+    command: >
+      /bin/bash -c "
+        apt-get update &&
+        apt-get install -y bash-completion tzdata nano curl ca-certificates gnupg &&
+        install -d /usr/share/postgresql-common/pgdg &&
+        curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc &&
+        echo 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt bookworm-pgdg main' > /etc/apt/sources.list.d/pgdg.list &&
+        apt-get update &&
+        apt-get install -y postgresql-client-17 &&
+        ln -sf /usr/share/zoneinfo/Europe/Tallinn /etc/localtime &&
+        echo 'Europe/Tallinn' > /etc/timezone &&
+        npm install -g pnpm@latest-10 &&
+        su node -c 'curl -fsSL https://claude.ai/install.sh | bash' &&
+        echo 'export PATH=/home/node/.local/bin:$$PATH' >> /home/node/.bashrc &&
+        chown node:node /workspace/node_modules /workspace/.next &&
+        tail -f /dev/null
+      "
+    volumes:
+      - type: bind
+        source: ..
+        target: /workspace
+      # Personal instructions, skills, slash commands and subagents come from
+      # the host machine's ~/.claude, so they are set up once there and show up
+      # in every dev container. CLAUDE.md has to exist on the host; a missing
+      # folder is created empty instead of failing the start. All of them are
+      # read-only, so nothing inside the container can change or delete the
+      # host's files. Personal configuration is edited on the host.
+      - type: bind
+        source: ${HOME}/.claude/CLAUDE.md
+        target: /workspace/.devcontainer/.claude/CLAUDE.md
+        read_only: true
+      - type: bind
+        source: ${HOME}/.claude/skills
+        target: /workspace/.devcontainer/.claude/skills
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ${HOME}/.claude/commands
+        target: /workspace/.devcontainer/.claude/commands
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ${HOME}/.claude/agents
+        target: /workspace/.devcontainer/.claude/agents
+        read_only: true
+        bind:
+          create_host_path: true
+      # node_modules and the Next.js cache stay on the VM's own disk instead of
+      # the virtiofs bind mount of the workspace: reads and small writes are
+      # several times faster there. Both folders are therefore empty on a fresh
+      # volume; run `pnpm install` inside the container after the first start
+      # or after removing the volumes. Created root-owned, hence the chown above.
+      - threat-academy-node-modules:/workspace/node_modules
+      - threat-academy-next:/workspace/.next
+    ports:
+      # Loopback only, like VS Code's own forwarding. The host side is
+      # configurable, the container side is not. Set THREAT_ACADEMY_PORT_3000
+      # on the host machine before starting to publish on a different port.
+      - '127.0.0.1:${THREAT_ACADEMY_PORT_3000:-3000}:3000'
     networks:
       - threat-academy-dev-network
     depends_on:
       - db
   db:
-    image: postgres:17-alpine3.21
+    image: postgres:17-bookworm
     container_name: threat-academy-db
     environment:
+      - LANG=C.UTF-8
+      - TZ=Europe/Tallinn
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=threat_academy
@@ -20,3 +95,6 @@ services:
 networks:
   threat-academy-dev-network:
     driver: bridge
+volumes:
+  threat-academy-node-modules:
+  threat-academy-next:
